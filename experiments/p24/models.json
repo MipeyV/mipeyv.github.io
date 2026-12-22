@@ -1,0 +1,32 @@
+{
+  "e5": {
+    "repository": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "license": "MIT",
+    "dimensions": 384,
+    "queryPrefix": "query: ",
+    "passagePrefix": "passage: ",
+    "files": [
+      {"source":"config.json","size":655,"gitBlob":"60a2a84020f1d74cc53ea9e8c4e91cf4af6c2b68"},
+      {"source":"tokenizer_config.json","size":443,"gitBlob":"059214673d9d6d2ee319411e2ffec8c024b816d5"},
+      {"source":"special_tokens_map.json","size":167,"gitBlob":"e0b1d18ecd0ae4ff1d47bd297d910c0cf83e504b"},
+      {"source":"tokenizer.json","size":17082730,"sha256":"0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"},
+      {"source":"onnx/model_qint8_avx512_vnni.onnx","destination":"onnx/model_quantized.onnx","size":118346824,"sha256":"dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88"}
+    ]
+  },
+  "minilm": {
+    "repository": "onnx-community/paraphrase-multilingual-MiniLM-L12-v2-ONNX",
+    "revision": "d4c06bf0d7680171ac30042a1387e1fdb7a90021",
+    "license": "Apache-2.0",
+    "dimensions": 384,
+    "queryPrefix": "",
+    "passagePrefix": "",
+    "files": [
+      {"source":"config.json","size":613,"gitBlob":"28d3888a180610cdb232b6e31be97c6d380b4c23"},
+      {"source":"tokenizer_config.json","size":1457,"gitBlob":"047d60d17db2a2ee4f5a00ef47c2a40f4935f787"},
+      {"source":"special_tokens_map.json","size":964,"gitBlob":"b1879d702821e753ffe4245048eee415d54a9385"},
+      {"source":"tokenizer.json","size":17082987,"sha256":"cad551d5600a84242d0973327029452a1e3672ba6313c2a3c3d69c4310e12719"},
+      {"source":"onnx/model_quantized.onnx","size":118049319,"sha256":"0029fce9c82365d8a2bf20e03a476e84785a872d8d423c8bac0fd0f350df88dc"}
+    ]
+  }
+}

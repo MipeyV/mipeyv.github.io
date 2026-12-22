@@ -1,0 +1,18 @@
+{
+  "name": "portfolio-p24-experiment",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "prepare:models": "node prepare-models.mjs",
+    "benchmark": "node run-benchmark.mjs",
+    "typecheck": "../../node_modules/.bin/tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "playwright": "1.66.1"
+  }
+}

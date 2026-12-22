@@ -72,3 +72,7 @@ Smoke test in both languages with a fictional offer such as `Required: Python, S
 ### P2.4 — reserved experimental evaluation
 
 The P2.3 deterministic matcher remains the public production feature. A separate local experiment and new frozen corpus, model comparison, privacy verification, reproducible commands and measured results are documented in [experiments/p24/README.md](experiments/p24/README.md). Experimental dependencies, model downloads and builds are isolated from the portfolio build.
+
+### P2.3.1 — experience duration (deterministic rules v1.0.1)
+
+The original P2.3 engine is preserved byte-for-byte in `src/matchingV1.ts`; the historical benchmark and the P2.4 experiment use that frozen module. The public matcher (`src/matching.ts`, rules v1.0.1, dictionary v1.0.0) detects common numerical and written FR/EN durations, minimum/maximum bounds and ranges, and retains exact excerpts. Duration constraints remain separate from the technical skill denominator. An evidenced skill can be documented while requested seniority is explicitly **unverified**. Career dates do not establish duration of use of a technology. Vague, conflicting, alternative or multi-skill scope is flagged for review, and unrelated versions, dates or time quantities are not treated as experience requirements. The parser is heuristic; unfamiliar wording may require review. The corpus, configurations and results of P2.4 are preserved. Regression tests: `npm test -- src/experienceDuration.test.tsx`.

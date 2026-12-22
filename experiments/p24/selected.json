@@ -1,0 +1,35 @@
+{
+  "model": "minilm",
+  "thresholds": {
+    "minCosine": 0.5,
+    "minMargin": 0.03
+  },
+  "decision": "Maximise development B F1; ties use precision then median warmed latency.",
+  "development": [
+    {
+      "model": "minilm",
+      "f1": 0.717948717948718,
+      "precision": 0.7777777777777778,
+      "medianMs": 12.099999999860302,
+      "thresholds": {
+        "minCosine": 0.5,
+        "minMargin": 0.03
+      }
+    },
+    {
+      "model": "e5",
+      "f1": 0.6857142857142857,
+      "precision": 0.8571428571428571,
+      "medianMs": 10.399999999906868,
+      "thresholds": {
+        "minCosine": 0.86,
+        "minMargin": 0
+      }
+    }
+  ],
+  "corpusSha256": "01467194501718ad46c09fbe25604eb0267e43ca1593c1a4b9d06fac0dddfb50",
+  "developmentReports": {
+    "e5": "93489f56e9a93b990ce8d91b55d2db7a3b1ede4956c0719411ea2022e70f9ee8",
+    "minilm": "0f91fb2d728c7454d251c529e499753cdcb1388ffae49e6f2692149a57772b3e"
+  }
+}

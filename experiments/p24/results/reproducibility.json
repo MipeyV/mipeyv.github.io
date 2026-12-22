@@ -1,0 +1,62 @@
+{
+  "referenceSha256": "c501203e39908c75341160be18cf22dca2d86ef785b2c26fe60774d2f91b31dd",
+  "repeatSha256": "c2c6fceedfaf0e0c74cfff5c84d580b75339535489d198d4c03570fad02915b6",
+  "sameModelAndThresholds": true,
+  "repeatLoad": {
+    "model": "minilm",
+    "loadMs": 7060.5,
+    "firstEmbeddingMs": 88.5,
+    "indexMs": 1597.4000000001397,
+    "coldReadyMs": 8746.40000000014,
+    "prototypes": 71,
+    "dimensions": 384,
+    "modelBytes": 135135340
+  },
+  "repeatMemory": {
+    "browserPssBeforeMiB": 191.435546875,
+    "browserPssAfterMiB": 902.765625,
+    "deltaMiB": 711.330078125
+  },
+  "repeatPrivacy": {
+    "initialSameOriginGETs": 11,
+    "offlineInferenceRequests": 0,
+    "blockedExternalRequests": 0,
+    "storage": {
+      "local": 0,
+      "session": 0,
+      "caches": [],
+      "indexedDB": 0
+    }
+  },
+  "predictions": {
+    "A": {
+      "compared": 72,
+      "identical": 72
+    },
+    "B": {
+      "compared": 72,
+      "identical": 72
+    },
+    "C": {
+      "compared": 72,
+      "identical": 72
+    }
+  },
+  "repeatLatency": {
+    "A": {
+      "n": 72,
+      "medianMs": 0.19999999995343387,
+      "p95Ms": 0.6000000000931323
+    },
+    "B": {
+      "n": 72,
+      "medianMs": 12.900000000139698,
+      "p95Ms": 22.800000000046566
+    },
+    "C": {
+      "n": 72,
+      "medianMs": 0.39999999990686774,
+      "p95Ms": 22.799999999813735
+    }
+  }
+}

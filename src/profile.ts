@@ -67,7 +67,12 @@ export const profile: Record<Language, Copy> = {
       title: 'Assistant conducteur de travaux (stage)',
       organization: 'Burobox',
       date: '2022 · 2 mois',
-      description: 'Première expérience professionnelle dans le domaine du génie civil et de la conduite de travaux.',
+      description: 'Après une première expérience de terrain, découverte de la conduite de travaux et de l’organisation d’un chantier.',
+    }, {
+      title: 'Ouvrier du bâtiment (stage)',
+      organization: 'H. Chevalier',
+      date: 'Juin 2021 · 3 semaines',
+      description: 'Travaux de maçonnerie sur un chantier de réhabilitation d’un immeuble ancien à Paris en hôtel de luxe. Première expérience professionnelle sur le terrain.',
     }],
     education: [
       { title: 'Cycle ingénieur — Intelligence artificielle & Data Science', organization: 'Télécom Paris · Institut Polytechnique de Paris', date: '2023 — 2027', description: 'Apprentissage automatique, mathématiques appliquées, optimisation et informatique.' },
@@ -121,7 +126,12 @@ export const profile: Record<Language, Copy> = {
       title: 'Assistant site manager (internship)',
       organization: 'Burobox',
       date: '2022 · 2 months',
-      description: 'First professional experience in civil engineering and site management.',
+      description: 'Following initial hands-on site experience, gained exposure to construction site management and organisation.',
+    }, {
+      title: 'Construction worker (internship)',
+      organization: 'H. Chevalier',
+      date: 'June 2021 · 3 weeks',
+      description: 'Masonry work on the renovation of a historic Parisian building into a luxury hotel. First hands-on professional experience on a construction site.',
     }],
     education: [
       { title: 'Engineering degree — Artificial Intelligence & Data Science', organization: 'Télécom Paris · Institut Polytechnique de Paris', date: '2023 — 2027', description: 'Machine learning, applied mathematics, optimisation and computer science.' },

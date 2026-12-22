@@ -55,6 +55,22 @@ describe('P1 portfolio', () => {
     }
   })
 
+  it('shows the progression from construction site work to site management in both languages', async () => {
+    const { container } = render(<App />)
+    const experienceTitles = () => Array.from(container.querySelectorAll('#experience .timeline:first-of-type article h3')).slice(0, 3).map(heading => heading.textContent)
+    expect(experienceTitles()).toEqual([
+      'Data Scientist / ML Engineer (alternance)',
+      'Assistant conducteur de travaux (stage)',
+      'Ouvrier du bâtiment (stage)',
+    ])
+    await userEvent.click(screen.getByRole('button', { name: 'EN' }))
+    expect(experienceTitles()).toEqual([
+      'Data Scientist / ML Engineer (apprenticeship)',
+      'Assistant site manager (internship)',
+      'Construction worker (internship)',
+    ])
+  })
+
   it('keeps content sections aligned across languages', () => {
     for (const key of ['profile', 'projects', 'experience', 'education', 'skills'] as const) {
       expect(profile.fr[key].length).toBe(profile.en[key].length)

@@ -30,6 +30,7 @@ const capabilities = [
 
 export function candidateProfile(language: Language) {
   const copy = profile[language]
+  const interests = copy.profile.find(item => item.label === (language === 'fr' ? 'Intérêts' : 'Interests'))
   const evidence: Evidence[] = [
     ...copy.experience.map(entry => ({
       id: entry.id, kind: 'experience' as const, title: entry.title,
@@ -41,10 +42,11 @@ export function candidateProfile(language: Language) {
     })),
     ...copy.projects.map(project => ({
       id: project.id, kind: 'project' as const, title: project.title,
-      description: project.description, href: project.url,
+      description: [project.description, project.tools.join(' · ')].join(' — '), href: project.url,
     })),
     { id: 'skills', kind: 'declared-skill', title: copy.nav.skills, description: copy.skills.flatMap(group => group.items).join(' · '), href: '#skills' },
     { id: 'aspirations', kind: 'aspiration', title: copy.aboutTitle, description: copy.about, href: '#about' },
+    ...(interests ? [{ id: 'career-interests', kind: 'aspiration' as const, title: interests.label, description: interests.value, href: '#top' }] : []),
   ]
   return {
     evidence,

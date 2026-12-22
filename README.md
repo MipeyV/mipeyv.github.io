@@ -34,7 +34,7 @@ After content review and CI, merge the targeted PR. In GitHub **Settings → Pag
 
 Content lives in `src/profile.ts` with paired FR/EN variants. Only public, approved professional information belongs in this repository, including branches and history. Treat CV files, private links, personal contact details, internal metrics and confidential project data as excluded until explicitly approved.
 
-Approved web CVs are stored under `public/cv/`, with language-specific download links and a professional LinkedIn link in the profile. Replace only with reviewed public versions; verify both files and links before merging. Never commit original private CVs or secrets. P2 will process job descriptions locally by default; P3 must not expose private documents or model credentials to the browser.
+Approved web CVs are stored under `public/cv/`, with language-specific download links and a professional LinkedIn link in the profile. Replace only with reviewed public versions; verify both files and links before merging. Never commit original private CVs or secrets. P2 processes job descriptions locally; P3 must not expose private documents or model credentials to the browser.
 
 ## Workflow
 
@@ -44,6 +44,27 @@ Small focused PRs, essential tests, content/privacy review before publishing. Us
 
 The public comparison profile (`src/candidateProfile.ts`) indexes the approved portfolio evidence, declared skills, transferable capabilities and broad aspirations. No health data, private documents, personal contact details or automated hiring decision is included. Capability labels are not numerical proficiency ratings; development targets remain unassigned.
 
-The Opportunities section accepts pasted text, UTF-8 TXT files and PDFs with extractable text. PDF.js and its worker are served by the site; document bytes and extracted text are processed in the browser, held in memory only, and can be cleared. Limits: 10 MiB/file, 30 PDF pages, 100,000 text characters. Scanned/partly scanned, encrypted and unreadable PDFs receive an explicit error. No OCR, backend, LLM or matching score at this stage. Review the extracted text because PDF reading order can differ from layout.
+The Opportunities section accepts pasted text, UTF-8 TXT files and PDFs with extractable text. PDF.js and its worker are served by the site; document bytes and extracted text are processed in the browser, held in memory only, and can be cleared. Limits: 10 MiB/file, 30 PDF pages, 100,000 text characters. Scanned/partly scanned, encrypted and unreadable PDFs receive an explicit error. No OCR, backend or LLM. Review the extracted text because PDF reading order can differ from layout.
 
 Quick smoke test: run `npm run build && npm run preview`; in both languages paste an offer, import a text PDF and a TXT file, then clear the field and reload. Confirm the document is not retained and the Network panel only shows same-origin GET requests for site assets. Verify password-protected, corrupt, scanned and oversized PDFs give a clear error without replacing existing text.
+
+### P2.3 — deterministic matching
+
+In Opportunities, enter or import a job description, detect requirements, review the extracted excerpts and priority (required, preferred, unspecified), then run the comparison. Change a dictionary skill or priority, deselect an uncertain mention, or add a dictionary requirement with an exact source excerpt. Terms outside the dictionary remain visible as uninterpreted excerpts. Editing the offer invalidates the review and results. Language changes retain them in memory. All processing is local.
+
+`src/matchingRules.ts` versions the bilingual dictionary and explicit evidence/transfer/learning relations (both v1.0.0). `src/matching.ts` isolates deterministic extraction and comparison from React. Technical proportions use distinct, confirmed, recognised skills as the denominator **per priority**, with excluded, uninterpreted and protected excerpts reported separately. Statuses are DOCUMENTED, DECLARED, TRANSFERABLE and UNKNOWN. The transfer and development views link public evidence; UNKNOWN indicates insufficient evidence. Aspirations compare explicit thematic mentions only with the approved public interests. No global rating, hiring decision, estimated learning duration or success probability.
+
+**Initial synthetic benchmark (v1):** `npm test -- --reporter=verbose --silent=false src/matching.test.ts`. `src/matchingBenchmark.ts` contains 12 manually annotated fictional FR/EN descriptions across six roles (Data Scientist, ML Engineer, Applied Scientist, Software Engineer, Business Analyst, industrial maintenance technician). Gold labels include 60 distinct affirmative skill requirements, with negated/alternative mentions annotated separately. Precision = TP/(TP+FP), recall = TP/(TP+FN); status and priority accuracy are conditional on correctly extracted skills. Results from Node 24, Vitest/jsdom, extraction + comparison only (20 repetitions per offer):
+
+| Measure | Result |
+| --- | --- |
+| Extraction precision | 58/58 (100%) |
+| Extraction recall | 58/60 (96.7%) |
+| Status accuracy | 58/58 (100%) |
+| Priority accuracy | 58/58 (100%) |
+| Reproducibility | 240/240 repeated evaluations identical |
+| Analysis time | median ~0.46 ms, p95 ~1.13 ms (local run; hardware-dependent) |
+
+COBOL was deliberately outside the v1 dictionary and missed in both languages; the original excerpts remain available for review. An early title-only false positive in “Machine Learning Engineer” was corrected. The benchmark is small, synthetic and authored alongside the rules; it cannot establish performance on actual job descriptions. Sentence and heading heuristics can miss complex scope, negation, qualifications, equivalence, unfamiliar technology names and irregular PDF reading order. Protected-characteristic cues exclude affected excerpts conservatively. Review each proposed requirement; explicit source links establish the public basis, while proficiency, years of experience and context require human verification. Aspirations are limited to the approved broad interests, and absence of an explicit theme leaves insufficient information.
+
+Smoke test in both languages with a fictional offer such as `Required: Python, SQL, Docker. Preferred: A/B testing.` Check review, source links, four dimensions, correction, refresh/clear, mobile layout and network traffic. Verify both public CV links and PDF/TXT imports as above.

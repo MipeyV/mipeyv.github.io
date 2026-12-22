@@ -44,7 +44,7 @@ export function profilePrototypes(): Prototype[] {
   })
 }
 
-// The protocol supplies human-reviewed segment boundaries (gold excerpts), not
+// The protocol supplies pre-annotated segment boundaries (gold excerpts), not
 // gold concept/status labels. This step only prepares a single source segment.
 export function prepareSegment(segment: Segment): { query?: string; abstention?: string } {
   const text = segment.excerpt.trim()

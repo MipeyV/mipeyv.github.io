@@ -10,7 +10,7 @@ import models from './models.json' with {type:'json'}
 const root=dirname(fileURLToPath(import.meta.url))
 const repo=resolve(root,'../..')
 const mode=process.argv[2]
-if (!['development','evaluation','probe'].includes(mode)) throw new Error('Use development [e5|minilm], evaluation or probe [e5|minilm]')
+if (!['development','evaluation','probe','explore'].includes(mode)) throw new Error('Use development [e5|minilm], evaluation, probe [e5|minilm], or explore')
 const frozenCorpusHash='01467194501718ad46c09fbe25604eb0267e43ca1593c1a4b9d06fac0dddfb50'
 const actualHash=createHash('sha256').update(await readFile(join(root,'corpus.ts'))).digest('hex')
 if (actualHash!==frozenCorpusHash) throw new Error('Annotated corpus differs from frozen benchmark')
@@ -44,6 +44,12 @@ await build(config)
 const server=await preview({...config,preview:{host:'127.0.0.1',port:0,strictPort:true,headers:{'Content-Security-Policy':"default-src 'self'; connect-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:"}}})
 const address=server.httpServer.address()
 const origin=`http://127.0.0.1:${address.port}`
+if (mode==='explore') {
+  console.log(`Local experimental UI: ${origin} (Ctrl+C to stop; no model loaded until Run)`)
+  await new Promise(resolve=>{process.once('SIGINT',resolve);process.once('SIGTERM',resolve)})
+  await server.close()
+  process.exit(0)
+}
 const out=join(root,'local-results')
 await mkdir(out,{recursive:true})
 try {

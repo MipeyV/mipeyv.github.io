@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { initialLanguage, links, profile } from './profile'
 import type { Language } from './profile'
+import OpportunityIntake from './OpportunityIntake'
 
-const sections = ['about', 'experience', 'projects', 'skills', 'contact'] as const
+const sections = ['about', 'experience', 'projects', 'skills', 'opportunities', 'contact'] as const
 
 export default function App() {
   const [language, setLanguage] = useState<Language>(initialLanguage)
@@ -67,7 +68,7 @@ export default function App() {
             <div>
               <h2>{copy.experienceTitle}</h2>
               <div className="timeline">{copy.experience.map(entry => (
-                <article key={entry.title}>
+                <article key={entry.id} id={entry.id}>
                   <p className="entry-date">{entry.date}</p>
                   <h3>{entry.title}</h3>
                   <p className="organization">{entry.organization}</p>
@@ -78,7 +79,7 @@ export default function App() {
             <div>
               <h2>{copy.educationTitle}</h2>
               <div className="timeline">{copy.education.map(entry => (
-                <article key={entry.title}>
+                <article key={entry.id} id={entry.id}>
                   <p className="entry-date">{entry.date}</p>
                   <h3>{entry.title}</h3>
                   <p className="organization">{entry.organization}</p>
@@ -94,7 +95,7 @@ export default function App() {
             <div className="section-head"><h2>{copy.nav.projects}</h2><p>{copy.projectsIntro}</p></div>
             <div className="project-grid">
               {copy.projects.map((project, index) => (
-                <article className="project-card" key={project.title}>
+                <article className="project-card" key={project.id} id={project.id}>
                   <div className={'project-visual visual-' + index} aria-hidden="true">
                     <div className="project-pattern"><i /><i /><i /><i /><i /></div>
                   </div>
@@ -120,6 +121,8 @@ export default function App() {
             </article>
           ))}</div>
         </section>
+
+        <OpportunityIntake language={language} />
 
         <section className="contact" id="contact">
           <div className="shell split">

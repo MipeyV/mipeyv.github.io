@@ -1,10 +1,10 @@
 export type Language = 'fr' | 'en'
-type Entry = { title: string; organization: string; date: string; description: string }
-type Project = { title: string; category: string; description: string; tools: string[]; url: string }
+type Entry = { id: string; title: string; organization: string; date: string; description: string }
+type Project = { id: string; title: string; category: string; description: string; tools: string[]; url: string }
 type Skill = { title: string; items: string[] }
 
 export interface Copy {
-  nav: { about: string; experience: string; projects: string; skills: string; contact: string }
+  nav: { about: string; experience: string; projects: string; skills: string; opportunities: string; contact: string }
   skip: string
   eyebrow: string
   headline: string
@@ -40,7 +40,7 @@ export const links: { github: string; linkedIn: string | null; cv: Record<Langua
 
 export const profile: Record<Language, Copy> = {
   fr: {
-    nav: { about: 'À propos', experience: 'Parcours', projects: 'Projets', skills: 'Compétences', contact: 'Contact' },
+    nav: { about: 'À propos', experience: 'Parcours', projects: 'Projets', skills: 'Compétences', opportunities: 'Opportunités', contact: 'Contact' },
     skip: 'Aller au contenu',
     eyebrow: 'Mickaël VO · Élève-ingénieur',
     headline: 'Comprendre. Construire. Apprendre.',
@@ -59,32 +59,32 @@ export const profile: Record<Language, Copy> = {
     experienceTitle: 'Expérience professionnelle',
     educationTitle: 'Formation',
     experience: [{
-      title: 'Data Scientist / ML Engineer (alternance)',
+      id: 'applied-ml', title: 'Data Scientist / ML Engineer (alternance)',
       organization: 'Direct Assurance · Groupe AXA',
       date: '2025 — 2027',
       description: 'Modélisation prédictive dans l’assurance, apprentissage supervisé, recherche appliquée et industrialisation de pipelines ML : automatisation, tests, déploiement et monitoring.',
     }, {
-      title: 'Assistant conducteur de travaux (stage)',
+      id: 'site-management', title: 'Assistant conducteur de travaux (stage)',
       organization: 'Burobox',
       date: '2022 · 2 mois',
       description: 'Après une première expérience de terrain, découverte de la conduite de travaux et de l’organisation d’un chantier.',
     }, {
-      title: 'Ouvrier du bâtiment (stage)',
+      id: 'site-work', title: 'Ouvrier du bâtiment (stage)',
       organization: 'H. Chevalier',
       date: 'Juin 2021 · 3 semaines',
       description: 'Travaux de maçonnerie sur un chantier de réhabilitation d’un immeuble ancien à Paris en hôtel de luxe. Première expérience professionnelle sur le terrain.',
     }],
     education: [
-      { title: 'Cycle ingénieur — Intelligence artificielle & Data Science', organization: 'Télécom Paris · Institut Polytechnique de Paris', date: '2023 — 2027', description: 'Apprentissage automatique, mathématiques appliquées, optimisation et informatique.' },
-      { title: 'Classe préparatoire ATS', organization: 'Lycée Robert Doisneau', date: '2022 — 2023', description: 'Sciences industrielles et mathématiques approfondies. 6e national au concours ATS.' },
-      { title: 'DUT Génie civil', organization: 'Université Gustave Eiffel', date: '2020 — 2022', description: 'Construction durable, modélisation et résolution de problèmes concrets.' },
+      { id: 'engineering-degree', title: 'Cycle ingénieur — Intelligence artificielle & Data Science', organization: 'Télécom Paris · Institut Polytechnique de Paris', date: '2023 — 2027', description: 'Apprentissage automatique, mathématiques appliquées, optimisation et informatique.' },
+      { id: 'ats', title: 'Classe préparatoire ATS', organization: 'Lycée Robert Doisneau', date: '2022 — 2023', description: 'Sciences industrielles et mathématiques approfondies. 6e national au concours ATS.' },
+      { id: 'civil-engineering', title: 'DUT Génie civil', organization: 'Université Gustave Eiffel', date: '2020 — 2022', description: 'Construction durable, modélisation et résolution de problèmes concrets.' },
     ],
     projectLink: 'Voir le projet sur GitHub',
     projectsIntro: 'Des réalisations et axes d’exploration qui reflètent mon intérêt pour la recherche appliquée, les systèmes et l’expérimentation.',
     projects: [
-      { title: 'Financial-MDL', category: 'Recherche appliquée · Finance', description: 'Sélection de variables par Minimum Description Length pour la prévision de volatilité financière. Une expérience Ridge sur jeu de test réduit le nombre de variables de 40 % avec une RMSE supérieure de 0,77 %.', tools: ['Python', 'MDL', 'Séries temporelles'], url: 'https://github.com/MipeyV/financial-mdl' },
-      { title: 'FGI Deepfake Detection', category: 'Projet académique · Deep Learning', description: 'Réimplémentation d’un article BMVC 2024 sur la détection de deepfakes par incohérences audio-visuelles, avec des modèles de référence et une architecture multimodale modulaire.', tools: ['PyTorch', 'Vision', 'Audio'], url: 'https://github.com/MipeyV/fgi-deepfake-detection-pytorch' },
-      { title: 'Notebook-to-Kedro', category: 'Projet personnel · Open source', description: 'Outil pour transformer un sous-ensemble de notebooks Jupyter en pipelines Kedro modulaires : analyse, planification et génération de code révisable.', tools: ['Python', 'Kedro', 'MLOps'], url: 'https://github.com/MipeyV/notebook-to-kedro' },
+      { id: 'financial-mdl', title: 'Financial-MDL', category: 'Recherche appliquée · Finance', description: 'Sélection de variables par Minimum Description Length pour la prévision de volatilité financière. Une expérience Ridge sur jeu de test réduit le nombre de variables de 40 % avec une RMSE supérieure de 0,77 %.', tools: ['Python', 'MDL', 'Séries temporelles'], url: 'https://github.com/MipeyV/financial-mdl' },
+      { id: 'fgi-deepfake', title: 'FGI Deepfake Detection', category: 'Projet académique · Deep Learning', description: 'Réimplémentation d’un article BMVC 2024 sur la détection de deepfakes par incohérences audio-visuelles, avec des modèles de référence et une architecture multimodale modulaire.', tools: ['PyTorch', 'Vision', 'Audio'], url: 'https://github.com/MipeyV/fgi-deepfake-detection-pytorch' },
+      { id: 'notebook-to-kedro', title: 'Notebook-to-Kedro', category: 'Projet personnel · Open source', description: 'Outil pour transformer un sous-ensemble de notebooks Jupyter en pipelines Kedro modulaires : analyse, planification et génération de code révisable.', tools: ['Python', 'Kedro', 'MLOps'], url: 'https://github.com/MipeyV/notebook-to-kedro' },
     ],
     skillsIntro: 'Des compétences que je mobilise et continue à approfondir.',
     skills: [
@@ -99,7 +99,7 @@ export const profile: Record<Language, Copy> = {
     footer: 'Portfolio professionnel · Mickaël VO',
   },
   en: {
-    nav: { about: 'About', experience: 'Experience', projects: 'Projects', skills: 'Skills', contact: 'Contact' },
+    nav: { about: 'About', experience: 'Experience', projects: 'Projects', skills: 'Skills', opportunities: 'Opportunities', contact: 'Contact' },
     skip: 'Skip to content',
     eyebrow: 'Mickaël VO · Engineering student',
     headline: 'Understand. Build. Learn.',
@@ -118,32 +118,32 @@ export const profile: Record<Language, Copy> = {
     experienceTitle: 'Professional experience',
     educationTitle: 'Education',
     experience: [{
-      title: 'Data Scientist / ML Engineer (apprenticeship)',
+      id: 'applied-ml', title: 'Data Scientist / ML Engineer (apprenticeship)',
       organization: 'Direct Assurance · AXA Group',
       date: '2025 — 2027',
       description: 'Predictive modelling in insurance, supervised learning, applied research and ML pipelines: automation, testing, deployment and monitoring.',
     }, {
-      title: 'Assistant site manager (internship)',
+      id: 'site-management', title: 'Assistant site manager (internship)',
       organization: 'Burobox',
       date: '2022 · 2 months',
       description: 'Following initial hands-on site experience, gained exposure to construction site management and organisation.',
     }, {
-      title: 'Construction worker (internship)',
+      id: 'site-work', title: 'Construction worker (internship)',
       organization: 'H. Chevalier',
       date: 'June 2021 · 3 weeks',
       description: 'Masonry work on the renovation of a historic Parisian building into a luxury hotel. First hands-on professional experience on a construction site.',
     }],
     education: [
-      { title: 'Engineering degree — Artificial Intelligence & Data Science', organization: 'Télécom Paris · Institut Polytechnique de Paris', date: '2023 — 2027', description: 'Machine learning, applied mathematics, optimisation and computer science.' },
-      { title: 'ATS preparatory programme', organization: 'Lycée Robert Doisneau', date: '2022 — 2023', description: 'Advanced mathematics and industrial sciences. Ranked 6th nationwide in the ATS entrance examination.' },
-      { title: 'University diploma in Civil Engineering (DUT)', organization: 'Université Gustave Eiffel', date: '2020 — 2022', description: 'Sustainable construction, modelling and practical problem-solving.' },
+      { id: 'engineering-degree', title: 'Engineering degree — Artificial Intelligence & Data Science', organization: 'Télécom Paris · Institut Polytechnique de Paris', date: '2023 — 2027', description: 'Machine learning, applied mathematics, optimisation and computer science.' },
+      { id: 'ats', title: 'ATS preparatory programme', organization: 'Lycée Robert Doisneau', date: '2022 — 2023', description: 'Advanced mathematics and industrial sciences. Ranked 6th nationwide in the ATS entrance examination.' },
+      { id: 'civil-engineering', title: 'University diploma in Civil Engineering (DUT)', organization: 'Université Gustave Eiffel', date: '2020 — 2022', description: 'Sustainable construction, modelling and practical problem-solving.' },
     ],
     projectLink: 'View project on GitHub',
     projectsIntro: 'Selected work and areas of exploration reflecting my interest in applied research, systems and experimentation.',
     projects: [
-      { title: 'Financial-MDL', category: 'Applied research · Finance', description: 'Minimum Description Length feature selection for financial volatility forecasting. A Ridge held-out experiment uses 40% fewer features for a 0.77% increase in RMSE.', tools: ['Python', 'MDL', 'Time series'], url: 'https://github.com/MipeyV/financial-mdl' },
-      { title: 'FGI Deepfake Detection', category: 'Academic project · Deep Learning', description: 'Reimplementation of a BMVC 2024 paper on deepfake detection through audiovisual inconsistencies, with baseline models and a modular multimodal architecture.', tools: ['PyTorch', 'Vision', 'Audio'], url: 'https://github.com/MipeyV/fgi-deepfake-detection-pytorch' },
-      { title: 'Notebook-to-Kedro', category: 'Personal project · Open source', description: 'Tool for converting a controlled subset of Jupyter notebooks into modular Kedro pipelines: analysis, planning and reviewable code generation.', tools: ['Python', 'Kedro', 'MLOps'], url: 'https://github.com/MipeyV/notebook-to-kedro' },
+      { id: 'financial-mdl', title: 'Financial-MDL', category: 'Applied research · Finance', description: 'Minimum Description Length feature selection for financial volatility forecasting. A Ridge held-out experiment uses 40% fewer features for a 0.77% increase in RMSE.', tools: ['Python', 'MDL', 'Time series'], url: 'https://github.com/MipeyV/financial-mdl' },
+      { id: 'fgi-deepfake', title: 'FGI Deepfake Detection', category: 'Academic project · Deep Learning', description: 'Reimplementation of a BMVC 2024 paper on deepfake detection through audiovisual inconsistencies, with baseline models and a modular multimodal architecture.', tools: ['PyTorch', 'Vision', 'Audio'], url: 'https://github.com/MipeyV/fgi-deepfake-detection-pytorch' },
+      { id: 'notebook-to-kedro', title: 'Notebook-to-Kedro', category: 'Personal project · Open source', description: 'Tool for converting a controlled subset of Jupyter notebooks into modular Kedro pipelines: analysis, planning and reviewable code generation.', tools: ['Python', 'Kedro', 'MLOps'], url: 'https://github.com/MipeyV/notebook-to-kedro' },
     ],
     skillsIntro: 'Skills I use and continue to develop.',
     skills: [

@@ -42,7 +42,7 @@ export default function App() {
             <p className="lead">{copy.introduction}</p>
             <div className="actions">
               <a className="btn primary" href="#experience">{copy.explore} <span aria-hidden="true">↓</span></a>
-              {cv && <a className="btn outline" href={cv} download>{copy.cvLabel}</a>}
+              {cv && <a className="btn outline" href={cv} download={language === 'fr' ? 'Mickael_Vo_CV_Public_FR.pdf' : 'Mickael_Vo_CV_Public_EN.pdf'}>{copy.cvLabel}</a>}
               <a className="btn outline" href={links.github}>{copy.github} <span aria-hidden="true">↗</span></a>
             </div>
           </div>
@@ -103,6 +103,7 @@ export default function App() {
                     <h3>{project.title}</h3>
                     <p>{project.description}</p>
                     <ul className="tags" aria-label={language === 'fr' ? 'Domaines' : 'Topics'}>{project.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
+                    <a className="project-link" href={project.url} aria-label={copy.projectLink + ' : ' + project.title}>{copy.projectLink} <span aria-hidden="true">↗</span></a>
                   </div>
                 </article>
               ))}
@@ -125,8 +126,8 @@ export default function App() {
             <div><p className="section-label">{copy.nav.contact}</p><h2>{copy.contactTitle}</h2></div>
             <div><p>{copy.contactText}</p><div className="actions">
               <a className="btn primary" href={links.github}>{copy.github} <span aria-hidden="true">↗</span></a>
-              {links.linkedIn && <a className="btn outline" href={links.linkedIn}>{copy.linkedInLabel} ↗</a>}
-              {cv && <a className="btn outline" href={cv} download>{copy.cvLabel}</a>}
+              {links.linkedIn && <a className="btn outline" href={links.linkedIn}>{copy.linkedInLabel} <span aria-hidden="true">↗</span></a>}
+              {cv && <a className="btn outline" href={cv} download={language === 'fr' ? 'Mickael_Vo_CV_Public_FR.pdf' : 'Mickael_Vo_CV_Public_EN.pdf'}>{copy.cvLabel}</a>}
             </div></div>
           </div>
         </section>

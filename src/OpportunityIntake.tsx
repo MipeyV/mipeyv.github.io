@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import type { Language } from './profile'
 import { candidateProfile } from './candidateProfile'
+import OpportunityMatching from './OpportunityMatching'
 import { MAX_TEXT_LENGTH, OfferImportError, readOffer } from './offerImport'
 import type { ImportErrorCode } from './offerImport'
 
 const messages = {
   fr: {
     title: 'Une opportunité à explorer ?',
-    intro: 'Préparez une offre d’emploi pour une future comparaison avec mon parcours, mes compétences et mes aspirations.',
+    intro: 'Comparez une offre d’emploi avec mon parcours, mes compétences et mes aspirations, à partir de preuves publiques.',
     privacy: 'Traitement local : aucun document ni texte importé n’est envoyé à un serveur ou conservé après rechargement.',
     import: 'Importer une offre',
     choose: 'Sélectionner un fichier',
@@ -21,7 +22,6 @@ const messages = {
     chars: 'caractères',
     selected: 'Fichier importé :',
     empty: 'Aucun texte pour le moment.',
-    next: 'Le moteur de comparaison explicable sera ajouté à la prochaine étape. Aucun score n’est calculé ici.',
     basis: 'Base publique de comparaison',
     sources: 'Sources du portfolio',
     interest: 'Aspirations',
@@ -43,7 +43,7 @@ const messages = {
   },
   en: {
     title: 'An opportunity to explore?',
-    intro: 'Prepare a job description for a future comparison with my experience, skills and aspirations.',
+    intro: 'Compare a job description with my experience, skills and aspirations using public evidence.',
     privacy: 'Local processing: no imported document or text is sent to a server or retained after refreshing.',
     import: 'Import a job description',
     choose: 'Choose a file',
@@ -56,7 +56,6 @@ const messages = {
     chars: 'characters',
     selected: 'Imported file:',
     empty: 'No text yet.',
-    next: 'Explainable matching will be added in the next step. No score is calculated here.',
     basis: 'Public comparison profile',
     sources: 'Portfolio sources',
     interest: 'Aspirations',
@@ -152,7 +151,6 @@ export default function OpportunityIntake({ language }: { language: Language }) 
             </div>
             {fileName && <p className="offer-file">{copy.selected} {fileName}</p>}
             {error && <p role="alert" className="offer-error">{copy.errors[error]}</p>}
-            <p className="offer-next">{copy.next}</p>
           </div>
           <aside className="offer-profile" aria-label={copy.basis}>
             <h3>{copy.basis}</h3>
@@ -173,6 +171,7 @@ export default function OpportunityIntake({ language }: { language: Language }) 
             </details>
           </aside>
         </div>
+        <OpportunityMatching key={text} text={text} language={language} busy={busy} />
       </div>
     </section>
   )

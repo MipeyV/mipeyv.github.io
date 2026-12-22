@@ -1,0 +1,58 @@
+import { cleanup, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, expect, it } from 'vitest'
+import App from './App'
+
+afterEach(() => { cleanup(); localStorage.clear() })
+
+it('reviews, corrects and compares an offer in both languages and invalidates results on editing', async () => {
+  localStorage.setItem('portfolio-language','fr')
+  const user = userEvent.setup()
+  render(<App />)
+  const editor = screen.getByRole('textbox',{name:'Texte de l’offre'})
+  await user.type(editor,'Obligatoire : Python, SQL, Docker.\nJava ou React.')
+  await user.click(screen.getByRole('button',{name:'Détecter les exigences'}))
+  const review = screen.getByRole('group',{name:/Sélectionnez les exigences/})
+  const controls = within(review).getAllByRole('checkbox') as HTMLInputElement[]
+  expect(controls.filter(control => control.checked)).toHaveLength(3)
+  expect(controls.filter(control => !control.checked).length).toBeGreaterThanOrEqual(2)
+  await user.selectOptions(within(review).getByRole('combobox',{name:'Priorité 2'}),'preferred')
+  await user.click(screen.getByRole('button',{name:'Lancer l’analyse'}))
+  expect(screen.getByRole('heading',{name:'Adéquation technique'})).toBeTruthy()
+  expect(screen.getByRole('heading',{name:'Transférabilité des compétences'})).toBeTruthy()
+  expect(screen.getByRole('heading',{name:'Potentiel de développement'})).toBeTruthy()
+  expect(screen.getByRole('heading',{name:'Alignement avec les aspirations'})).toBeTruthy()
+  expect(screen.getAllByText('Information inconnue').length).toBeGreaterThan(0)
+  await user.click(screen.getByRole('button',{name:'EN'}))
+  expect(screen.getByRole('heading',{name:'Analysis results'})).toBeTruthy()
+  expect(screen.getByRole('combobox',{name:'Priority 2'})).toHaveProperty('value','preferred')
+  expect(screen.getAllByText('Information unknown').length).toBeGreaterThan(0)
+  expect(document.activeElement?.textContent).not.toBe('Lancer l’analyse')
+  expect(Object.keys(localStorage)).toEqual(['portfolio-language'])
+  await user.type(screen.getByRole('textbox',{name:'Job description'}),' New requirement')
+  expect(screen.queryByRole('heading',{name:'Analysis results'})).toBeNull()
+  expect(screen.queryByRole('button',{name:'Run analysis'})).toBeNull()
+  await user.click(screen.getByRole('button',{name:'Clear'}))
+  expect(screen.getByRole('button',{name:'Detect requirements'})).toHaveProperty('disabled',true)
+})
+
+it('allows an uninterpreted exact excerpt to be corrected and included after review', async () => {
+  localStorage.setItem('portfolio-language','en')
+  const user=userEvent.setup()
+  render(<App />)
+  await user.type(screen.getByRole('textbox',{name:'Job description'}),'Required: Frobulator.')
+  await user.click(screen.getByRole('button',{name:'Detect requirements'}))
+  expect(screen.getByRole('checkbox')).toHaveProperty('disabled',true)
+  await user.selectOptions(screen.getByRole('combobox',{name:'Skill 1'}),'docker')
+  await user.click(screen.getByRole('checkbox'))
+  await user.click(screen.getByRole('button',{name:'Run analysis'}))
+  const results=screen.getByRole('region',{name:'Analysis results'})
+  expect(within(results).getAllByText('Information unknown').length).toBeGreaterThan(0)
+  expect(within(results).getByText('Frobulator.')).toBeTruthy()
+  await user.click(screen.getByRole('button',{name:'Add a requirement'}))
+  expect(screen.queryByRole('region',{name:'Analysis results'})).toBeNull()
+  const newRow=screen.getByRole('textbox',{name:'Exact excerpt from the job description'})
+  await user.type(newRow,'invented excerpt')
+  await user.selectOptions(screen.getByRole('combobox',{name:'Skill 2'}),'python')
+  expect(screen.getAllByRole('checkbox')[1]).toHaveProperty('disabled',true)
+})

@@ -87,7 +87,7 @@ describe('P2 opportunity intake', () => {
     await userEvent.click(screen.getByRole('button', { name: 'EN' }))
     const english = screen.getByRole('textbox', { name: 'Job description' }) as HTMLTextAreaElement
     expect(english.value).toBe('Recherche ML, Python')
-    expect(screen.getByText('Explainable matching will be added in the next step. No score is calculated here.')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Detect requirements' })).toBeTruthy()
     expect(Object.keys(localStorage)).toEqual(['portfolio-language'])
     await userEvent.click(screen.getByRole('button', { name: 'Clear' }))
     expect(english.value).toBe('')

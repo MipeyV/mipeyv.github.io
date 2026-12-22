@@ -1,6 +1,6 @@
 import { candidateProfile } from '../../src/candidateProfile'
-import { analyzeOffer, extractRequirements, isProtectedExcerpt, normalize } from '../../src/matching'
-import type { MatchStatus, Requirement } from '../../src/matching'
+import { analyzeOffer, extractRequirements, isProtectedExcerpt, normalize } from '../../src/matchingV1'
+import type { MatchStatus, Requirement } from '../../src/matchingV1'
 import { skillRules } from '../../src/matchingRules'
 import type { Evidence } from '../../src/candidateProfile'
 import type { Language } from '../../src/profile'

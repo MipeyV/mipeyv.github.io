@@ -1,8 +1,12 @@
 import { candidateProfile } from './candidateProfile'
 import type { Evidence } from './candidateProfile'
-import { aspirationRules, DICTIONARY_VERSION, MATCHING_RULES_VERSION, skillRules } from './matchingRules'
+import { aspirationRules, DICTIONARY_VERSION, skillRules } from './matchingRules'
 import type { Bilingual, SkillRule } from './matchingRules'
 import type { Language } from './profile'
+import { detectDurations, isGeneralExperience, withoutDurations } from './experienceDuration'
+import type { DurationKind } from './experienceDuration'
+
+export const MATCHING_RULES_VERSION = '1.0.1'
 
 export type Priority = 'required' | 'preferred' | 'unspecified'
 export type MatchStatus = 'DOCUMENTED' | 'DECLARED' | 'TRANSFERABLE' | 'UNKNOWN'
@@ -15,13 +19,27 @@ export type Requirement = {
   include: boolean
   issue?: ReviewIssue
 }
-export type Extraction = { requirements: Requirement[]; protectedExcerpts: number }
+export type ExperienceConstraint = {
+  id: string
+  source: string
+  priority: Priority
+  scope: 'skill' | 'general' | 'ambiguous'
+  skillIds: string[]
+  kind: DurationKind
+  minimumMonths?: number
+  maximumMonths?: number
+  specifiedMonths?: number
+  exclusive?: boolean
+  verification: 'UNVERIFIED'
+}
+export type Extraction = { requirements: Requirement[]; protectedExcerpts: number; experienceConstraints: ExperienceConstraint[] }
 export type Match = {
   requirement: Requirement
   status: MatchStatus
   evidence: Evidence[]
   explanation?: Bilingual
   learning?: { evidence: Evidence[]; explanation: Bilingual }
+  experienceConstraints?: ExperienceConstraint[]
 }
 export const priorities = ['required', 'preferred', 'unspecified'] as const
 export const matchStatuses = ['DOCUMENTED', 'DECLARED', 'TRANSFERABLE', 'UNKNOWN'] as const
@@ -100,6 +118,7 @@ function hasUninterpretedContent(residual: string) {
 
 export function extractRequirements(text: string): Extraction {
   const requirements: Requirement[] = []
+  const experienceConstraints: ExperienceConstraint[] = []
   const bySkill = new Map<string, Requirement>()
   let protectedExcerpts = 0
   let inherited: Priority = 'unspecified'
@@ -136,24 +155,46 @@ export function extractRequirements(text: string): Extraction {
     }
     if ((header || sectionHeading.test(prefix)) && (colon < 0 || !excerpt.slice(colon + 1).trim())) continue
     const content = (header || sectionHeading.test(prefix)) && colon >= 0 ? excerpt.slice(colon + 1).trim() : excerpt
-    const ambiguous = isAmbiguous(content)
+    const normalizedContent = normalize(content)
+    const durations = detectDurations(normalizedContent, recognizedSkills(content).ids.length)
+    const ambiguous = isAmbiguous(durations.length ? withoutDurations(normalizedContent, durations) : content)
     const linePriority = priorityOf(content)
     const mixedPriority = requiredCue.test(normalize(content)) && preferredCue.test(normalize(content))
-    const parts = ambiguous ? [content] : content.split(/,|\s+(?:and|et)\s+/iu).map(part => part.trim()).filter(Boolean)
+    const parts = ambiguous || durations.length ? [content] : content.split(/,|\s+(?:and|et)\s+/iu).map(part => part.trim()).filter(Boolean)
     for (const part of parts) {
       const { ids: skillIds, residual } = recognizedSkills(part)
       const partPriority = priorityOf(part)
       const priority = partPriority !== 'unspecified' ? partPriority : mixedPriority ? 'unspecified' : inherited !== 'unspecified' ? inherited : linePriority
       const sources = unique([...(heading && priority === inherited ? [heading] : []), part])
-      // An unknown list fragment or an unrecognised line is kept for human review.
-      if (!skillIds.length || (!ambiguous && hasUninterpretedContent(residual))) add(null, priority, sources, 'unrecognized')
-      for (const skillId of skillIds) add(skillId, priority, sources, ambiguous || (mixedPriority && partPriority === 'unspecified') ? 'ambiguous' : undefined)
+      // Seniority is recorded separately from skills. Public position dates are never
+      // interpreted as years of experience with a particular technology.
+      if (durations.length) {
+        const general = isGeneralExperience(normalizedContent, skillIds.length)
+        const unclear = ambiguous || durations.length > 1 || durations.some(item => item.kind === 'ambiguous') || (!general && skillIds.length !== 1)
+        const scope = unclear ? 'ambiguous' : general ? 'general' : 'skill'
+        for (const duration of durations) {
+          const { start, end, ...bounds } = duration
+          experienceConstraints.push({ id: `d${experienceConstraints.length}`, source:part, priority, scope, skillIds:scope === 'skill' ? skillIds : [], ...bounds, verification:'UNVERIFIED' })
+        }
+        // A general duration is not an unrecognised technical skill. Preserve an
+        // unresolved scope or a genuinely unknown remainder for explicit review.
+        const stripped = withoutDurations(normalizedContent, durations)
+          .replace(/\b(?:professional|industry|work|professionnelle?|pratique|utilisation|usage|experience[s]?|hands-on|working|worked|years?|ans?|annees?|months?|mois)\b/gu,' ')
+          .replace(/\b[dl]'/gu,' ')
+        const remaining = recognizedSkills(stripped).residual
+        if ((!skillIds.length && !general) || (!unclear && hasUninterpretedContent(remaining))) add(null, priority, sources, 'unrecognized')
+        for (const skillId of skillIds) add(skillId, priority, sources, unclear || (mixedPriority && partPriority === 'unspecified') ? 'ambiguous' : undefined)
+      } else {
+        // An unknown list fragment or an unrecognised line is kept for human review.
+        if (!skillIds.length || (!ambiguous && hasUninterpretedContent(residual))) add(null, priority, sources, 'unrecognized')
+        for (const skillId of skillIds) add(skillId, priority, sources, ambiguous || (mixedPriority && partPriority === 'unspecified') ? 'ambiguous' : undefined)
+      }
     }
     // Inline headings explicitly qualify this excerpt. Only standalone headings
     // may carry over to following lines.
     if (header && colon >= 0) { inherited = 'unspecified'; heading = '' }
   }
-  return { requirements, protectedExcerpts }
+  return { requirements, protectedExcerpts, experienceConstraints }
 }
 
 export function isReviewable(text: string, row: Requirement): boolean {
@@ -220,14 +261,15 @@ function aspirationMatches(text: string, profile: PublicProfile, language: Langu
 export function analyzeOffer(text: string, rows: Requirement[], language: Language) {
   const profile = candidateProfile(language)
   const { accepted, excluded, uninterpreted, conflicting } = acceptedRequirements(text, rows)
-  const matches = accepted.map(requirement => matchRequirement(requirement, profile))
+  const experienceConstraints = extractRequirements(text).experienceConstraints
+  const matches = accepted.map(requirement => ({ ...matchRequirement(requirement, profile), experienceConstraints:experienceConstraints.filter(constraint => constraint.scope === 'skill' && constraint.skillIds.includes(requirement.skillId!) && requirement.sources.includes(constraint.source)) }))
   const groups = priorities.map(priority => {
     const group = matches.filter(match => match.requirement.priority === priority)
     return { priority, total: group.length, counts: Object.fromEntries(matchStatuses.map(status => [status, group.filter(match => match.status === status).length])) as Record<MatchStatus, number> }
   })
   return {
     dictionaryVersion: DICTIONARY_VERSION, rulesVersion: MATCHING_RULES_VERSION,
-    matches, groups, excluded, uninterpreted, conflicting,
+    matches, groups, excluded, uninterpreted, conflicting, experienceConstraints,
     protectedExcerpts: splitExcerpts(text).filter(isProtectedExcerpt).length,
     transferable: matches.filter(match => match.status === 'TRANSFERABLE'),
     development: matches.filter(match => match.status === 'UNKNOWN' || match.status === 'TRANSFERABLE'),

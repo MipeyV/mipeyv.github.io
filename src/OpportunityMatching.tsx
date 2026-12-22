@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Evidence } from './candidateProfile'
-import { analyzeOffer, extractRequirements, isReviewable, matchStatuses, priorities, skillById } from './matching'
-import type { Match, MatchStatus, Priority, Requirement } from './matching'
-import { DICTIONARY_VERSION, MATCHING_RULES_VERSION, skillRules } from './matchingRules'
+import { analyzeOffer, extractRequirements, isReviewable, matchStatuses, priorities, skillById, MATCHING_RULES_VERSION } from './matching'
+import type { ExperienceConstraint, Match, MatchStatus, Priority, Requirement } from './matching'
+import { DICTIONARY_VERSION, skillRules } from './matchingRules'
 import type { Language } from './profile'
 
 const messages = {
@@ -29,6 +29,8 @@ const messages = {
     aspirationIntro: 'Thèmes professionnels en commun avec les intérêts explicitement publiés. Les autres aspects de l’offre restent à discuter.',
     details: 'Correspondances et justifications', evidence: 'Preuves et éléments publics',
     explanation: { DOCUMENTED: 'Le profil public contient des éléments étayant cette compétence. Le niveau demandé reste à vérifier.', DECLARED: 'Cette compétence figure dans la liste publique des compétences déclarées.', TRANSFERABLE: 'La règle relie cette exigence à une capacité publique connexe. Son application dans ce contexte reste à confirmer.', UNKNOWN: 'Le profil public et les règles actuelles fournissent trop peu d’information pour conclure sur cette compétence.' },
+    durationHeading: 'Contraintes d’ancienneté', durationStatus: 'Ancienneté demandée : non vérifiée', durationGeneral: 'Expérience professionnelle générale', durationAmbiguous: 'Formulation ou périmètre à vérifier', durationHelp: 'Les durées demandées sont examinées séparément des compétences. Les dates du parcours ne prouvent pas la durée d’utilisation d’une technologie.',
+    minimum: 'Au moins', maximum: 'Au plus', more: 'Plus de', less: 'Moins de', range: 'à', year: 'an', years: 'ans', month: 'mois', months: 'mois',
     version: 'Dictionnaire', rules: 'Règles', note: 'Cette comparaison aide à préparer un échange humain. Elle ne calcule aucun score global ni décision de recrutement.',
   },
   en: {
@@ -54,6 +56,8 @@ const messages = {
     aspirationIntro: 'Professional themes shared with explicitly published interests. Other aspects of the role remain open for discussion.',
     details: 'Matches and supporting evidence', evidence: 'Public evidence and references',
     explanation: { DOCUMENTED: 'The public profile contains evidence supporting this skill. The required proficiency remains to be verified.', DECLARED: 'This skill appears in the publicly declared skills list.', TRANSFERABLE: 'The rule connects this requirement to a related public capability. Its application in this context needs confirmation.', UNKNOWN: 'The public profile and current rules provide insufficient information to draw a conclusion about this skill.' },
+    durationHeading: 'Experience duration requirements', durationStatus: 'Required experience duration: unverified', durationGeneral: 'General professional experience', durationAmbiguous: 'Wording or scope needs review', durationHelp: 'Requested durations are considered separately from skills. Career dates do not establish how long a particular technology was used.',
+    minimum: 'At least', maximum: 'At most', more: 'More than', less: 'Less than', range: 'to', year: 'year', years: 'years', month: 'month', months: 'months',
     version: 'Dictionary', rules: 'Rules', note: 'This comparison supports a human conversation. It calculates no overall score or hiring decision.',
   },
 } as const
@@ -72,12 +76,37 @@ function EvidenceLinks({ evidence, label, descriptions = true }: { evidence: Evi
 function Status({ status, copy }: { status: MatchStatus; copy: Copy }) {
   return <span className={'match-status ' + status.toLowerCase()}><span aria-hidden="true">{icons[status]}</span> {copy.statuses[status]}</span>
 }
+function durationLabel(constraint: ExperienceConstraint, language: Language, copy: Copy) {
+  const amount = (months: number) => months % 12 === 0
+    ? `${(months / 12).toLocaleString(language)} ${months === 12 ? copy.year : copy.years}`
+    : `${months.toLocaleString(language)} ${months === 1 ? copy.month : copy.months}`
+  switch (constraint.kind) {
+    case 'minimum': return `${constraint.exclusive ? copy.more : copy.minimum} ${amount(constraint.minimumMonths!)}`
+    case 'maximum': return `${constraint.exclusive ? copy.less : copy.maximum} ${amount(constraint.maximumMonths!)}`
+    case 'range': return `${amount(constraint.minimumMonths!)} ${copy.range} ${amount(constraint.maximumMonths!)}`
+    case 'specified': return amount(constraint.specifiedMonths!)
+    case 'ambiguous': return copy.durationAmbiguous
+  }
+}
+function DurationNotices({ constraints, language, copy }: { constraints: ExperienceConstraint[]; language: Language; copy: Copy }) {
+  if (!constraints.length) return null
+  return <section className="matching-notice" aria-label={copy.durationHeading}>
+    <h4 className="matching-duration-heading">{copy.durationHeading}</h4>
+    <p>{copy.durationHelp}</p>
+    <ul className="matching-list">{constraints.map(constraint => <li key={constraint.id}>
+      <strong>{copy.durationStatus}</strong>
+      <p>{durationLabel(constraint, language, copy)} · {constraint.scope === 'skill' ? constraint.skillIds.map(id => skillLabel(id, language)).join(', ') : constraint.scope === 'general' ? copy.durationGeneral : copy.durationAmbiguous} · {copy.priorities[constraint.priority]}</p>
+      <q>{constraint.source}</q>
+    </li>)}</ul>
+  </section>
+}
 function MatchDetails({ match, language, copy }: { match: Match; language: Language; copy: Copy }) {
   return <article className="match-detail">
     <div className="match-detail-heading"><h4>{skillLabel(match.requirement.skillId, language)}</h4><Status status={match.status} copy={copy} /></div>
     <p className="matching-muted">{copy.priorities[match.requirement.priority]}</p>
     <Excerpts sources={match.requirement.sources} label={copy.sources} />
     <p>{match.explanation?.[language] ?? copy.explanation[match.status]}</p>
+    {match.experienceConstraints?.map(constraint => <p className="matching-issue" key={constraint.id}><strong>{copy.durationStatus}</strong> — {durationLabel(constraint, language, copy)}</p>)}
     {match.status === 'TRANSFERABLE' && <p className="matching-muted">{copy.explanation.TRANSFERABLE}</p>}
     <EvidenceLinks evidence={match.evidence} label={copy.evidence} />
   </article>
@@ -87,6 +116,7 @@ export default function OpportunityMatching({ text, language, busy }: { text: st
   const copy = messages[language]
   const [rows, setRows] = useState<Requirement[] | null>(null)
   const [protectedExcerpts, setProtectedExcerpts] = useState(0)
+  const [experienceConstraints, setExperienceConstraints] = useState<ExperienceConstraint[]>([])
   const [analyzed, setAnalyzed] = useState(false)
   const resultsHeading = useRef<HTMLHeadingElement>(null)
   const results = useMemo(() => analyzed && rows ? analyzeOffer(text, rows, language) : null, [analyzed, rows, text, language])
@@ -97,6 +127,7 @@ export default function OpportunityMatching({ text, language, busy }: { text: st
     const extraction = extractRequirements(text)
     setRows(extraction.requirements)
     setProtectedExcerpts(extraction.protectedExcerpts)
+    setExperienceConstraints(extraction.experienceConstraints)
     setAnalyzed(false)
   }
   function update(id: string, patch: Partial<Requirement>) {
@@ -114,6 +145,7 @@ export default function OpportunityMatching({ text, language, busy }: { text: st
     {rows && <>
       {!rows.some(row => row.include) && <p role="status" className="matching-notice">{copy.noRecognized}</p>}
       {protectedExcerpts > 0 && <p className="matching-notice">{copy.protected} — {protectedExcerpts}</p>}
+      {!results && <DurationNotices constraints={experienceConstraints} language={language} copy={copy} />}
       <fieldset className="matching-review" disabled={busy}>
         <legend className="matching-muted">{copy.reviewCount}</legend>
         {rows.map((row, i) => <div className="matching-row" key={row.id}>
@@ -134,6 +166,7 @@ export default function OpportunityMatching({ text, language, busy }: { text: st
     {results && <section className="matching-results" aria-labelledby="matching-results-title">
       <h3 id="matching-results-title" tabIndex={-1} ref={resultsHeading}>{copy.results}</h3>
       <p className="matching-muted">{copy.note}</p>
+      <DurationNotices constraints={results.experienceConstraints} language={language} copy={copy} />
       <div className="matching-counts" role="status"><span>{copy.reviewed} — <strong>{results.matches.length}</strong></span><span>{copy.excluded} — <strong>{results.excluded}</strong></span><span>{copy.uninterpreted} — <strong>{results.uninterpreted}</strong></span>{results.protectedExcerpts > 0 && <span>{copy.protected} — <strong>{results.protectedExcerpts}</strong></span>}</div>
       {results.conflicting > 0 && <p className="matching-notice">{copy.conflict}</p>}
       <div className="matching-dimensions">

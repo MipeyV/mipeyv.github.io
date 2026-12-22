@@ -77,3 +77,19 @@ describe('P1 portfolio', () => {
     }
   })
 })
+
+describe('P2 opportunity intake', () => {
+  it('keeps pasted text during language changes and clears it on request without saving it', async () => {
+    render(<App />)
+    const textarea = screen.getByRole('textbox', { name: 'Texte de l’offre' })
+    await userEvent.type(textarea, 'Recherche ML, Python')
+    expect((textarea as HTMLTextAreaElement).value).toBe('Recherche ML, Python')
+    await userEvent.click(screen.getByRole('button', { name: 'EN' }))
+    const english = screen.getByRole('textbox', { name: 'Job description' }) as HTMLTextAreaElement
+    expect(english.value).toBe('Recherche ML, Python')
+    expect(screen.getByText('Explainable matching will be added in the next step. No score is calculated here.')).toBeTruthy()
+    expect(Object.keys(localStorage)).toEqual(['portfolio-language'])
+    await userEvent.click(screen.getByRole('button', { name: 'Clear' }))
+    expect(english.value).toBe('')
+  })
+})

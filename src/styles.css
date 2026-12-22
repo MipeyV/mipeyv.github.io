@@ -110,3 +110,40 @@ nav { display: flex; align-items: center; gap: clamp(14px, 2.8vw, 30px); flex-wr
   .footer { flex-direction: column; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
+
+/* Local offer intake */
+.opportunity-head { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: end; margin-bottom: 32px; }
+.opportunity-head > p { color: var(--muted); font-size: 1.05rem; }
+.opportunity-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, .8fr); gap: 20px; align-items: start; }
+.offer-panel, .offer-profile { background: white; border: 1px solid var(--border); border-radius: 16px; padding: 26px; min-width: 0; }
+.offer-upload { display: grid; gap: 7px; padding: 18px; border: 1px dashed #7b9585; border-radius: 9px; background: #edf2eb; }
+.offer-upload strong { color: var(--ink); }
+.offer-upload span, .offer-privacy, .offer-file, .offer-next, .offer-actions p { color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+.offer-upload .offer-picker { justify-self: start; font-size: .85rem; min-height: 44px; }
+.offer-privacy { margin-top: 12px; }
+.offer-label { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; margin: 22px 0 7px; }
+.offer-label label { font-weight: 680; }
+.offer-label span { font-size: .8rem; color: var(--muted); }
+.offer-panel textarea { display: block; width: 100%; min-height: 190px; resize: vertical; font: inherit; font-size: .95rem; line-height: 1.5; border: 1px solid #8da099; border-radius: 8px; padding: 13px; color: var(--ink); background: white; }
+.offer-panel textarea:disabled { background: #f0f3ef; opacity: 1; }
+.offer-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
+.offer-actions .btn { flex: 0 0 auto; background: white; min-height: 44px; }
+.offer-actions .btn:disabled { cursor: default; color: #64736d; border-color: #9eaaa5; background: #edf0ed; }
+.offer-actions p { flex: 1; min-width: 120px; }
+.offer-file { margin-top: 8px; }
+.offer-error { margin-top: 12px; border: 1px solid #af5a4a; color: #752c20; background: #fff3ef; border-radius: 8px; padding: 10px 12px; font-size: .9rem; }
+.offer-next { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+.offer-profile h3 { font-size: 1.35rem; }
+.offer-summary { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 19px; }
+.offer-summary div { padding: 12px; background: #edf2eb; border-radius: 8px; display: flex; flex-direction: column-reverse; gap: 2px; }
+.offer-summary dt { font-size: .78rem; color: var(--muted); line-height: 1.4; }
+.offer-summary dd { font-size: 1.7rem; font-weight: 700; color: var(--accent); line-height: 1.2; }
+.offer-profile details { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 15px; font-size: .9rem; color: var(--muted); }
+.offer-profile summary { color: var(--accent); cursor: pointer; font-weight: 680; }
+.offer-profile h4 { margin: 15px 0 5px; font-size: .95rem; color: var(--ink); }
+.offer-profile ul { margin-block: 4px; padding-left: 20px; }
+.offer-profile a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 830px) {
+  .opportunity-head, .opportunity-grid { grid-template-columns: 1fr; gap: 18px; }
+  .offer-panel, .offer-profile { padding: 20px; }
+}

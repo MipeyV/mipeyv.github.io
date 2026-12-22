@@ -73,6 +73,7 @@ nav { display: flex; align-items: center; gap: clamp(14px, 2.8vw, 30px); flex-wr
 .project-content > p:not(.entry-date) { margin-top: 10px; color: var(--muted); margin-bottom: 17px; }
 .tags { display: flex; flex-wrap: wrap; list-style: none; gap: 7px; padding: 0; margin: 0; }
 .project-content .tags { margin-top: auto; }
+.project-link { margin-top: 16px; color: var(--accent); font-weight: 680; text-underline-offset: 3px; }
 .tags li { background: #edf2eb; border: 1px solid #c8d6ca; color: #244b3e; border-radius: 6px; padding: 4px 9px; font-size: .8rem; line-height: 1.4; font-weight: 620; }
 .skill-card { border-top: 2px solid var(--accent); padding-top: 17px; }
 .skill-card .tags { margin-top: 14px; }

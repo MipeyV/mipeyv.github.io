@@ -34,11 +34,25 @@ describe('P1 portfolio', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(profile.en.headline)
   })
 
-  it('only links approved professional destinations and has no dead CV link', () => {
+  it('links approved professional destinations and the language-appropriate CV', async () => {
     render(<App />)
     expect(screen.getAllByRole('link', { name: /Mon GitHub/ }).every(a => a.getAttribute('href') === links.github)).toBe(true)
-    expect(screen.queryByRole('link', { name: /Télécharger le CV/ })).toBeNull()
-    expect(screen.queryByRole('link', { name: 'LinkedIn' })).toBeNull()
+    expect(screen.getByRole('link', { name: 'LinkedIn' }).getAttribute('href')).toBe(links.linkedIn)
+    expect(screen.getAllByRole('link', { name: profile.fr.cvLabel }).every(a => a.getAttribute('href') === links.cv.fr && a.hasAttribute('download'))).toBe(true)
+    await userEvent.click(screen.getByRole('button', { name: 'EN' }))
+    expect(screen.getAllByRole('link', { name: profile.en.cvLabel }).every(a => a.getAttribute('href') === links.cv.en && a.hasAttribute('download'))).toBe(true)
+    expect(screen.queryByRole('link', { name: profile.fr.cvLabel })).toBeNull()
+  })
+
+  it('links every public project in both languages', async () => {
+    render(<App />)
+    for (const project of profile.fr.projects) {
+      expect(screen.getByRole('link', { name: profile.fr.projectLink + ' : ' + project.title }).getAttribute('href')).toBe(project.url)
+    }
+    await userEvent.click(screen.getByRole('button', { name: 'EN' }))
+    for (const project of profile.en.projects) {
+      expect(screen.getByRole('link', { name: profile.en.projectLink + ' : ' + project.title }).getAttribute('href')).toBe(project.url)
+    }
   })
 
   it('keeps content sections aligned across languages', () => {

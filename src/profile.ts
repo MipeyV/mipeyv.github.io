@@ -1,6 +1,6 @@
 export type Language = 'fr' | 'en'
 type Entry = { title: string; organization: string; date: string; description: string }
-type Project = { title: string; category: string; description: string; tools: string[] }
+type Project = { title: string; category: string; description: string; tools: string[]; url: string }
 type Skill = { title: string; items: string[] }
 
 export interface Copy {
@@ -19,6 +19,7 @@ export interface Copy {
   educationTitle: string
   experience: Entry[]
   education: Entry[]
+  projectLink: string
   projectsIntro: string
   projects: Project[]
   skillsIntro: string
@@ -33,8 +34,8 @@ export interface Copy {
 // Only validated public information and links. Add approved redacted PDF files under public/cv/.
 export const links: { github: string; linkedIn: string | null; cv: Record<Language, string | null> } = {
   github: 'https://github.com/MipeyV',
-  linkedIn: null,
-  cv: { fr: null, en: null },
+  linkedIn: 'https://www.linkedin.com/in/micka%C3%ABl-vo/',
+  cv: { fr: '/cv/Mickael_Vo_CV_Public_FR.pdf', en: '/cv/Mickael_Vo_CV_Public_EN.pdf' },
 }
 
 export const profile: Record<Language, Copy> = {
@@ -61,27 +62,33 @@ export const profile: Record<Language, Copy> = {
       title: 'Data Scientist / ML Engineer (alternance)',
       organization: 'Direct Assurance · Groupe AXA',
       date: '2025 — 2027',
-      description: 'Modélisation statistique, apprentissage automatique et industrialisation de modèles. Travail à l’interface entre expérimentation, ingénierie logicielle et enjeux métier.',
+      description: 'Modélisation prédictive dans l’assurance, apprentissage supervisé, recherche appliquée et industrialisation de pipelines ML : automatisation, tests, déploiement et monitoring.',
+    }, {
+      title: 'Assistant conducteur de travaux (stage)',
+      organization: 'Burobox',
+      date: '2022 · 2 mois',
+      description: 'Première expérience professionnelle dans le domaine du génie civil et de la conduite de travaux.',
     }],
     education: [
       { title: 'Cycle ingénieur — Intelligence artificielle & Data Science', organization: 'Télécom Paris · Institut Polytechnique de Paris', date: '2023 — 2027', description: 'Apprentissage automatique, mathématiques appliquées, optimisation et informatique.' },
-      { title: 'Classe préparatoire ATS', organization: 'Sciences et ingénierie', date: '2022 — 2023', description: 'Approfondissement des mathématiques et des sciences de l’ingénieur.' },
-      { title: 'DUT Génie civil', organization: 'Formation technologique', date: '2020 — 2022', description: 'Première culture d’ingénierie, de modélisation et de résolution de problèmes concrets.' },
+      { title: 'Classe préparatoire ATS', organization: 'Lycée Robert Doisneau', date: '2022 — 2023', description: 'Sciences industrielles et mathématiques approfondies. 6e national au concours ATS.' },
+      { title: 'DUT Génie civil', organization: 'Université Gustave Eiffel', date: '2020 — 2022', description: 'Construction durable, modélisation et résolution de problèmes concrets.' },
     ],
+    projectLink: 'Voir le projet sur GitHub',
     projectsIntro: 'Des réalisations et axes d’exploration qui reflètent mon intérêt pour la recherche appliquée, les systèmes et l’expérimentation.',
     projects: [
-      { title: 'Modélisation prédictive', category: 'Machine learning appliqué', description: 'Conception, évaluation et comparaison de modèles supervisés pour des problématiques de prédiction.', tools: ['Python', 'Machine learning', 'Évaluation'] },
-      { title: 'Apprentissage par renforcement', category: 'Projet académique', description: 'Exploration des méthodes de décision séquentielle et de l’apprentissage par renforcement profond.', tools: ['Python', 'DQN', 'Expérimentation'] },
-      { title: 'Portfolio intelligent', category: 'Projet personnel', description: 'Ce site : une base bilingue qui évoluera vers un outil de rapprochement profil–opportunités et un assistant documenté.', tools: ['React', 'TypeScript', 'GitHub Pages'] },
+      { title: 'Financial-MDL', category: 'Recherche appliquée · Finance', description: 'Sélection de variables par Minimum Description Length pour la prévision de volatilité financière. Une expérience Ridge sur jeu de test réduit le nombre de variables de 40 % avec une RMSE supérieure de 0,77 %.', tools: ['Python', 'MDL', 'Séries temporelles'], url: 'https://github.com/MipeyV/financial-mdl' },
+      { title: 'FGI Deepfake Detection', category: 'Projet académique · Deep Learning', description: 'Réimplémentation d’un article BMVC 2024 sur la détection de deepfakes par incohérences audio-visuelles, avec des modèles de référence et une architecture multimodale modulaire.', tools: ['PyTorch', 'Vision', 'Audio'], url: 'https://github.com/MipeyV/fgi-deepfake-detection-pytorch' },
+      { title: 'Notebook-to-Kedro', category: 'Projet personnel · Open source', description: 'Outil pour transformer un sous-ensemble de notebooks Jupyter en pipelines Kedro modulaires : analyse, planification et génération de code révisable.', tools: ['Python', 'Kedro', 'MLOps'], url: 'https://github.com/MipeyV/notebook-to-kedro' },
     ],
     skillsIntro: 'Des compétences que je mobilise et continue à approfondir.',
     skills: [
-      { title: 'Data & apprentissage', items: ['Python', 'scikit-learn', 'XGBoost', 'CatBoost', 'Statistiques', 'Optimisation'] },
-      { title: 'Ingénierie & MLOps', items: ['Git', 'Tests', 'Spark', 'Databricks', 'MLflow', 'CI/CD'] },
+      { title: 'Data & apprentissage', items: ['Python', 'SQL', 'scikit-learn', 'XGBoost', 'CatBoost', 'PyTorch', 'TensorFlow', 'Statistiques', 'Optimisation'] },
+      { title: 'Ingénierie & MLOps', items: ['Git', 'pytest', 'PySpark', 'Databricks', 'Kedro', 'MLflow', 'Azure DevOps', 'CI/CD'] },
       { title: 'Recherche & méthodes', items: ['Expérimentation', 'Évaluation de modèles', 'Mathématiques appliquées', 'Résolution de problèmes'] },
     ],
     contactTitle: 'Explorons les opportunités.',
-    contactText: 'Je m’intéresse aux projets qui combinent rigueur scientifique, ingénierie et impact concret, dans des secteurs variés. Retrouvez mes travaux publics sur GitHub.',
+    contactText: 'Je m’intéresse aux projets qui combinent rigueur scientifique, ingénierie et impact concret, dans des secteurs variés. Retrouvez mes travaux publics sur GitHub et contactez-moi sur LinkedIn.',
     cvLabel: 'Télécharger le CV (FR)',
     linkedInLabel: 'LinkedIn',
     footer: 'Portfolio professionnel · Mickaël VO',
@@ -109,27 +116,33 @@ export const profile: Record<Language, Copy> = {
       title: 'Data Scientist / ML Engineer (apprenticeship)',
       organization: 'Direct Assurance · AXA Group',
       date: '2025 — 2027',
-      description: 'Statistical modelling, machine learning and model deployment, at the intersection of experimentation, software engineering and business needs.',
+      description: 'Predictive modelling in insurance, supervised learning, applied research and ML pipelines: automation, testing, deployment and monitoring.',
+    }, {
+      title: 'Assistant site manager (internship)',
+      organization: 'Burobox',
+      date: '2022 · 2 months',
+      description: 'First professional experience in civil engineering and site management.',
     }],
     education: [
       { title: 'Engineering degree — Artificial Intelligence & Data Science', organization: 'Télécom Paris · Institut Polytechnique de Paris', date: '2023 — 2027', description: 'Machine learning, applied mathematics, optimisation and computer science.' },
-      { title: 'ATS preparatory programme', organization: 'Science and engineering', date: '2022 — 2023', description: 'Advanced mathematics and engineering science studies.' },
-      { title: 'University diploma in Civil Engineering (DUT)', organization: 'Technical higher education', date: '2020 — 2022', description: 'Foundations in engineering, modelling and practical problem-solving.' },
+      { title: 'ATS preparatory programme', organization: 'Lycée Robert Doisneau', date: '2022 — 2023', description: 'Advanced mathematics and industrial sciences. Ranked 6th nationwide in the ATS entrance examination.' },
+      { title: 'University diploma in Civil Engineering (DUT)', organization: 'Université Gustave Eiffel', date: '2020 — 2022', description: 'Sustainable construction, modelling and practical problem-solving.' },
     ],
+    projectLink: 'View project on GitHub',
     projectsIntro: 'Selected work and areas of exploration reflecting my interest in applied research, systems and experimentation.',
     projects: [
-      { title: 'Predictive modelling', category: 'Applied machine learning', description: 'Designing, evaluating and comparing supervised learning models for prediction problems.', tools: ['Python', 'Machine learning', 'Evaluation'] },
-      { title: 'Reinforcement learning', category: 'Academic project', description: 'Exploring sequential decision-making methods and deep reinforcement learning.', tools: ['Python', 'DQN', 'Experimentation'] },
-      { title: 'Intelligent portfolio', category: 'Personal project', description: 'This website: a bilingual foundation that will evolve into an opportunity matching tool and a source-backed assistant.', tools: ['React', 'TypeScript', 'GitHub Pages'] },
+      { title: 'Financial-MDL', category: 'Applied research · Finance', description: 'Minimum Description Length feature selection for financial volatility forecasting. A Ridge held-out experiment uses 40% fewer features for a 0.77% increase in RMSE.', tools: ['Python', 'MDL', 'Time series'], url: 'https://github.com/MipeyV/financial-mdl' },
+      { title: 'FGI Deepfake Detection', category: 'Academic project · Deep Learning', description: 'Reimplementation of a BMVC 2024 paper on deepfake detection through audiovisual inconsistencies, with baseline models and a modular multimodal architecture.', tools: ['PyTorch', 'Vision', 'Audio'], url: 'https://github.com/MipeyV/fgi-deepfake-detection-pytorch' },
+      { title: 'Notebook-to-Kedro', category: 'Personal project · Open source', description: 'Tool for converting a controlled subset of Jupyter notebooks into modular Kedro pipelines: analysis, planning and reviewable code generation.', tools: ['Python', 'Kedro', 'MLOps'], url: 'https://github.com/MipeyV/notebook-to-kedro' },
     ],
     skillsIntro: 'Skills I use and continue to develop.',
     skills: [
-      { title: 'Data & learning', items: ['Python', 'scikit-learn', 'XGBoost', 'CatBoost', 'Statistics', 'Optimisation'] },
-      { title: 'Engineering & MLOps', items: ['Git', 'Testing', 'Spark', 'Databricks', 'MLflow', 'CI/CD'] },
+      { title: 'Data & learning', items: ['Python', 'SQL', 'scikit-learn', 'XGBoost', 'CatBoost', 'PyTorch', 'TensorFlow', 'Statistics', 'Optimisation'] },
+      { title: 'Engineering & MLOps', items: ['Git', 'pytest', 'PySpark', 'Databricks', 'Kedro', 'MLflow', 'Azure DevOps', 'CI/CD'] },
       { title: 'Research & methods', items: ['Experimentation', 'Model evaluation', 'Applied mathematics', 'Problem-solving'] },
     ],
     contactTitle: 'Let’s explore opportunities.',
-    contactText: 'I am interested in projects that bring together scientific rigour, engineering and real-world impact across industries. Find my public work on GitHub.',
+    contactText: 'I am interested in projects that bring together scientific rigour, engineering and real-world impact across industries. Find my public work on GitHub and connect with me on LinkedIn.',
     cvLabel: 'Download CV (EN)',
     linkedInLabel: 'LinkedIn',
     footer: 'Professional portfolio · Mickaël VO',

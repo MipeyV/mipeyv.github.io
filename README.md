@@ -34,7 +34,7 @@ After content review, merge the P1 PR. In GitHub **Settings → Pages → Build 
 
 Content lives in `src/profile.ts` with paired FR/EN variants. Only public, approved professional information belongs in this repository, including branches and history. Treat CV files, private links, personal contact details, internal metrics and confidential project data as excluded until explicitly approved.
 
-CV download and LinkedIn links are conditional: add approved redacted PDFs under `public/cv/` and set their paths in the profile; verify both files and links before merging. Never commit original private CVs or secrets. P2 will process job descriptions locally by default; P3 must not expose private documents or model credentials to the browser.
+Approved web CVs are stored under `public/cv/`, with language-specific download links and a professional LinkedIn link in the profile. Replace only with reviewed public versions; verify both files and links before merging. Never commit original private CVs or secrets. P2 will process job descriptions locally by default; P3 must not expose private documents or model credentials to the browser.
 
 ## Workflow
 

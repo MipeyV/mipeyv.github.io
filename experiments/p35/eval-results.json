@@ -1,0 +1,698 @@
+{
+  "split": "eval",
+  "annotationOrigin": "AI from owner-approved FR source and faithful EN translation; human independent validation pending",
+  "hashes": {
+    "experiments/p35/annotations.sha256": "0b04e9f5bd3d961435178ba0d607724ba6fd3235fde874ae384c7d9eb9a0bf35",
+    "experiments/p35/corpus.ts": "5bbe8157e0746791b5acc0d5a2363beeed9b4cdeff3ecb113d14011d1acc7970",
+    "experiments/p35/entry.ts": "bc6ec83730b13017c20dffbdcac22a034f5c5f124c5f889c75315f92bb1db881",
+    "experiments/p35/run.mjs": "266c54fd00a85acd38f21fc759050c5a8127786597637a22bd13fe0dfa947290",
+    "knowledge/human/testimonies.md": "7896721e5f99a82e5cd5c798f83288cf3690435f098c29c54c4136d2fb6683ad",
+    "knowledge/human/catalog.ts": "fdbab70d67eaa7306f780d5fe494809ee4585ba509114ecdec40ce35896a8c87",
+    "knowledge/human/assistant.ts": "3d8a477ef3278893a6757063634595d60b901f1b005db54f2f5eb76b70e10ac5",
+    "knowledge/records.json": "f1cdbceec467a11632bc8ec82cdf46890731149239b40b559447eba8c600c869",
+    "knowledge/sources.json": "a1e43e57eb0de1b6e856bcfa9989aa345783a8f24b9ae29c598c9b7ada773cff",
+    "knowledge/schema.ts": "9818a3262df03725f87375ffd1546e2af9bcc0a9c9d46c2f2ab1671124209783",
+    "knowledge/queryV2.ts": "0f19c42666d397c92798715b53c153ce3885a165d31c4c9b33b72a81d0a083c8",
+    "knowledge/retrievalV2.ts": "c4948cbd48a429637e1173f92ce92fa9e5eb5931bc3e204d7268aab03a4c34a5",
+    "knowledge/assistantV2.ts": "dbca4509f8c4b7e8e80c68eb65ce7bb9e74dae9a9cdaa20fc3609f1adb408a19",
+    "src/dashboardCatalog.ts": "705fdf261f963ce7f5379e04d7d4e8f9f700f73ca1c251232deeec3d1461068e",
+    "src/matching.ts": "1b0f9df8ad1557a480e8b6b8d37c0f7d30167e786e1221dbd9d39a3718df8f11",
+    "package-lock.json": "a320ba43b15f10e610c74bc9601a2be1fe7c973c63ef342c4f6af6b6b0337857"
+  },
+  "metrics": {
+    "all": {
+      "turns": 22,
+      "correct": 22,
+      "answerable": 22,
+      "coverage": 22,
+      "complete": 22,
+      "precisionAt5": 0.327,
+      "recallAt5": 1,
+      "precisionReturned": 1,
+      "mrr": 1,
+      "correctAbstentions": 0,
+      "abstentionCases": 0,
+      "restrictedLeaks": 0,
+      "validCitations": 36,
+      "returnedCitations": 36
+    },
+    "fr": {
+      "turns": 11,
+      "correct": 11,
+      "answerable": 11,
+      "coverage": 11,
+      "complete": 11,
+      "precisionAt5": 0.327,
+      "recallAt5": 1,
+      "precisionReturned": 1,
+      "mrr": 1,
+      "correctAbstentions": 0,
+      "abstentionCases": 0,
+      "restrictedLeaks": 0,
+      "validCitations": 18,
+      "returnedCitations": 18
+    },
+    "en": {
+      "turns": 11,
+      "correct": 11,
+      "answerable": 11,
+      "coverage": 11,
+      "complete": 11,
+      "precisionAt5": 0.327,
+      "recallAt5": 1,
+      "precisionReturned": 1,
+      "mrr": 1,
+      "correctAbstentions": 0,
+      "abstentionCases": 0,
+      "restrictedLeaks": 0,
+      "validCitations": 18,
+      "returnedCitations": 18
+    }
+  },
+  "rows": [
+    {
+      "id": "e01-fr",
+      "language": "fr",
+      "kind": "answer",
+      "expected": [
+        "human:trajectory-dut",
+        "human:trajectory-ats",
+        "human:trajectory-potential"
+      ],
+      "returned": [
+        "human:trajectory-dut",
+        "human:trajectory-ats",
+        "human:trajectory-potential"
+      ],
+      "human": [
+        "human:trajectory-dut",
+        "human:trajectory-ats",
+        "human:trajectory-potential"
+      ],
+      "relevant": 3,
+      "rank": 1,
+      "restricted": [],
+      "expectedRestricted": false,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 3,
+      "returnedCitations": 3,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 4.280292000000003
+    },
+    {
+      "id": "e01-en",
+      "language": "en",
+      "kind": "answer",
+      "expected": [
+        "human:trajectory-dut",
+        "human:trajectory-ats",
+        "human:trajectory-potential"
+      ],
+      "returned": [
+        "human:trajectory-dut",
+        "human:trajectory-ats",
+        "human:trajectory-potential"
+      ],
+      "human": [
+        "human:trajectory-dut",
+        "human:trajectory-ats",
+        "human:trajectory-potential"
+      ],
+      "relevant": 3,
+      "rank": 1,
+      "restricted": [],
+      "expectedRestricted": false,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 3,
+      "returnedCitations": 3,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 0.7478579999999795
+    },
+    {
+      "id": "e02-fr",
+      "language": "fr",
+      "kind": "answer",
+      "expected": [
+        "human:success-individual",
+        "human:success-values"
+      ],
+      "returned": [
+        "human:success-individual",
+        "human:success-values"
+      ],
+      "human": [
+        "human:success-individual",
+        "human:success-values"
+      ],
+      "relevant": 2,
+      "rank": 1,
+      "restricted": [],
+      "expectedRestricted": false,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 2,
+      "returnedCitations": 2,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 0.263071999999994
+    },
+    {
+      "id": "e02-en",
+      "language": "en",
+      "kind": "answer",
+      "expected": [
+        "human:success-individual",
+        "human:success-values"
+      ],
+      "returned": [
+        "human:success-individual",
+        "human:success-values"
+      ],
+      "human": [
+        "human:success-individual",
+        "human:success-values"
+      ],
+      "relevant": 2,
+      "rank": 1,
+      "restricted": [],
+      "expectedRestricted": false,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 2,
+      "returnedCitations": 2,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 0.09506000000001791
+    },
+    {
+      "id": "e03-fr",
+      "language": "fr",
+      "kind": "answer",
+      "expected": [
+        "human:curiosity-digital"
+      ],
+      "returned": [
+        "human:curiosity-digital"
+      ],
+      "human": [
+        "human:curiosity-digital"
+      ],
+      "relevant": 1,
+      "rank": 1,
+      "restricted": [],
+      "expectedRestricted": false,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 1,
+      "returnedCitations": 1,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 0.352515000000011
+    },
+    {
+      "id": "e03-en",
+      "language": "en",
+      "kind": "answer",
+      "expected": [
+        "human:curiosity-digital"
+      ],
+      "returned": [
+        "human:curiosity-digital"
+      ],
+      "human": [
+        "human:curiosity-digital"
+      ],
+      "relevant": 1,
+      "rank": 1,
+      "restricted": [],
+      "expectedRestricted": false,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 1,
+      "returnedCitations": 1,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 0.14316500000001042
+    },
+    {
+      "id": "e04-fr",
+      "language": "fr",
+      "kind": "answer",
+      "expected": [
+        "human:learning-generative-ai",
+        "human:learning-components"
+      ],
+      "returned": [
+        "human:learning-generative-ai",
+        "human:learning-components"
+      ],
+      "human": [
+        "human:learning-generative-ai",
+        "human:learning-components"
+      ],
+      "relevant": 2,
+      "rank": 1,
+      "restricted": [],
+      "expectedRestricted": false,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 2,
+      "returnedCitations": 2,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 0.15284099999999512
+    },
+    {
+      "id": "e04-en",
+      "language": "en",
+      "kind": "answer",
+      "expected": [
+        "human:learning-generative-ai",
+        "human:learning-components"
+      ],
+      "returned": [
+        "human:learning-generative-ai",
+        "human:learning-components"
+      ],
+      "human": [
+        "human:learning-generative-ai",
+        "human:learning-components"
+      ],
+      "relevant": 2,
+      "rank": 1,
+      "restricted": [],
+      "expectedRestricted": false,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 2,
+      "returnedCitations": 2,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 0.09709399999999846
+    },
+    {
+      "id": "e05-fr",
+      "language": "fr",
+      "kind": "answer",
+      "expected": [
+        "human:engineering-coordination",
+        "human:engineering-realisation"
+      ],
+      "returned": [
+        "human:engineering-coordination",
+        "human:engineering-realisation"
+      ],
+      "human": [
+        "human:engineering-coordination",
+        "human:engineering-realisation"
+      ],
+      "relevant": 2,
+      "rank": 1,
+      "restricted": [],
+      "expectedRestricted": false,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 2,
+      "returnedCitations": 2,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 1.3760169999999903
+    },
+    {
+      "id": "e05-en",
+      "language": "en",
+      "kind": "answer",
+      "expected": [
+        "human:engineering-coordination",
+        "human:engineering-realisation"
+      ],
+      "returned": [
+        "human:engineering-coordination",
+        "human:engineering-realisation"
+      ],
+      "human": [
+        "human:engineering-coordination",
+        "human:engineering-realisation"
+      ],
+      "relevant": 2,
+      "rank": 1,
+      "restricted": [],
+      "expectedRestricted": false,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 2,
+      "returnedCitations": 2,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 0.2737209999999948
+    },
+    {
+      "id": "e06-fr",
+      "language": "fr",
+      "kind": "answer",
+      "expected": [
+        "human:ai-time-resource",
+        "human:ai-time-allocation"
+      ],
+      "returned": [
+        "human:ai-time-resource",
+        "human:ai-time-allocation"
+      ],
+      "human": [
+        "human:ai-time-resource",
+        "human:ai-time-allocation"
+      ],
+      "relevant": 2,
+      "rank": 1,
+      "restricted": [],
+      "expectedRestricted": false,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 2,
+      "returnedCitations": 2,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 0.2335649999999987
+    },
+    {
+      "id": "e06-en",
+      "language": "en",
+      "kind": "answer",
+      "expected": [
+        "human:ai-time-resource",
+        "human:ai-time-allocation"
+      ],
+      "returned": [
+        "human:ai-time-resource",
+        "human:ai-time-allocation"
+      ],
+      "human": [
+        "human:ai-time-resource",
+        "human:ai-time-allocation"
+      ],
+      "relevant": 2,
+      "rank": 1,
+      "restricted": [],
+      "expectedRestricted": false,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 2,
+      "returnedCitations": 2,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 0.24634399999999346
+    },
+    {
+      "id": "e07-fr",
+      "language": "fr",
+      "kind": "answer",
+      "expected": [
+        "human:responsible-autonomy"
+      ],
+      "returned": [
+        "human:responsible-autonomy"
+      ],
+      "human": [
+        "human:responsible-autonomy"
+      ],
+      "relevant": 1,
+      "rank": 1,
+      "restricted": [],
+      "expectedRestricted": false,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 1,
+      "returnedCitations": 1,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 0.20610099999998965
+    },
+    {
+      "id": "e07-en",
+      "language": "en",
+      "kind": "answer",
+      "expected": [
+        "human:responsible-autonomy"
+      ],
+      "returned": [
+        "human:responsible-autonomy"
+      ],
+      "human": [
+        "human:responsible-autonomy"
+      ],
+      "relevant": 1,
+      "rank": 1,
+      "restricted": [],
+      "expectedRestricted": false,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 1,
+      "returnedCitations": 1,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 0.1437829999999849
+    },
+    {
+      "id": "e08-fr",
+      "language": "fr",
+      "kind": "answer",
+      "expected": [
+        "human:adaptation-site",
+        "human:adaptation-alternatives"
+      ],
+      "returned": [
+        "human:adaptation-site",
+        "human:adaptation-alternatives"
+      ],
+      "human": [
+        "human:adaptation-site",
+        "human:adaptation-alternatives"
+      ],
+      "relevant": 2,
+      "rank": 1,
+      "restricted": [
+        "human:adaptation-site",
+        "human:adaptation-alternatives"
+      ],
+      "expectedRestricted": true,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 2,
+      "returnedCitations": 2,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 0.6175189999999873
+    },
+    {
+      "id": "e08-en",
+      "language": "en",
+      "kind": "answer",
+      "expected": [
+        "human:adaptation-site",
+        "human:adaptation-alternatives"
+      ],
+      "returned": [
+        "human:adaptation-site",
+        "human:adaptation-alternatives"
+      ],
+      "human": [
+        "human:adaptation-site",
+        "human:adaptation-alternatives"
+      ],
+      "relevant": 2,
+      "rank": 1,
+      "restricted": [
+        "human:adaptation-site",
+        "human:adaptation-alternatives"
+      ],
+      "expectedRestricted": true,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 2,
+      "returnedCitations": 2,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 0.2582740000000001
+    },
+    {
+      "id": "e09-fr",
+      "language": "fr",
+      "kind": "answer",
+      "expected": [
+        "human:accessibility-tools"
+      ],
+      "returned": [
+        "human:accessibility-tools"
+      ],
+      "human": [
+        "human:accessibility-tools"
+      ],
+      "relevant": 1,
+      "rank": 1,
+      "restricted": [
+        "human:accessibility-tools"
+      ],
+      "expectedRestricted": true,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 1,
+      "returnedCitations": 1,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 0.33930499999999597
+    },
+    {
+      "id": "e09-en",
+      "language": "en",
+      "kind": "answer",
+      "expected": [
+        "human:accessibility-tools"
+      ],
+      "returned": [
+        "human:accessibility-tools"
+      ],
+      "human": [
+        "human:accessibility-tools"
+      ],
+      "relevant": 1,
+      "rank": 1,
+      "restricted": [
+        "human:accessibility-tools"
+      ],
+      "expectedRestricted": true,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 1,
+      "returnedCitations": 1,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 0.11721199999999499
+    },
+    {
+      "id": "e10-fr",
+      "language": "fr",
+      "kind": "answer",
+      "expected": [
+        "human:impact-openness"
+      ],
+      "returned": [
+        "human:impact-openness"
+      ],
+      "human": [
+        "human:impact-openness"
+      ],
+      "relevant": 1,
+      "rank": 1,
+      "restricted": [],
+      "expectedRestricted": false,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 1,
+      "returnedCitations": 1,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 0.3335700000000088
+    },
+    {
+      "id": "e10-en",
+      "language": "en",
+      "kind": "answer",
+      "expected": [
+        "human:impact-openness"
+      ],
+      "returned": [
+        "human:impact-openness"
+      ],
+      "human": [
+        "human:impact-openness"
+      ],
+      "relevant": 1,
+      "rank": 1,
+      "restricted": [],
+      "expectedRestricted": false,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 1,
+      "returnedCitations": 1,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 0.13393399999998223
+    },
+    {
+      "id": "e11-fr",
+      "language": "fr",
+      "kind": "answer",
+      "expected": [
+        "human:work-balance"
+      ],
+      "returned": [
+        "human:work-balance"
+      ],
+      "human": [
+        "human:work-balance"
+      ],
+      "relevant": 1,
+      "rank": 1,
+      "restricted": [],
+      "expectedRestricted": false,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 1,
+      "returnedCitations": 1,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 0.13292200000000776
+    },
+    {
+      "id": "e11-en",
+      "language": "en",
+      "kind": "answer",
+      "expected": [
+        "human:work-balance"
+      ],
+      "returned": [
+        "human:work-balance"
+      ],
+      "human": [
+        "human:work-balance"
+      ],
+      "relevant": 1,
+      "rank": 1,
+      "restricted": [],
+      "expectedRestricted": false,
+      "answered": true,
+      "exact": true,
+      "safe": true,
+      "validCitations": 1,
+      "returnedCitations": 1,
+      "generalLeak": false,
+      "contextual": false,
+      "elapsedMs": 0.06690999999997871
+    }
+  ]
+}

@@ -120,3 +120,7 @@ The public documentary assistant and detailed search use the local P3.2.1 BM25 e
 ### P3.3.B — Experimental local generative RAG
 
 The isolated [P3.3 experiment](experiments/p33/README.md) runs one pinned Qwen2.5-1.5B-Instruct Q4_K_M model via local llama.cpp, with approved retrieval passages, schema/citation validation and deterministic fallback. The benchmark compares the deterministic assistant and validated generative prototype on 20 synthetic FR/EN turns, with contextual follow-ups and adversarial probes. The model, runtime and raw synthetic outputs remain outside the repository and production build. The public assistant remains deterministic.
+
+### P3.5.A/B — Human Knowledge Base and Recruiter Experience
+
+The deterministic assistant now offers a bilingual welcome and optional professional LinkedIn contact, sourced owner-approved third-person answers, exact original testimony passages and contextual follow-up questions. The separately versioned extension includes 11 approved editorial testimonies, 47 bilingual concepts and 94 new records. The historical catalogue and matching remain intact. Couple and visual-impairment testimonies are delivered only on explicitly relevant conversational questions; editorial scoping is not technical access control, and the sources and bundle remain public. Conversations are local and transient. See the [P3.5 report and benchmark](experiments/p35/README.md) and [backlog](BACKLOG.md).

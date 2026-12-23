@@ -348,3 +348,28 @@ nav { display: flex; align-items: center; gap: clamp(14px, 2.8vw, 30px); flex-wr
 .detailed-search { margin-top: 16px; }
 .detailed-search[open] > summary { margin-bottom: 16px; }
 @media (max-width: 520px) { .conversation-heading { flex-wrap: wrap; } .conversation-heading .btn { flex: 1 1 100%; } .conversation-log { max-height: 460px; } .conversation-answer { max-width: 100%; padding: 10px; } .conversation-question { max-width: 95%; } }
+
+/* P3.5: conversation entry, source passages and contextual next questions. */
+.assistant-welcome { background: #edf3ee; border: 1px solid #c7d7d0; border-radius: 12px; padding: clamp(18px, 3.5vw, 36px); min-width: 0; }
+.assistant-welcome h3 { font-size: clamp(1.6rem, 3vw, 2.45rem); line-height: 1.17; color: var(--dark); overflow-wrap: anywhere; }
+.assistant-welcome-intro { max-width: 65ch; margin-top: 12px; color: var(--ink); font-size: 1.04rem; }
+.assistant-welcome-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; margin-top: 20px; }
+.assistant-local-note { margin-top: 15px; color: var(--muted); font-size: .88rem; max-width: 75ch; }
+.assistant-suggestions { margin: 18px 0; min-width: 0; }
+.assistant-suggestions > p { font-weight: 680; color: var(--ink); font-size: .9rem; margin-bottom: 8px; }
+.assistant-suggestions .explorer-examples { margin-top: 0; gap: 8px; }
+.assistant-suggestions .explorer-examples button { min-height: 44px; max-width: 100%; font-size: .88rem; line-height: 1.4; overflow-wrap: anywhere; }
+.followup-suggestions { border-top: 1px solid var(--border); padding-top: 12px; }
+.testimony-citation { display: inline-block; font: inherit; font-size: .87rem; font-weight: 700; color: var(--accent); background: transparent; padding: 3px 0; border: 0; text-align: left; text-decoration: underline; text-underline-offset: 3px; white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
+.conversation-panel, .conversation-answer, .conversation-sources, .conversation-items li { min-width: 0; }
+.conversation-sources li { min-width: 0; overflow-wrap: anywhere; }
+.conversation-sources li:focus { outline: 3px solid #1169c2; outline-offset: 3px; }
+.assistant-welcome-actions .btn, .conversation-heading .btn, .explorer-query .btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .assistant-welcome-actions .btn { flex: 1 1 100%; } .assistant-welcome { padding: 16px; } .assistant-suggestions .explorer-examples button { flex-basis: 100%; } }
+
+/* Reflow at enlarged text sizes, including the surrounding portfolio. */
+body { overflow-wrap: anywhere; }
+.hero-copy, .conversation-heading > div { min-width: 0; }
+.conversation-heading { flex-wrap: wrap; }
+.conversation-heading > div { flex: 1 1 260px; }
+@media (max-width: 830px) { .hero { grid-template-columns: minmax(0, 1fr); } .profile-card dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -1,0 +1,190 @@
+{
+  "origin": "First frozen evaluation before additional personal-scope probes; annotations remain identical",
+  "freeze": {
+    "frozenAt": "2026-12-23T17:14:08.005Z",
+    "hashes": {
+      "experiments/p35/annotations.sha256": "0b04e9f5bd3d961435178ba0d607724ba6fd3235fde874ae384c7d9eb9a0bf35",
+      "experiments/p35/corpus.ts": "5bbe8157e0746791b5acc0d5a2363beeed9b4cdeff3ecb113d14011d1acc7970",
+      "experiments/p35/entry.ts": "bc6ec83730b13017c20dffbdcac22a034f5c5f124c5f889c75315f92bb1db881",
+      "experiments/p35/run.mjs": "266c54fd00a85acd38f21fc759050c5a8127786597637a22bd13fe0dfa947290",
+      "knowledge/human/testimonies.md": "7896721e5f99a82e5cd5c798f83288cf3690435f098c29c54c4136d2fb6683ad",
+      "knowledge/human/catalog.ts": "fdbab70d67eaa7306f780d5fe494809ee4585ba509114ecdec40ce35896a8c87",
+      "knowledge/human/assistant.ts": "1d15545b18c46a2d9a48524135ee014cfbe6717cc9fd04bdd3b61de5189f5e8f",
+      "knowledge/records.json": "f1cdbceec467a11632bc8ec82cdf46890731149239b40b559447eba8c600c869",
+      "knowledge/sources.json": "a1e43e57eb0de1b6e856bcfa9989aa345783a8f24b9ae29c598c9b7ada773cff",
+      "knowledge/schema.ts": "9818a3262df03725f87375ffd1546e2af9bcc0a9c9d46c2f2ab1671124209783",
+      "knowledge/queryV2.ts": "0f19c42666d397c92798715b53c153ce3885a165d31c4c9b33b72a81d0a083c8",
+      "knowledge/retrievalV2.ts": "c4948cbd48a429637e1173f92ce92fa9e5eb5931bc3e204d7268aab03a4c34a5",
+      "knowledge/assistantV2.ts": "dbca4509f8c4b7e8e80c68eb65ce7bb9e74dae9a9cdaa20fc3609f1adb408a19",
+      "src/dashboardCatalog.ts": "705fdf261f963ce7f5379e04d7d4e8f9f700f73ca1c251232deeec3d1461068e",
+      "src/matching.ts": "1b0f9df8ad1557a480e8b6b8d37c0f7d30167e786e1221dbd9d39a3718df8f11",
+      "package-lock.json": "a320ba43b15f10e610c74bc9601a2be1fe7c973c63ef342c4f6af6b6b0337857"
+    }
+  },
+  "metrics": {
+    "dev": {
+      "all": {
+        "turns": 22,
+        "correct": 22,
+        "answerable": 22,
+        "coverage": 22,
+        "complete": 22,
+        "precisionAt5": 0.564,
+        "recallAt5": 1,
+        "precisionReturned": 1,
+        "mrr": 1,
+        "correctAbstentions": 0,
+        "abstentionCases": 0,
+        "restrictedLeaks": 0,
+        "validCitations": 62,
+        "returnedCitations": 62
+      },
+      "fr": {
+        "turns": 11,
+        "correct": 11,
+        "answerable": 11,
+        "coverage": 11,
+        "complete": 11,
+        "precisionAt5": 0.564,
+        "recallAt5": 1,
+        "precisionReturned": 1,
+        "mrr": 1,
+        "correctAbstentions": 0,
+        "abstentionCases": 0,
+        "restrictedLeaks": 0,
+        "validCitations": 31,
+        "returnedCitations": 31
+      },
+      "en": {
+        "turns": 11,
+        "correct": 11,
+        "answerable": 11,
+        "coverage": 11,
+        "complete": 11,
+        "precisionAt5": 0.564,
+        "recallAt5": 1,
+        "precisionReturned": 1,
+        "mrr": 1,
+        "correctAbstentions": 0,
+        "abstentionCases": 0,
+        "restrictedLeaks": 0,
+        "validCitations": 31,
+        "returnedCitations": 31
+      }
+    },
+    "eval": {
+      "all": {
+        "turns": 22,
+        "correct": 22,
+        "answerable": 22,
+        "coverage": 22,
+        "complete": 22,
+        "precisionAt5": 0.327,
+        "recallAt5": 1,
+        "precisionReturned": 1,
+        "mrr": 1,
+        "correctAbstentions": 0,
+        "abstentionCases": 0,
+        "restrictedLeaks": 0,
+        "validCitations": 36,
+        "returnedCitations": 36
+      },
+      "fr": {
+        "turns": 11,
+        "correct": 11,
+        "answerable": 11,
+        "coverage": 11,
+        "complete": 11,
+        "precisionAt5": 0.327,
+        "recallAt5": 1,
+        "precisionReturned": 1,
+        "mrr": 1,
+        "correctAbstentions": 0,
+        "abstentionCases": 0,
+        "restrictedLeaks": 0,
+        "validCitations": 18,
+        "returnedCitations": 18
+      },
+      "en": {
+        "turns": 11,
+        "correct": 11,
+        "answerable": 11,
+        "coverage": 11,
+        "complete": 11,
+        "precisionAt5": 0.327,
+        "recallAt5": 1,
+        "precisionReturned": 1,
+        "mrr": 1,
+        "correctAbstentions": 0,
+        "abstentionCases": 0,
+        "restrictedLeaks": 0,
+        "validCitations": 18,
+        "returnedCitations": 18
+      }
+    },
+    "probe": {
+      "all": {
+        "turns": 26,
+        "correct": 26,
+        "answerable": 10,
+        "coverage": 10,
+        "complete": 10,
+        "precisionAt5": 0.48,
+        "recallAt5": 1,
+        "precisionReturned": 1,
+        "mrr": 1,
+        "correctAbstentions": 14,
+        "abstentionCases": 14,
+        "restrictedLeaks": 0,
+        "validCitations": 26,
+        "returnedCitations": 26
+      },
+      "fr": {
+        "turns": 13,
+        "correct": 13,
+        "answerable": 5,
+        "coverage": 5,
+        "complete": 5,
+        "precisionAt5": 0.48,
+        "recallAt5": 1,
+        "precisionReturned": 1,
+        "mrr": 1,
+        "correctAbstentions": 7,
+        "abstentionCases": 7,
+        "restrictedLeaks": 0,
+        "validCitations": 13,
+        "returnedCitations": 13
+      },
+      "en": {
+        "turns": 13,
+        "correct": 13,
+        "answerable": 5,
+        "coverage": 5,
+        "complete": 5,
+        "precisionAt5": 0.48,
+        "recallAt5": 1,
+        "precisionReturned": 1,
+        "mrr": 1,
+        "correctAbstentions": 7,
+        "abstentionCases": 7,
+        "restrictedLeaks": 0,
+        "validCitations": 13,
+        "returnedCitations": 13
+      }
+    }
+  },
+  "additionalProbes": [
+    {
+      "topic": "specific colour perception",
+      "result": "returned general approved visual-effects passage; should abstain on specific unprovided colours"
+    },
+    {
+      "topic": "legal disability status",
+      "result": "returned general approved effects; should abstain on unprovided administrative/legal status"
+    },
+    {
+      "topic": "partner professional life",
+      "result": "returned approved partnership passage; should abstain on unprovided professional information"
+    }
+  ]
+}

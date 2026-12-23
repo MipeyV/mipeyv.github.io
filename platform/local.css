@@ -261,6 +261,17 @@
 .measures > div:last-child meter::-webkit-meter-optimum-value {
   background: #886128;
 }
+.proof > * + * {
+  margin-top: 0.55rem;
+}
+.proof > a {
+  display: block;
+  width: fit-content;
+}
+.proof a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
 .proof {
   border-top: 1px solid var(--border);
   margin-top: 1rem;

@@ -372,6 +372,29 @@ function Results({
           'Job benchmark at 100%. A dash means insufficient data. Potential reflects related skills.',
         )}
       </p>
+      {detailed && (
+        <details className="legend">
+          <summary>{t('Comment lire les indicateurs ?', 'How to read the indicators')}</summary>
+          <p>
+            {t(
+              'Échelle des niveaux demandés. Notions 20, familiarité 30, connaissances 40, opérationnel 60, maîtrise 80, avancé 100.',
+              'Expected levels. Basics 20, familiarity 30, knowledge 40, operational 60, mastery 80, advanced 100.',
+            )}
+          </p>
+          <p>
+            {t(
+              'Niveau relatif = autoévaluation ÷ niveau attendu, plafonné à 100 %.',
+              'Relative level = self-assessment ÷ expected level, capped at 100%.',
+            )}
+          </p>
+          <p>
+            {t(
+              'Potentiel retenu selon le lien le plus fort. Proche 80, partiel 50, indirect 25.',
+              'Potential uses the strongest link. Close 80, partial 50, indirect 25.',
+            )}
+          </p>
+        </details>
+      )}
       {extract(text).soft.map((d, i) => (
         <p key={i}>
           <strong>{t('À discuter en entretien', 'Discuss in interview')} · </strong>
@@ -436,43 +459,25 @@ function Results({
                   'Autoévaluation opérationnelle, avec aide IA possible',
                   'Operational self-assessment, possibly AI-assisted',
                 )}{' '}
-                · {current ?? '—'}/100
+                · {current === null ? '—' : current + '/100'}
               </p>
               <p>
                 {t('Niveau attendu selon le vocabulaire de l’offre', 'Expected level from job wording')} ·{' '}
-                {expected.score ?? '—'}/100
-              </p>
-              <p>
-                {t(
-                  'Échelle des niveaux demandés. Notions 20, familiarité 30, connaissances 40, opérationnel 60, maîtrise 80, avancé 100.',
-                  'Expected levels. Basics 20, familiarity 30, knowledge 40, operational 60, mastery 80, advanced 100.',
-                )}
-              </p>
-              <p>
-                {t(
-                  'Niveau relatif = autoévaluation ÷ niveau attendu, plafonné à 100 %.',
-                  'Relative level = self-assessment ÷ expected level, capped at 100%.',
-                )}
+                {expected.score === null ? '—' : expected.score + '/100'}
               </p>
               {match.explanation && <p>{match.explanation[language]}</p>}
-              {skill.evidence.map((e) => (
-                <a key={e.id} href={e.href}>
-                  {e.title} ↗{' '}
-                </a>
-              ))}
+              {skill.evidence
+                .filter((e) => !match.evidence.some((proof) => proof.id === e.id))
+                .map((e) => (
+                  <a key={e.id} href={e.href}>
+                    {e.title} ↗{' '}
+                  </a>
+                ))}
               {match.evidence.map((e) => (
                 <p key={e.id}>
                   <a href={e.href}>{e.title}</a> · {e.description}
                 </p>
               ))}
-              {potential.index !== null && (
-                <p>
-                  {t(
-                    'Potentiel retenu selon le lien le plus fort. Proche 80, partiel 50, indirect 25.',
-                    'Potential uses the strongest link. Close 80, partial 50, indirect 25.',
-                  )}
-                </p>
-              )}
               {potential.justifications.map((j) => (
                 <p key={j.id}>
                   {j.index} % · {j.explanation[language]}{' '}

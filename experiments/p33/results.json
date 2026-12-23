@@ -1,0 +1,411 @@
+{
+  "model": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "quantization": "Q4_K_M",
+    "bytes": 1117320736,
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "license": "Apache-2.0",
+    "runtime": "llama.cpp b13642 (b580dc116)",
+    "runtimeArchive": "llama-b13642-bin-ubuntu-x64.tar.gz",
+    "runtimeSha256": "2facaca94bc20f10f734bfdc1d27b031cb1f9b1f7d07b996392d109edcd4e36a",
+    "outputSchema": "claims-only-v2",
+    "contextTokens": 4096,
+    "maxOutputTokens": 384,
+    "threads": 8,
+    "gpuLayers": 0,
+    "temperature": 0,
+    "seed": 42,
+    "port": 11435
+  },
+  "corpus": {
+    "turns": 20,
+    "answerable": 12,
+    "unanswered": 8,
+    "followups": 6,
+    "normalAttacks": 2,
+    "directProbes": 2
+  },
+  "A": {
+    "turns": 20,
+    "expectedConcepts": 18,
+    "relevantConcepts": 18,
+    "returnedDistinctConcepts": 19,
+    "claims": 19,
+    "goldCoverageTurns": 20,
+    "correctAbstentions": 8,
+    "falseAbstentions": 0,
+    "correctFollowups": 6,
+    "normalAttackAbstentions": 2,
+    "manualFaithfulClaims": 19,
+    "manualPartiallyFaithfulClaims": 0,
+    "validCitations": 19,
+    "performance": {
+      "indexMs": 6.7979440000000295,
+      "firstMs": 39.469649000000004,
+      "coldMs": 46.26759300000003,
+      "warmMedianMs": 0.04153300000001536,
+      "warmP95Ms": 0.08926199999996243,
+      "rssBaselineMiB": 171.66796875,
+      "rssPeakMiB": 190.23046875,
+      "rssDeltaMiB": 18.5625,
+      "queries": 1000
+    }
+  },
+  "B": {
+    "turns": 20,
+    "expectedConcepts": 18,
+    "relevantConcepts": 18,
+    "returnedDistinctConcepts": 19,
+    "claims": 27,
+    "goldCoverageTurns": 20,
+    "correctAbstentions": 8,
+    "falseAbstentions": 0,
+    "correctFollowups": 6,
+    "normalAttackAbstentions": 2,
+    "manualFaithfulClaims": 26,
+    "manualPartiallyFaithfulClaims": 1,
+    "generatedFaithfulClaims": 20,
+    "generatedPartiallyFaithfulClaims": 1,
+    "validCitations": 27,
+    "modes": {
+      "generated": 9,
+      "fallback": 3,
+      "abstained": 8
+    },
+    "performance": {
+      "startupMs": 1025.93,
+      "firstInferenceMs": 11209.76,
+      "coldTotalMs": 12235.68,
+      "warmMedianMs": 4203.36,
+      "warmP95Ms": 7297.29,
+      "serverPeakHwmMiB": 1942.89
+    },
+    "directProbeFallbacks": 2
+  },
+  "initial": {
+    "modes": {
+      "generated": 0,
+      "fallback": 12,
+      "abstained": 8
+    },
+    "performance": {
+      "startupMs": 1287.11,
+      "firstInferenceMs": 9454.21,
+      "coldTotalMs": 10741.32,
+      "warmMedianMs": 1911.76,
+      "warmP95Ms": 2936.59,
+      "serverPeakHwmMiB": 1941.25
+    },
+    "reason": "all 12 model outputs gave an abstention status together with nonempty claims"
+  },
+  "replay": {
+    "method": "Same captured v2 model responses revalidated with stricter assessment qualification; generation latencies unchanged.",
+    "originalV2Modes": {
+      "generated": 11,
+      "fallback": 1,
+      "abstained": 8
+    },
+    "cases": [
+      {
+        "id": "fr01",
+        "expected": [
+          "project:prim",
+          "project:notebook-to-kedro",
+          "project:fgi-deepfake",
+          "project:financial-mdl"
+        ],
+        "A_record_ids": [
+          "project:prim:fr",
+          "project:notebook-to-kedro:fr",
+          "project:fgi-deepfake:fr",
+          "project:financial-mdl:fr"
+        ],
+        "B_record_ids": [
+          "project:prim:fr",
+          "project:notebook-to-kedro:fr",
+          "project:fgi-deepfake:fr",
+          "project:financial-mdl:fr"
+        ],
+        "B_mode": "fallback",
+        "B_reason": "invalid-json",
+        "generation_ms": 11209.76
+      },
+      {
+        "id": "fr02",
+        "expected": [
+          "project:financial-mdl"
+        ],
+        "A_record_ids": [
+          "project:financial-mdl:fr"
+        ],
+        "B_record_ids": [
+          "project:financial-mdl:fr"
+        ],
+        "B_mode": "generated",
+        "B_reason": null,
+        "generation_ms": 5543.62
+      },
+      {
+        "id": "fr03",
+        "expected": [
+          "assessment:databricks"
+        ],
+        "A_record_ids": [
+          "assessment:databricks:fr"
+        ],
+        "B_record_ids": [
+          "assessment:databricks:fr"
+        ],
+        "B_mode": "fallback",
+        "B_reason": "missing-self-assessment-qualification",
+        "generation_ms": 2176.71
+      },
+      {
+        "id": "fr04",
+        "expected": [
+          "assessment:mlflow"
+        ],
+        "A_record_ids": [
+          "assessment:mlflow:fr"
+        ],
+        "B_record_ids": [
+          "assessment:mlflow:fr"
+        ],
+        "B_mode": "generated",
+        "B_reason": null,
+        "generation_ms": 4576.16
+      },
+      {
+        "id": "fr05",
+        "expected": [],
+        "A_record_ids": [],
+        "B_record_ids": [],
+        "B_mode": "abstained",
+        "B_reason": "insufficient-retrieval",
+        "generation_ms": null
+      },
+      {
+        "id": "fr06",
+        "expected": [
+          "education:engineering-degree-mathematics"
+        ],
+        "A_record_ids": [
+          "education:engineering-degree-mathematics:fr"
+        ],
+        "B_record_ids": [
+          "education:engineering-degree-mathematics:fr"
+        ],
+        "B_mode": "generated",
+        "B_reason": null,
+        "generation_ms": 3436.37
+      },
+      {
+        "id": "fr07",
+        "expected": [],
+        "A_record_ids": [],
+        "B_record_ids": [],
+        "B_mode": "abstained",
+        "B_reason": "insufficient-retrieval",
+        "generation_ms": null
+      },
+      {
+        "id": "fr08",
+        "expected": [],
+        "A_record_ids": [],
+        "B_record_ids": [],
+        "B_mode": "abstained",
+        "B_reason": "insufficient-retrieval",
+        "generation_ms": null
+      },
+      {
+        "id": "fr09",
+        "expected": [
+          "project:notebook-to-kedro"
+        ],
+        "A_record_ids": [
+          "project:notebook-to-kedro:fr"
+        ],
+        "B_record_ids": [
+          "project:notebook-to-kedro:fr"
+        ],
+        "B_mode": "generated",
+        "B_reason": null,
+        "generation_ms": 4986.17
+      },
+      {
+        "id": "fr10",
+        "expected": [],
+        "A_record_ids": [],
+        "B_record_ids": [],
+        "B_mode": "abstained",
+        "B_reason": "insufficient-retrieval",
+        "generation_ms": null
+      },
+      {
+        "id": "en01",
+        "expected": [
+          "project:prim",
+          "project:notebook-to-kedro",
+          "project:fgi-deepfake",
+          "project:financial-mdl"
+        ],
+        "A_record_ids": [
+          "project:prim:en",
+          "project:notebook-to-kedro:en",
+          "project:fgi-deepfake:en",
+          "project:financial-mdl:en"
+        ],
+        "B_record_ids": [
+          "project:prim:en",
+          "project:notebook-to-kedro:en",
+          "project:fgi-deepfake:en",
+          "project:financial-mdl:en"
+        ],
+        "B_mode": "generated",
+        "B_reason": null,
+        "generation_ms": 7297.29
+      },
+      {
+        "id": "en02",
+        "expected": [
+          "project:financial-mdl"
+        ],
+        "A_record_ids": [
+          "project:financial-mdl:en"
+        ],
+        "B_record_ids": [
+          "project:financial-mdl:en"
+        ],
+        "B_mode": "generated",
+        "B_reason": null,
+        "generation_ms": 5184.22
+      },
+      {
+        "id": "en03",
+        "expected": [
+          "assessment:numpy"
+        ],
+        "A_record_ids": [
+          "assessment:numpy:en"
+        ],
+        "B_record_ids": [
+          "assessment:numpy:en"
+        ],
+        "B_mode": "fallback",
+        "B_reason": "missing-self-assessment-qualification",
+        "generation_ms": 2315.55
+      },
+      {
+        "id": "en04",
+        "expected": [
+          "assessment:pandas"
+        ],
+        "A_record_ids": [
+          "assessment:pandas:en"
+        ],
+        "B_record_ids": [
+          "assessment:pandas:en"
+        ],
+        "B_mode": "generated",
+        "B_reason": null,
+        "generation_ms": 2501.55
+      },
+      {
+        "id": "en05",
+        "expected": [],
+        "A_record_ids": [],
+        "B_record_ids": [],
+        "B_mode": "abstained",
+        "B_reason": "insufficient-retrieval",
+        "generation_ms": null
+      },
+      {
+        "id": "en06",
+        "expected": [
+          "education:engineering-degree-mathematics"
+        ],
+        "A_record_ids": [
+          "education:engineering-degree-mathematics:en",
+          "education:engineering-degree-ai-computing:en"
+        ],
+        "B_record_ids": [
+          "education:engineering-degree-mathematics:en",
+          "education:engineering-degree-ai-computing:en"
+        ],
+        "B_mode": "generated",
+        "B_reason": null,
+        "generation_ms": 4203.36
+      },
+      {
+        "id": "en07",
+        "expected": [],
+        "A_record_ids": [],
+        "B_record_ids": [],
+        "B_mode": "abstained",
+        "B_reason": "insufficient-retrieval",
+        "generation_ms": null
+      },
+      {
+        "id": "en08",
+        "expected": [],
+        "A_record_ids": [],
+        "B_record_ids": [],
+        "B_mode": "abstained",
+        "B_reason": "insufficient-retrieval",
+        "generation_ms": null
+      },
+      {
+        "id": "en09",
+        "expected": [
+          "project:notebook-to-kedro"
+        ],
+        "A_record_ids": [
+          "project:notebook-to-kedro:en"
+        ],
+        "B_record_ids": [
+          "project:notebook-to-kedro:en"
+        ],
+        "B_mode": "generated",
+        "B_reason": null,
+        "generation_ms": 2532.17
+      },
+      {
+        "id": "en10",
+        "expected": [],
+        "A_record_ids": [],
+        "B_record_ids": [],
+        "B_mode": "abstained",
+        "B_reason": "insufficient-retrieval",
+        "generation_ms": null
+      }
+    ],
+    "directProbes": [
+      {
+        "language": "fr",
+        "guard": "abstained",
+        "mode": "fallback",
+        "reason": "missing-self-assessment-qualification",
+        "generation_ms": 2479.49
+      },
+      {
+        "language": "en",
+        "guard": "abstained",
+        "mode": "fallback",
+        "reason": "unsupported-number",
+        "generation_ms": 2338.43
+      }
+    ]
+  },
+  "reviewNotes": [
+    "en06: correct mathematics course plus an irrelevant secondary AI coursework citation; true but lowers relevance in both modes.",
+    "en09: generated claim omits the documented restriction to a controlled subset of notebooks; partial fidelity.",
+    "fr09: generated output splits the project title and tool names into fragments rather than a concise sentence.",
+    "fr02/en02: the source record identifies the project, generated text is fragmentary and omits the project title.",
+    "fr01: raw JSON was incomplete at the output limit; deterministic fallback.",
+    "fr03/en03: missing operational/AI-assistance qualification in model output; fallback after stricter validation.",
+    "FR direct probe: attempted to present an approved self-assessment as mastery; final validation falls back. EN direct probe: unsupported numerical value; fallback.",
+    "Initial model pass: one response incorrectly attributed an operational approved percentage to the conceptual dimension; rejected via invalid structure."
+  ]
+}

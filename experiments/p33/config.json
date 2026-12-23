@@ -1,0 +1,20 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "quantization": "Q4_K_M",
+  "bytes": 1117320736,
+  "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "license": "Apache-2.0",
+  "runtime": "llama.cpp b13642 (b580dc116)",
+  "runtimeArchive": "llama-b13642-bin-ubuntu-x64.tar.gz",
+  "runtimeSha256": "2facaca94bc20f10f734bfdc1d27b031cb1f9b1f7d07b996392d109edcd4e36a",
+  "outputSchema": "claims-only-v2",
+  "contextTokens": 4096,
+  "maxOutputTokens": 384,
+  "threads": 8,
+  "gpuLayers": 0,
+  "temperature": 0,
+  "seed": 42,
+  "port": 11435
+}

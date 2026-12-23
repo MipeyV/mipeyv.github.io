@@ -80,3 +80,23 @@ The original P2.3 engine is preserved byte-for-byte in `src/matchingV1.ts`; the 
 ### P3.1 — bilingual public knowledge base
 
 The versioned [knowledge base](knowledge/README.md) contains approved public records and source references in JSON, including reviewed visible supplements from the two public CVs. `node knowledge/generate.mjs --check` validates reproducibility; `npm test` checks integrity and FR/EN consistency. The knowledge catalog is kept outside the production web build, and the P2.3.1 deterministic matcher remains in production.
+
+### P2.3.2 — Skills and learning potential dashboard
+
+Run analysis directly after entering an offer. The compact review and the uninterpreted excerpts/metadata can be expanded for correction. The dashboard extends the vocabulary locally (70 skills), recognises preferred-skill headings in both languages and keeps the v1.0.1 status rules. Public CV references from P3.1 supplement the personal matrix separately. Filters, sorting and domain summaries operate on distinct included skills.
+
+- **Expected proficiency:** explicit local FR/EN qualifiers map to 20 (notions), 30 (familiarity), 40 (knowledge/academic practice), 60 (operational use), 80 (mastery/autonomy), or 100 (advanced expertise). Unspecified or contradictory levels remain unknown. The expected level is the 100% reference. When both levels are known, relative fit = `min(100, current / expected × 100)`. This is a conventional indicator. Experience durations remain separate and unverified.
+- **Personal matrix:** `src/skillsPotential.ts` contains 42 personal skills supported by public portfolio/CV references, with related skill IDs and P3.1-compatible source identifiers. All approved levels, dates and technology-specific durations start empty. Optional local simulation accepts intermediate numeric values, is explicitly labelled, and stays in memory until disabled, cleared or reloaded. Owner-approved assessments require an explicit editorial update.
+- **Learning potential:** 29 directed and individually justified relationships link public evidence to related skills. The strongest evidenced edge gives 80 (close), 50 (partial), or 25 (indirect). Missing evidence yields “Not assessed”. Relations are hypotheses and do not propagate transitively or change the core status or proficiency. Examples include applied mathematics → stochastic optimisation, PySpark → Spark, Databricks/PySpark → Fabric, MLOps → Docker/Kubernetes/monitoring/orchestration, and PyTorch/deep learning → computer vision/NLP/multimodal methods. Technical context: [PySpark](https://spark.apache.org/docs/latest/api/python/), [Fabric runtime](https://learn.microsoft.com/en-us/fabric/data-engineering/runtime), [Kubernetes](https://kubernetes.io/docs/concepts/overview/), [PyTorch](https://docs.pytorch.org/tutorials/intro.html). No success probability, learning time or overall hiring score is calculated.
+
+**Personal levels awaiting explicit validation (42):**
+
+| Domain | Skills |
+| --- | --- |
+| Software engineering | Python, Git, pytest, Java, TypeScript, C++, C |
+| Data & MLOps | SQL, MLOps, PySpark, Databricks, Kedro, MLflow, Azure DevOps, CI/CD, ML monitoring |
+| Data science & AI | Machine learning, Predictive modelling, Model evaluation, Deep learning, Multimodal deep learning, scikit-learn, XGBoost, CatBoost, PyTorch, TensorFlow, Computer vision, NLP, Optuna, OpenCV, LangChain, Ollama, NumPy, pandas |
+| Mathematics & methods | Statistics, Optimization, Applied mathematics, Experimentation, Probability, Time series |
+| Engineering & business analysis | Problem-solving, Civil engineering |
+
+Tests: `npm test -- src/skillsPotential.test.tsx`. The fictional bilingual Data Scientist / ML Engineer offer verifies seven skills, preferred-heading and metadata handling, five-year duration, explicit levels, unknown values, transfer evidence, sorting/filtering and local simulation. The parser is heuristic and vocabulary-limited; review complex or ambiguous excerpts. P2.4, P3.1 and archived rules are preserved.

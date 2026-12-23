@@ -76,3 +76,7 @@ The P2.3 deterministic matcher remains the public production feature. A separate
 ### P2.3.1 — experience duration (deterministic rules v1.0.1)
 
 The original P2.3 engine is preserved byte-for-byte in `src/matchingV1.ts`; the historical benchmark and the P2.4 experiment use that frozen module. The public matcher (`src/matching.ts`, rules v1.0.1, dictionary v1.0.0) detects common numerical and written FR/EN durations, minimum/maximum bounds and ranges, and retains exact excerpts. Duration constraints remain separate from the technical skill denominator. An evidenced skill can be documented while requested seniority is explicitly **unverified**. Career dates do not establish duration of use of a technology. Vague, conflicting, alternative or multi-skill scope is flagged for review, and unrelated versions, dates or time quantities are not treated as experience requirements. The parser is heuristic; unfamiliar wording may require review. The corpus, configurations and results of P2.4 are preserved. Regression tests: `npm test -- src/experienceDuration.test.tsx`.
+
+### P3.1 — bilingual public knowledge base
+
+The versioned [knowledge base](knowledge/README.md) contains approved public records and source references in JSON, including reviewed visible supplements from the two public CVs. `node knowledge/generate.mjs --check` validates reproducibility; `npm test` checks integrity and FR/EN consistency. The knowledge catalog is kept outside the production web build, and the P2.3.1 deterministic matcher remains in production.

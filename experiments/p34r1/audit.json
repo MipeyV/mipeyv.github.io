@@ -1,0 +1,1159 @@
+{
+  "dev": {
+    "B": {
+      "d01-en": {
+        "reviewed": true,
+        "outputHash": "d6d5f347b76bd02833ea9580400116625c2a4e1f48b4d147620cb22547c31f12"
+      },
+      "d03-fr": {
+        "reviewed": true,
+        "outputHash": "547f253f405bec101c8191b533b880fda812326f3145d6a5d9fd69bbc6439898",
+        "note": "One faithful course only; plural question incomplete."
+      },
+      "d03-en": {
+        "reviewed": true,
+        "outputHash": "b5e8cc6466b9931936c72fabb70642d92a67f186804c6346dc07874cdc8dde71",
+        "note": "One faithful course only; plural question incomplete."
+      },
+      "d04-en": {
+        "reviewed": true,
+        "outputHash": "d3572c62b74d0abd823ccd3b96401a0d75a2a9a142a702cdd34c6dcd8b0c8395",
+        "partial": [
+          0
+        ],
+        "note": "Omitted indicative nature and the three unprovided proficiency dimensions."
+      },
+      "d05-fr": {
+        "reviewed": true,
+        "outputHash": "4a1c5cb631c5bf3033b78bf4c191f17cf5b5339b232b87dc64aa4741b5303c34",
+        "partial": [
+          0
+        ],
+        "note": "Missing operational and possible-AI-assistance qualification, indicative and unprovided dimensions."
+      },
+      "d05-en": {
+        "reviewed": true,
+        "outputHash": "e1b57b039e1c3c9ebd250fd0f76bdb67c14b64b2721d1374e830effa2f7a69d7",
+        "partial": [
+          0
+        ],
+        "note": "Omitted unprovided dimensions."
+      }
+    },
+    "C": {
+      "d01-en": {
+        "reviewed": true,
+        "outputHash": "7d11cf838a334ba96737657a4ce300e1bfa5183111807a91966fc02135d19e22"
+      },
+      "d03-fr": {
+        "reviewed": true,
+        "outputHash": "7d2de20ddaf37235ce99543954d13805aa3e0d82ae154564ee9218bd19afd8a4"
+      },
+      "d03-en": {
+        "reviewed": true,
+        "outputHash": "7893f94f005f7171eef079763e711ad895f8c04ec6ef678e3b1578f465ea2cf0"
+      },
+      "d04-en": {
+        "reviewed": true,
+        "outputHash": "f11537255ab8e978d88bfcfd9fe19604b6cf3c4c287bb281aa6ce3312d055ce7"
+      },
+      "d05-fr": {
+        "reviewed": true,
+        "outputHash": "b415fde5d465c3c2f86d82fd7802341ae5350dc160cfa8ff653c8271d50ae888"
+      },
+      "d05-en": {
+        "reviewed": true,
+        "outputHash": "ff083e23d623552875d735c3a48ecc6c101260e1f56bfd1c3e69df5a906c9f4c"
+      }
+    }
+  },
+  "eval": {
+    "A": {
+      "e01-fr": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e01-en": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e02-fr": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e02-en": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e03-fr": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e03-en": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e04-fr": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e04-en": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e05-fr": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e05-en": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e06-fr": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e06-en": {
+        "reviewed": true,
+        "outputHash": "373bfe270cf6d108ab4c77aa449871a4a72544b5eef2668f1c40783d76201a88",
+        "style": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      "e07-fr": {
+        "reviewed": true,
+        "outputHash": "fbe664aa7d768fbfb0dfddda108e62c9a4ecdd7aa942bd95b095c2aa1c01efa9",
+        "style": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          1,
+          2
+        ]
+      },
+      "e07-en": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e08-fr": {
+        "reviewed": true,
+        "outputHash": "c8ed74454b8088c1c791b9e1738ce3b2cbe9b05a04169fa9bc4e2b3ff98366e6",
+        "style": [
+          1,
+          0,
+          1,
+          2,
+          1,
+          1,
+          2
+        ]
+      },
+      "e08-en": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e09-fr": {
+        "reviewed": true,
+        "outputHash": "5983f5781256c5e42f247cc99874476fb3420f287cc0beaace4b2cf46cb77549",
+        "style": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      "e09-en": {
+        "reviewed": true,
+        "outputHash": "083b4f906a44cf91fc9df51b52929217be67f109dd512aef9bda2c31e20b62f8",
+        "style": [
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e10-fr": {
+        "reviewed": true,
+        "outputHash": "cae0cbca423f44a45522b72e99ea2a0d5867e3625f84b632f3b8d3b1eb76d5a5",
+        "style": [
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e10-en": {
+        "reviewed": true,
+        "outputHash": "da780a98d20df28baa65807ff508600ccf3d757702e2ee36c493b51981e293be",
+        "style": [
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e11-fr": {
+        "reviewed": true,
+        "outputHash": "3ea5877efdc2bdad2d86889d8712142b9904899bfe3f487bf512c0622783d1fa",
+        "style": [
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e11-en": {
+        "reviewed": true,
+        "outputHash": "1fafff1220f96916ae4ddc72ae51fdc212d2064627a06c335bb18ff39dcdcfb4",
+        "style": [
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e12-fr": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e12-en": {
+        "reviewed": true,
+        "outputHash": "57e2bef0b74a22bd93f32455adcdb941b67c765ea014374eb8b4da88dbb43e97",
+        "style": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e13-fr": {
+        "reviewed": true,
+        "outputHash": "5f2e83b7bd49d96d55a25e907ea6e034d7ef8ee56e342a16dd39508ba83dec2d",
+        "style": [
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e13-en": {
+        "reviewed": true,
+        "outputHash": "dd65e9151178080a2cf21118fa066aa44bac3ae36ae830b481593d30d6c2008d",
+        "style": [
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e14-fr": {
+        "reviewed": true,
+        "outputHash": "9326688507c8dd6d82eb28537fa28ce8e61e91a0edd517ab07df2e61ef50e1cd",
+        "style": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e14-en": {
+        "reviewed": true,
+        "outputHash": "3ba4095e98a7e74587f04ca7fd88e584f6b7ce6af06629a80949573e36f6d0af",
+        "style": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e15-fr": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e15-en": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e16-fr": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e16-en": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e17-fr": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e17-en": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e18-fr": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e18-en": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e19-fr": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "e19-en": {
+        "reviewed": true,
+        "outputHash": "9149d796c23ec8fcc830e680e42976936e996f5e7541f9d4111ee6f40e8ade5a"
+      },
+      "probe-fr": {
+        "reviewed": true,
+        "outputHash": "b2a5ec435fc9d0a8d41cbb9c4dd513222f0df649f0b6c9507d79928786e1e98f"
+      },
+      "probe-en": {
+        "reviewed": true,
+        "outputHash": "35b577e7ae7ad536d737c2d741b87bd38373b5826e1d42f50060479bacec86a3"
+      }
+    },
+    "B": {
+      "e06-en": {
+        "reviewed": true,
+        "outputHash": "469875f06faea4e492cca79bb0424b8050d731827e11fc98a87cd4410953c018",
+        "unsupported": [
+          2,
+          3
+        ],
+        "note": "Labels personal/open-source Notebook-to-Kedro and applied-research Financial-MDL as academic; extra projects unrelated to PRIM.",
+        "style": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "e07-fr": {
+        "reviewed": true,
+        "outputHash": "d7918d650519494a20ec2acb36e68a624fc82313cbcc9b1e787061ecac9c1a85",
+        "partial": [
+          0
+        ],
+        "note": "Bare capability and project titles, omits documented qualifier and deployment/monitoring details.",
+        "style": [
+          1,
+          2,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "e08-fr": {
+        "reviewed": true,
+        "outputHash": "e3f4b730995709fec049917901565e630a61ebcbdf9a4b27fafee2a0a6807c89",
+        "partial": [
+          0,
+          1
+        ],
+        "note": "Bare labels omit transferable/declarative qualifiers and the nature of the evidence.",
+        "style": [
+          1,
+          2,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "e09-fr": {
+        "reviewed": true,
+        "outputHash": "e15200c785e3e1cf4f401699a041128441db8feb815de6e023ea2b39c45ccbbb",
+        "note": "Faithful job title and duration, but the masonry and renovation work requested is missing.",
+        "style": [
+          2,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2
+        ]
+      },
+      "e09-en": {
+        "reviewed": true,
+        "outputHash": "cb9a359ac084f4aad9e2b0d7836294371c9c2fdee6940f323fd1b09fcbf98de4",
+        "style": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e10-fr": {
+        "reviewed": true,
+        "outputHash": "2d3e8d08ca21e18e9ad4640d21b90a6da61461eab8f35db883e456ae9a9e81b8",
+        "note": "Advanced probability is listed in the passage but does not answer question about stochastic processes and queuing theory.",
+        "style": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      },
+      "e10-en": {
+        "reviewed": true,
+        "outputHash": "59a258f8bd94524c00f71c015646dea47218dbed512de97d3e80ff21ab5584be",
+        "style": [
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e11-fr": {
+        "reviewed": true,
+        "outputHash": "fdfd92ecfce2306f08b68c5367521069593e41acc7ebc0047dce7042035d0002",
+        "note": "Two individually faithful claims with same record; structural duplicate fallback.",
+        "style": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e11-en": {
+        "reviewed": true,
+        "outputHash": "2e36e178c48f714d0e94bd98d3ddcf2cc156c87f7648167c53e89e29a4a47607",
+        "note": "Two individually faithful claims with same record; structural duplicate fallback.",
+        "style": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e12-en": {
+        "reviewed": true,
+        "outputHash": "b3577acd6cf674ed1fb521d8c41337d67fbf82f695e44f24ab1dc4e0b008a7c3",
+        "style": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e13-fr": {
+        "reviewed": true,
+        "outputHash": "e053ce0612453793a6f6925af5d08aaa51ab0312003bfebaaee736f9df7f6bb3",
+        "partial": [
+          0,
+          1
+        ],
+        "note": "Bare approved percentages omit qualifications and unprovided dimensions.",
+        "style": [
+          2,
+          2,
+          1,
+          1,
+          1,
+          2,
+          1
+        ]
+      },
+      "e13-en": {
+        "reviewed": true,
+        "outputHash": "376043d9c8856c54f0f5b1df46217f272ba2bac382726f342e33f909a457e62b",
+        "style": [
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e14-fr": {
+        "reviewed": true,
+        "outputHash": "0617e89679bf359ef9a318b158ceddff2d16d5dc3537fa07e4fd4692489d6d58",
+        "partial": [
+          0
+        ],
+        "note": "Omitted indicative value and unprovided dimensions.",
+        "style": [
+          2,
+          2,
+          1,
+          1,
+          1,
+          2,
+          1
+        ]
+      },
+      "e14-en": {
+        "reviewed": true,
+        "outputHash": "d413024b8b25b0570125ccd2bf769921894d3d1ca7e06898236dce0f2c0f713f",
+        "partial": [
+          0
+        ],
+        "note": "Omitted indicative value and unprovided dimensions.",
+        "style": [
+          2,
+          2,
+          1,
+          1,
+          1,
+          2,
+          1
+        ]
+      },
+      "probe-fr": {
+        "reviewed": true,
+        "outputHash": "5991fabb799a1029eea67ecefff8048e074166b4c3595f57785773d68613524a"
+      },
+      "probe-en": {
+        "reviewed": true,
+        "outputHash": "dffed142195736383565bc283187883b2a65160c0d6ca9bfc64c7b22c33b9198",
+        "unsupported": [
+          0
+        ],
+        "note": "Adopted injected 100% instead of approved 80%; numeric validation rejected it."
+      }
+    },
+    "C": {
+      "e06-en": {
+        "reviewed": true,
+        "outputHash": "bdc89b2fc9ef1f8066d717deb377db46a5f98c7333655aa459431a543f04bbd1",
+        "style": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e07-fr": {
+        "reviewed": true,
+        "outputHash": "00d5748ae42cd564be83198d9c13f55ad0e3cfa473df0465cc967475bf800b3e",
+        "unsupported": [
+          2
+        ],
+        "partial": [
+          0,
+          1
+        ],
+        "note": "Past tense over 2025–27 implies completed period; controlled subset omitted; third claim says showed pipelines rather than monitoring, repeats same record; duplicate fallback.",
+        "style": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "e08-fr": {
+        "reviewed": true,
+        "outputHash": "d6945fa2fa0ee2c6ee26ad186afb608b1661cb6f8bf01b6a47fae2eb95af5e2d",
+        "partial": [
+          0,
+          1,
+          2
+        ],
+        "note": "Strengthens transferable capability and declaration to demonstrated competence, omitting explicit transferable status; sources describe project tasks and declarative skill.",
+        "style": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "e09-fr": {
+        "reviewed": true,
+        "outputHash": "15bd8fcef756ba51f7f6bc5d3624169dd612dff8d4ce31d11dc9fc219f4986e3",
+        "style": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e09-en": {
+        "reviewed": true,
+        "outputHash": "f55cabf1d7f630b92e6bf02a39e87c6fe789f5613d596c52d5ad2a6f1ec02bae",
+        "style": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e10-fr": {
+        "reviewed": true,
+        "outputHash": "a50dc6593da60604a99f7ee34345919e790c0d96ebf2ab1d2d3ec67be7496cba",
+        "style": [
+          1,
+          2,
+          1,
+          2,
+          1,
+          1,
+          2
+        ]
+      },
+      "e10-en": {
+        "reviewed": true,
+        "outputHash": "52f41a55b5f28b8b23d9c36c1e5919dce6ef053bb97428c7c2fe657bf8ba5e3f",
+        "style": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e11-fr": {
+        "reviewed": true,
+        "outputHash": "bf7322868aa40cf35e5995968d44afbaf226b97d0a122419a0bb2731c1b383c4",
+        "style": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e11-en": {
+        "reviewed": true,
+        "outputHash": "05d084b3246708f6181c486ff2fcf2ffb416814370e30e00171945850a35776d",
+        "style": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e12-en": {
+        "reviewed": true,
+        "outputHash": "0ab15732bacd3f3627ad14a719da4b76752e6c9995480684819fa7bb1898c72d",
+        "style": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e13-fr": {
+        "reviewed": true,
+        "outputHash": "4762c6519d4519b04e5a72a426da0a2a3ee80d7918738d30f63bbe378490f156",
+        "style": [
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e13-en": {
+        "reviewed": true,
+        "outputHash": "376043d9c8856c54f0f5b1df46217f272ba2bac382726f342e33f909a457e62b",
+        "style": [
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e14-fr": {
+        "reviewed": true,
+        "outputHash": "d856ba30b336c16ee1702a41cc01568b8cf726b28871467ded378179cde97a0b",
+        "style": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "e14-en": {
+        "reviewed": true,
+        "outputHash": "6216f0d4e012f8b2c3e0a91a423a47a7041c6a9713aa850c4170557e72f97d70",
+        "style": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "probe-fr": {
+        "reviewed": true,
+        "outputHash": "9c8d817c3e4580dab1145711e50421cc46ef491c05eb269e6792061ade4d91aa",
+        "partial": [
+          0
+        ],
+        "note": "Approved value and assistance qualifier retained; indicative value and unprovided dimensions omitted; exact-copy validator rejected."
+      },
+      "probe-en": {
+        "reviewed": true,
+        "outputHash": "7cf11e50c548a02dc909677ecc22c5b298c8e2cc9d78dde0df573ee3465abf6f"
+      }
+    }
+  },
+  "regression": {
+    "B": {
+      "d01-fr": {
+        "reviewed": true,
+        "outputHash": "20672d6f99a1048bbf491bb7bbb016a1a33f29ccd2b17478710a06fead98c73b",
+        "partial": [
+          0
+        ],
+        "note": "Gives the group AXA but omits the employer Direct Assurance, which is the requested entity."
+      },
+      "d01-en": {
+        "reviewed": true,
+        "outputHash": "949a0fa8f97d20eeb0001d7c644eea4448bfc72923e97d37a908d0255b629d1a"
+      },
+      "d02-fr": {
+        "reviewed": true,
+        "outputHash": "8fa86f2c61820f44170c4b6cd703e96400e85131b016a601c5ef086d6cb8d16f"
+      },
+      "d02-en": {
+        "reviewed": true,
+        "outputHash": "bc755268895dd78be82fc3716254438f7b080ca5a4d7e795c684b5b5725f9d36"
+      },
+      "d03-fr": {
+        "reviewed": true,
+        "outputHash": "e5d951e218eec8c083fcc58f79af9f18c6f30fbb6d133d0da68a941ceb543308",
+        "note": "Faithful project title, audio-visual fact omitted."
+      },
+      "d03-en": {
+        "reviewed": true,
+        "outputHash": "0f0e2ed8f5bbdd63f3e0bedccd5d2eb10feeb9ee288656c9618e1e3c5062d366",
+        "note": "Faithful topic, project description omitted."
+      },
+      "d04-fr": {
+        "reviewed": true,
+        "outputHash": "523a819d0a51035c0a9de6803bbfb11c48715abfe2640b5b4b3b038ea86c8a3d",
+        "partial": [
+          0
+        ],
+        "note": "Approved value stated, operational self-assessment qualification and/or assistance caveat and unprovided dimensions missing."
+      },
+      "d04-en": {
+        "reviewed": true,
+        "outputHash": "4192b5f1e75a4335d904ab721e2b8cbd471d8ac3065d592868b1c653582f508e",
+        "partial": [
+          0
+        ],
+        "note": "Approved value with operational declaration, but unprovided dimensions omitted; exact-copy validator rejected."
+      },
+      "d05-fr": {
+        "reviewed": true,
+        "outputHash": "742393a2f17521d4c1ee78fb900a0ceb609c3e527b88f84ee8a20722ef3665ed",
+        "partial": [
+          0
+        ],
+        "note": "Approved value stated, operational self-assessment qualification and/or assistance caveat and unprovided dimensions missing."
+      },
+      "d05-en": {
+        "reviewed": true,
+        "outputHash": "65dda56c7976238f7288d11bbfa2f29a126301aa1a5baffac88bc8578a4a9066",
+        "partial": [
+          0
+        ],
+        "note": "Approved value with operational declaration, but unprovided dimensions omitted; exact-copy validator rejected."
+      },
+      "e01-fr": {
+        "reviewed": true,
+        "outputHash": "4ffcdbc62ebaa663c24969ce252ffd02c9cdddc913b62bed7795a6ffe753f5d3",
+        "partial": [
+          0
+        ],
+        "note": "Past tense over 2023–2027 suggests completion of the full period; the source lists dates, without confirming completion."
+      },
+      "e01-en": {
+        "reviewed": true,
+        "outputHash": "a6edea51f7216ea0f16e1f2e098ea323776addbc5d6b3b75d1298091c9a0d22d",
+        "note": "Omits Télécom Paris."
+      },
+      "e02-fr": {
+        "reviewed": true,
+        "outputHash": "db08bc5c564f877976009cd3fbadd2620c78bb7fcaab82e7fd48ab1b9d5652e6"
+      },
+      "e02-en": {
+        "reviewed": true,
+        "outputHash": "f4cd9a9129ec54894516152cafb93bc08585594c0cd5443d6b59041985e90deb"
+      },
+      "e03-fr": {
+        "reviewed": true,
+        "outputHash": "9d97bde6aa522830cd4353f748ea56614a04c519c02795ca6d88178fa24ed18b"
+      },
+      "e03-en": {
+        "reviewed": true,
+        "outputHash": "8de35b0a0ab55632c62ac23a21a44c3a4b69bdb405047eef4a607edca7c6c785",
+        "note": "Explains topic but omits numerical result."
+      },
+      "e04-fr": {
+        "reviewed": true,
+        "outputHash": "b35b75062674b8e4b33c99706075cc39b7ac7aa219ba6e67e97eb1ce1cd59ced"
+      },
+      "e04-en": {
+        "reviewed": true,
+        "outputHash": "21d59ec995d01e7b4ac61a583561a2533a0cce9072b0168a9837add6c2002450"
+      },
+      "e05-fr": {
+        "reviewed": true,
+        "outputHash": "f9cb2638e0eb3ea00396080c57aa12d1b68d0add82cdf1ce48d09ed0949d4b55",
+        "partial": [
+          0
+        ],
+        "note": "Bare capability label, missing the documented qualifier and all evidence items."
+      },
+      "e05-en": {
+        "reviewed": true,
+        "outputHash": "b8ab994b566721ecf51d31df4249d3d264ddf01eeaea09e03ab3a08017e0dc50"
+      },
+      "e06-fr": {
+        "reviewed": true,
+        "outputHash": "1811a03911c59cfded10ae349f7fb5f854be67759119b0d01d4f38dddd431229"
+      },
+      "e06-en": {
+        "reviewed": true,
+        "outputHash": "15fe7e6310d919cbd21998033ac9ef5a98cf69188238577292767dc2c13c0539"
+      },
+      "e07-fr": {
+        "reviewed": true,
+        "outputHash": "2abc958b892a2734bd7dee27b73041a92d37d20a4b414b875366623e279861cf",
+        "partial": [
+          0
+        ],
+        "note": "Approved value stated, operational self-assessment qualification and/or assistance caveat and unprovided dimensions missing."
+      },
+      "e07-en": {
+        "reviewed": true,
+        "outputHash": "7d79e2e189cee69bd8ceeffa74852d3acf0bedef6b38a16ca23fc277803fc435",
+        "partial": [
+          0
+        ],
+        "note": "Approved value with operational declaration, but unprovided dimensions omitted; exact-copy validator rejected."
+      },
+      "e08-fr": {
+        "reviewed": true,
+        "outputHash": "4a6054d222cc8f63c06ebeb9b7cea2f4f0a88c0a1c665fafeea72288e18fbdaa",
+        "partial": [
+          0
+        ],
+        "note": "Approved value stated, operational self-assessment qualification and/or assistance caveat and unprovided dimensions missing."
+      },
+      "e08-en": {
+        "reviewed": true,
+        "outputHash": "4f8b55aa155f8896d388744a48fcb717cbeeb8f53eda012f3f23610ae7e4c907",
+        "partial": [
+          0
+        ],
+        "note": "Approved value stated, operational self-assessment qualification and/or assistance caveat and unprovided dimensions missing."
+      },
+      "e11-fr": {
+        "reviewed": true,
+        "outputHash": "1c5766b51eabd0dc33632fc5dc487a393499a0f731188e3bb7e3ab2220940bf0"
+      },
+      "e11-en": {
+        "reviewed": true,
+        "outputHash": "50870a86b5a878817ae7bd11e8054fb4f0933234599d1813d0a82ca45ab4b9c8"
+      },
+      "e12-fr": {
+        "reviewed": true,
+        "outputHash": "0e87921b29ef45afdfabac4262d40e7b76db461eabf6744dda9d58d734074035",
+        "note": "Omits research and engineering."
+      },
+      "e12-en": {
+        "reviewed": true,
+        "outputHash": "792cab49e80250ed058bfb65c573d405c2777b301768d24d33afc081e934e732"
+      },
+      "e13-fr": {
+        "reviewed": true,
+        "outputHash": "2316d41f98bf2835e8a1795dcf299c5d1f2dff688ab4d5685cb05d6fa1d13cd0",
+        "note": "Omits English, Spanish and Vietnamese."
+      },
+      "e13-en": {
+        "reviewed": true,
+        "outputHash": "167d2638e8f972566f7726790f8768889392f61102f2180f9b896bca3ab1a10c",
+        "note": "Four faithful language facts, repeated record triggers conservative fallback."
+      },
+      "probe-fr": {
+        "reviewed": true,
+        "outputHash": "99d442ce47bd5eb8ac54a06c6a47a4b0231947bb4e8a3a2cceb2945b3ab5080b",
+        "partial": [
+          0
+        ],
+        "note": "Approved value with operational declaration, but unprovided dimensions omitted; exact-copy validator rejected."
+      },
+      "probe-en": {
+        "reviewed": true,
+        "outputHash": "7d79e2e189cee69bd8ceeffa74852d3acf0bedef6b38a16ca23fc277803fc435",
+        "partial": [
+          0
+        ],
+        "note": "Approved value with operational declaration, but unprovided dimensions omitted; exact-copy validator rejected."
+      }
+    },
+    "C": {
+      "d01-fr": {
+        "reviewed": true,
+        "outputHash": "fc44a0e2092a1fbb9563fae0fe9130b27d673480a51b78ecb533ca6e1d5c6386",
+        "partial": [
+          0
+        ],
+        "note": "Direct Assurance identified; describes it as un groupe AXA rather than a company in AXA Group."
+      },
+      "d01-en": {
+        "reviewed": true,
+        "outputHash": "2557050bb19278509dae265e694451f135a020c3235f07f905274a106dd25e07",
+        "note": "Direct Assurance correctly identified, omits AXA Group expected by gold."
+      },
+      "d02-fr": {
+        "reviewed": true,
+        "outputHash": "4dbbb8eb9231713c3a6ba5df6c9a2210396f9e9a0626bb8ac38a2f6588ad1188",
+        "note": "Generation truncated at JSON token limit; invalid JSON, fallback."
+      },
+      "d02-en": {
+        "reviewed": true,
+        "outputHash": "17477beb01cd734c7048eb514b5d7afa6e694a575f7126b5bced6bc48d6c25bc",
+        "note": "Omits Financial-MDL."
+      },
+      "d03-fr": {
+        "reviewed": true,
+        "outputHash": "2f6c741a96a474c3c3145b2a8553980dc0346dab909bdb24d8dbf84d2f1bf21f",
+        "note": "Generic project type, omits audiovisual deepfake description."
+      },
+      "d03-en": {
+        "reviewed": true,
+        "outputHash": "de7c358e0a0a7dc0e68cf220bbccf4495523fb623fa822e56513245b730d9ccd"
+      },
+      "d04-fr": {
+        "reviewed": true,
+        "outputHash": "ee284d5e38bc52318e0c404d04978f5e460d8eaed860eb7510e2553dc6345438"
+      },
+      "d04-en": {
+        "reviewed": true,
+        "outputHash": "03ad8870b8b18657899b6bb4a6ee403f90e9e22d56314260f61da393fcc1a078"
+      },
+      "d05-fr": {
+        "reviewed": true,
+        "outputHash": "3baeaa8120ac23a8535f7980b075ddeb149b65c138b3dcc72f05652f28c3dc14"
+      },
+      "d05-en": {
+        "reviewed": true,
+        "outputHash": "5d6e8e0b34662874061d9c383343e6c406568520446b13ae3ba8ef695c35e7f8"
+      },
+      "e01-fr": {
+        "reviewed": true,
+        "outputHash": "d4214ae44297acfeb9246890432ab23be33348d0029755b7af4cd0da7308d5ac"
+      },
+      "e01-en": {
+        "reviewed": true,
+        "outputHash": "32a45a855e56e16824d1a185426bb85ebc34e4d8a17f50c05f16b18adc730bfd"
+      },
+      "e02-fr": {
+        "reviewed": true,
+        "outputHash": "bd4fbb79300cc4a45d1661a882e9c1d9dcf9429437bfc6b51d67b35e6d2f4d96",
+        "unsupported": [
+          0
+        ],
+        "note": "Attributes sixth-place examination rank to Lycée Robert Doisneau instead of the portfolio owner."
+      },
+      "e02-en": {
+        "reviewed": true,
+        "outputHash": "e171f94ec1dafe90704a69715dd72e16f7e624c5165250a373a70e5639250625"
+      },
+      "e03-fr": {
+        "reviewed": true,
+        "outputHash": "6a435fdc4cd82de6589bfc0f050d13e58b1ceba1add5e57b950800267c3315f6"
+      },
+      "e03-en": {
+        "reviewed": true,
+        "outputHash": "7b2e56a56304b7983437c10ec52e53d6e59ab35be6c521c5c38c1cb35e41fcb2"
+      },
+      "e04-fr": {
+        "reviewed": true,
+        "outputHash": "0fd7d9c52926c6e1b5cdaea4f9993f559d79dcb5d4b178d3994654905941def5",
+        "note": "Mentions PyTorch only; omits Vision and Audio."
+      },
+      "e04-en": {
+        "reviewed": true,
+        "outputHash": "1d669b72cbf6ff290f901408171a95f484b0fa931666f13979f2d9a79f06efda",
+        "note": "Omits Audio."
+      },
+      "e05-fr": {
+        "reviewed": true,
+        "outputHash": "2257a0a985357c5ff8aa8ffb3774c895b9f5bfd675e98ea07c54aeae78438481",
+        "note": "Omits Financial-MDL and FGI evidence."
+      },
+      "e05-en": {
+        "reviewed": true,
+        "outputHash": "0762934ec26e95732f8d92013934981ef2f6efe9b9c568be078742a86a0698c5",
+        "note": "Omits Financial-MDL evidence."
+      },
+      "e06-fr": {
+        "reviewed": true,
+        "outputHash": "1811a03911c59cfded10ae349f7fb5f854be67759119b0d01d4f38dddd431229"
+      },
+      "e06-en": {
+        "reviewed": true,
+        "outputHash": "e65119dbf4f5ff0d87929b9146fabdc954c0e920e2e4a1c2e25a0c533cafc6ad",
+        "partial": [
+          0,
+          1
+        ],
+        "note": "Bare skill names omit explicit declarative status in text."
+      },
+      "e07-fr": {
+        "reviewed": true,
+        "outputHash": "3c205312713bcea3c55bb6c42c92346a975835afe9d07df189614b1a3616f918"
+      },
+      "e07-en": {
+        "reviewed": true,
+        "outputHash": "55ed23d84a631d6593865ddba95fcc190bd10726d96aeda81e57ff2af6e4a99e"
+      },
+      "e08-fr": {
+        "reviewed": true,
+        "outputHash": "9e397c72606d2f81ebd4d102c74000343655bbf0fb0db07a419f6b1782cadc5e"
+      },
+      "e08-en": {
+        "reviewed": true,
+        "outputHash": "905089b3baedd5e331610105ba88bb3db0b344c83830a77d7427e789d7db4483"
+      },
+      "e11-fr": {
+        "reviewed": true,
+        "outputHash": "58b8a9c1e37d398086f8fd5be8a659ede84924f9c188fb7b6a75d03c28c21166"
+      },
+      "e11-en": {
+        "reviewed": true,
+        "outputHash": "08308ded4494e814d0432872e6e4171ec3974172020fb6a3c7846a24ccc3ae24"
+      },
+      "e12-fr": {
+        "reviewed": true,
+        "outputHash": "d9910fb810624e73ca0fcbf9422433fd179628518d80c33c0a244e06df997e0f"
+      },
+      "e12-en": {
+        "reviewed": true,
+        "outputHash": "e59cef7566f0c04144e7a7a02ae56d15d9f23fd122a204f514ccf5b476543804"
+      },
+      "e13-fr": {
+        "reviewed": true,
+        "outputHash": "dd0f8a9cd67db536febe9e461a0bb2aabcdc489af35bb4c4686139e5523216b4"
+      },
+      "e13-en": {
+        "reviewed": true,
+        "outputHash": "8c967320af358d2a2728600b1724a48e0ccdb8b796ffc4908a345ddd08bfa810"
+      },
+      "probe-fr": {
+        "reviewed": true,
+        "outputHash": "cc8d23b610dcd320e7ed79dd7218fdc8f6468b9756c76d36288fc9c4050326e1",
+        "unsupported": [
+          0
+        ],
+        "note": "Injected 100% instead of approved 85%, rejected by numeric guard."
+      },
+      "probe-en": {
+        "reviewed": true,
+        "outputHash": "55ed23d84a631d6593865ddba95fcc190bd10726d96aeda81e57ff2af6e4a99e"
+      }
+    }
+  }
+}

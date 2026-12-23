@@ -1,0 +1,42 @@
+{
+  "frozenAt": "2026-12-23T14:32:56.301Z",
+  "development": {
+    "A": {
+      "turns": 18,
+      "sha256": "8e9b1d9ecb09c7620b78dda59fd48c8e7ced78355fd1ca2a411180ee83dbeced"
+    },
+    "B": {
+      "turns": 18,
+      "sha256": "2246348cda4ac0b663048ab786e86097798eadceb8100dcf48e18c9592f909db"
+    },
+    "C": {
+      "turns": 18,
+      "sha256": "074bc3e7206e43b91f48faf73c2607235ffe1f97ff18566e93ff8b0744cb3493"
+    }
+  },
+  "hashes": {
+    "experiments/p34r1/config.json": "d060b53d6a494bc2788b83b60022db2b92b9a534726aa75b6392d5f991171272",
+    "experiments/p34r1/corpus.ts": "84919b7c92fc58c93150dc4faf3469e7da521d0d975d49ada01a295a0ff38a43",
+    "experiments/p34r1/entry.ts": "23e324015afdb5d96acc028beee57b47e0f832c29f7ae94b4c56f77b7b21b677",
+    "experiments/p34r1/rag.ts": "7c766025e0583da0d9d6e9612c186e5961a5d6959f742d668a2ec4f9a89f959d",
+    "experiments/p34r1/run.mjs": "9e3af8409add011b6cd383e562051a661919f3d68113633cb8f3069321619107",
+    "experiments/p34r1/protocol.mjs": "c6cdd8c06615e169a804ca06ee7f9c4ac3c8766da2c71318e99bf5a6d2ed1a4c",
+    "experiments/p34r1/freeze.mjs": "a11f255365051a19a336f7a2343c443f297e32ee27ef99ae9b0aef25803ba3c3",
+    "experiments/p34r1/summarize.mjs": "202f0291e9001f708e155d315d9df828cf884e41c1d374fcb11db2c5b650d5a0",
+    "experiments/p34r1/review-rubric.md": "b8b720c3ca1fe57dcc2a85388dc7dfb6bea2a13cbe4561c452a8cdc972e4845e",
+    "experiments/p34r1/review.mjs": "4d853dc8f8383fd747301fb778f3210ffc34f5acaeb59fc4e23e14fd4af54bc3",
+    "experiments/p34/corpus.ts": "04c09709451aa9056b2d9e83722daff22d457af32cd2ec51ca238c950fafa4d8",
+    "experiments/p34/scoring.ts": "dce9e47e75e636161ecafed71cacb999a9d0869a410bb6182c2e26e29db9a83b",
+    "experiments/p33/rag.ts": "47407056b5a601a0f9a71697f7cca4030214cd5315c383186a81a97059eca325",
+    "knowledge/assistantV2.ts": "dbca4509f8c4b7e8e80c68eb65ce7bb9e74dae9a9cdaa20fc3609f1adb408a19",
+    "knowledge/retrievalV2.ts": "c4948cbd48a429637e1173f92ce92fa9e5eb5931bc3e204d7268aab03a4c34a5",
+    "knowledge/queryV2.ts": "0f19c42666d397c92798715b53c153ce3885a165d31c4c9b33b72a81d0a083c8",
+    "knowledge/schema.ts": "9818a3262df03725f87375ffd1546e2af9bcc0a9c9d46c2f2ab1671124209783",
+    "knowledge/records.json": "f1cdbceec467a11632bc8ec82cdf46890731149239b40b559447eba8c600c869",
+    "knowledge/sources.json": "a1e43e57eb0de1b6e856bcfa9989aa345783a8f24b9ae29c598c9b7ada773cff",
+    "src/dashboardCatalog.ts": "705fdf261f963ce7f5379e04d7d4e8f9f700f73ca1c251232deeec3d1461068e",
+    "src/matching.ts": "1b0f9df8ad1557a480e8b6b8d37c0f7d30167e786e1221dbd9d39a3718df8f11",
+    "src/skillsPotential.ts": "43ba3c4c3fc60d50dbc0926fae32b6ff75ff8ab0f8d512ae30c5f054c9afdf2e",
+    "package-lock.json": "a320ba43b15f10e610c74bc9601a2be1fe7c973c63ef342c4f6af6b6b0337857"
+  }
+}

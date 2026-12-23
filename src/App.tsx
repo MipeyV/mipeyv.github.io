@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import { initialLanguage, links, profile } from './profile'
 import type { Language } from './profile'
 import OpportunityIntake from './OpportunityIntake'
+import ProfileExplorer from './ProfileExplorer'
 
-const sections = ['about', 'experience', 'projects', 'skills', 'opportunities', 'contact'] as const
+const sections = ['about', 'experience', 'projects', 'skills', 'explore-profile', 'opportunities', 'contact'] as const
 
 export default function App() {
   const [language, setLanguage] = useState<Language>(initialLanguage)
@@ -24,7 +25,7 @@ export default function App() {
         <div className="shell header-inner">
           <a className="wordmark" href="#top" aria-label="Mickaël VO">MV<span>.</span></a>
           <nav aria-label={language === 'fr' ? 'Navigation principale' : 'Main navigation'}>
-            {sections.map(id => <a key={id} href={'#' + id}>{copy.nav[id]}</a>)}
+            {sections.map(id => <a key={id} href={'#' + id}>{id==='explore-profile'?(language==='fr'?'Explorer mon profil':'Explore my profile'):copy.nav[id]}</a>)}
           </nav>
           <div className="language" role="group" aria-label={language === 'fr' ? 'Langue' : 'Language'}>
             {(['fr', 'en'] as const).map(lang => (
@@ -121,6 +122,8 @@ export default function App() {
             </article>
           ))}</div>
         </section>
+
+        <ProfileExplorer language={language} />
 
         <OpportunityIntake language={language} />
 

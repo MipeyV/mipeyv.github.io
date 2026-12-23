@@ -79,7 +79,7 @@ The original P2.3 engine is preserved byte-for-byte in `src/matchingV1.ts`; the 
 
 ### P3.1 — bilingual public knowledge base
 
-The versioned [knowledge base](knowledge/README.md) contains approved public records and source references in JSON, including reviewed visible supplements from the two public CVs. `node knowledge/generate.mjs --check` validates reproducibility; `npm test` checks integrity and FR/EN consistency. The knowledge catalog is kept outside the production web build, and the P2.3.1 deterministic matcher remains in production.
+The versioned [knowledge base](knowledge/README.md) contains approved public records and source references in JSON, including reviewed visible supplements from the two public CVs. `node knowledge/generate.mjs --check` validates reproducibility; `npm test` checks integrity and FR/EN consistency. At P3.1 the knowledge catalog was kept outside the production web build. P3.2 bundles the approved catalogue for local retrieval; the deterministic matcher remains in production.
 
 ### P2.3.2 — Skills and learning potential dashboard
 
@@ -89,7 +89,7 @@ Run analysis directly after entering an offer. The compact review and the uninte
 - **Personal matrix:** `src/skillsPotential.ts` contains 42 personal skills supported by public portfolio/CV references, with related skill IDs and P3.1-compatible source identifiers. All approved levels, dates and technology-specific durations start empty. Optional local simulation accepts intermediate numeric values, is explicitly labelled, and stays in memory until disabled, cleared or reloaded. Owner-approved assessments require an explicit editorial update.
 - **Learning potential:** 29 directed and individually justified relationships link public evidence to related skills. The strongest evidenced edge gives 80 (close), 50 (partial), or 25 (indirect). Missing evidence yields “Not assessed”. Relations are hypotheses and do not propagate transitively or change the core status or proficiency. Examples include applied mathematics → stochastic optimisation, PySpark → Spark, Databricks/PySpark → Fabric, MLOps → Docker/Kubernetes/monitoring/orchestration, and PyTorch/deep learning → computer vision/NLP/multimodal methods. Technical context: [PySpark](https://spark.apache.org/docs/latest/api/python/), [Fabric runtime](https://learn.microsoft.com/en-us/fabric/data-engineering/runtime), [Kubernetes](https://kubernetes.io/docs/concepts/overview/), [PyTorch](https://docs.pytorch.org/tutorials/intro.html). No success probability, learning time or overall hiring score is calculated.
 
-**Personal levels awaiting explicit validation (42):**
+**Initial personal matrix (42 skills, P2.3.2):**
 
 | Domain | Skills |
 | --- | --- |
@@ -104,3 +104,7 @@ Tests: `npm test -- src/skillsPotential.test.tsx`. The fictional bilingual Data 
 ### P2.3.3 — Personal skills calibration
 
 The owner approved 27 operational self-assessments (9 Data & MLOps, 18 Data Science & AI) in `src/personalAssessments.ts`. The other 15 personal levels remain unknown. These indicative declarations allow for possible AI assistance. Conceptual, autonomous and AI-assisted proficiency have separate optional fields, currently empty, and optional Personal Engineering Academy references. No assessment dates or technology durations were provided. The matching bars use the approved operational value, or an explicitly local simulated override. Public evidence and the 29 transfer relations remain separate. Knowledge base v1.1.0 adds 54 FR/EN records with `claim_type: self_assessment` and a dedicated public matrix source, with empty objective evidence IDs. It now contains 170 entries, 85 concepts and 23 sources.
+
+### P3.2 — Public profile exploration and retrieval
+
+“Explorer mon profil” / “Explore my profile” searches the browser-local approved bilingual catalogue using lexical BM25 over deduplicated concepts, explicit aliases and filters. It returns up to five exact source passages, with category, claim type, linked source and locator, or a clear abstention. The pure `createRetrieval` API is ready to supply retrieved records to a later RAG stage. No questions are stored or transmitted. The [retrieval benchmark](knowledge/README.md#benchmark-p32) documents the 40 annotated bilingual questions, development/evaluation splits, retrieval and citation metrics, first evaluation and regression results, and limitations.

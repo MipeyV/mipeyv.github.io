@@ -4,6 +4,7 @@ import { createRetrievalV2 } from '../knowledge/retrievalV2'
 import { createProfileAssistantV2 } from '../knowledge/assistantV2'
 import { createHumanAssistant, followupQuestions, welcomeQuestions } from '../knowledge/human/assistant'
 import { editorialLabels, humanRecordById } from '../knowledge/human/catalog'
+import { track } from './analytics'
 import { links } from './profile'
 import type { AssistantAnswer } from '../knowledge/assistant'
 import { categories, validateKnowledge } from '../knowledge/schema'
@@ -39,7 +40,7 @@ const messages={
     status:(count:number)=>`${count} résultat${count===1?'':'s'} documentaire${count===1?'':'s'}`,empty:'Saisissez une question pour rechercher des informations.',abstention:'Les sources publiques disponibles ne permettent pas de répondre suffisamment à cette question. Essayez une reformulation ou une autre catégorie.',
     source:'Consulter la source', locator:'Passage', portfolio:'Portfolio public', cv:'CV public', external:'Lien public',
     privacy:'Recherche lexicale locale dans la base publique. Vos questions restent dans ce navigateur.',
-    welcomeTitle:'Découvrons-nous autrement',welcomeIntro:'Au-delà de mon CV, découvrez mon parcours, mes compétences, mes motivations et ma manière d’appréhender l’ingénierie. Les réponses s’appuient sur des informations que j’ai personnellement validées.',enter:'Accéder à l’assistant',contact:'Me contacter',welcomePrivacy:'L’assistant fonctionne localement. L’application n’enregistre ni vos conversations ni vos coordonnées.',suggested:'Suggestions de questions',followups:'Questions complémentaires',testimony:'Témoignage du propriétaire',original:'Consulter le témoignage',
+    welcomeTitle:'Découvrons-nous autrement',welcomeIntro:'Au-delà de mon CV, découvrez mon parcours, mes compétences, mes motivations et ma manière d’appréhender l’ingénierie. Les réponses s’appuient sur des informations que j’ai personnellement validées.',enter:'Accéder à l’assistant',contact:'Me contacter',welcomePrivacy:'L’assistant fonctionne localement. Vos conversations restent dans ce navigateur.',suggested:'Suggestions de questions',followups:'Questions complémentaires',testimony:'Témoignage du propriétaire',original:'Consulter le témoignage',
     details:'Recherche documentaire détaillée', chat:'Assistant documentaire', chatIntro:'Réponses déterministes à partir des passages publics, avec contexte de la conversation. Historique en mémoire pendant la session.', ask:'Poser une question', send:'Envoyer', reset:'Réinitialiser la conversation', visitor:'Vous', assistant:'Assistant', thinking:'Recherche des éléments publics…', history:'Historique de conversation', expand:'Développer les sources', contextual:'Contexte de la question précédente utilisé', unknown:'Information inconnue', chatExamples:['Quels sont ses projets en IA ?', 'Quelle est son expérience en MLOps ?', 'Quel est son niveau déclaré en SQL ?'],
   },
   en:{title:'Explore my profile',intro:'Ask questions about Mickaël VO and consult the public sources supporting the answers.',
@@ -48,7 +49,7 @@ const messages={
     status:(count:number)=>`${count} documentary result${count===1?'':'s'}`,empty:'Enter a question to search for information.',abstention:'The available public sources do not contain enough information to answer this question. Try rephrasing it or selecting a different category.',
     source:'View source', locator:'Passage', portfolio:'Public portfolio', cv:'Public CV', external:'Public link',
     privacy:'Local lexical search of the public catalogue. Your questions stay in this browser.',
-    welcomeTitle:'Let’s get to know each other differently',welcomeIntro:'Beyond my CV, discover my journey, skills, motivations and approach to engineering. The answers are based on information I have personally approved.',enter:'Access the assistant',contact:'Contact me',welcomePrivacy:'The assistant runs locally. The application does not record your conversations or contact details.',suggested:'Suggested questions',followups:'Follow-up questions',testimony:'Owner’s testimony',original:'Read the testimony',
+    welcomeTitle:'Let’s get to know each other differently',welcomeIntro:'Beyond my CV, discover my journey, skills, motivations and approach to engineering. The answers are based on information I have personally approved.',enter:'Access the assistant',contact:'Contact me',welcomePrivacy:'The assistant runs locally. Your conversations stay in this browser.',suggested:'Suggested questions',followups:'Follow-up questions',testimony:'Owner’s testimony',original:'Read the testimony',
     details:'Detailed document search', chat:'Documentary assistant', chatIntro:'Deterministic answers from public passages, using conversational context. History is kept in memory during the session.', ask:'Ask a question', send:'Send', reset:'Reset conversation', visitor:'You', assistant:'Assistant', thinking:'Finding relevant public information…', history:'Conversation history', expand:'Expand sources', contextual:'Context from the previous question used', unknown:'Unknown information', chatExamples:['What are his AI projects?', 'What is his experience in MLOps?', 'What is his declared level in SQL?'],
   },
 } as const
@@ -60,7 +61,8 @@ function sourceLabel(source:Source,language:Language) {
 }
 
 type Turn={question:string;answer:AssistantAnswer}
-function ConversationalAssistant({language}:{language:Language}) {
+type ExplorerProps = { language: Language; openContact?: () => void }
+function ConversationalAssistant({language,openContact}:ExplorerProps) {
   const copy=messages[language]
   const [opened,setOpened]=useState(false)
   const [turns,setTurns]=useState<Turn[]>([])
@@ -78,6 +80,8 @@ function ConversationalAssistant({language}:{language:Language}) {
   function ask(value:string) {
     const trimmed=value.trim()
     if(!trimmed||timer.current!==null)return
+    if(!opened)track('assistant_open')
+    track('assistant_interaction')
     setOpened(true);setPending(trimmed);setQuestion('')
     const previous=turns.at(-1)?.answer.context
     timer.current=window.setTimeout(()=>{
@@ -88,6 +92,7 @@ function ConversationalAssistant({language}:{language:Language}) {
     },60)
   }
   function openChat() {
+    track('assistant_open')
     setOpened(true);editor.current?.focus()
   }
   function openTestimony(turnIndex:number,itemIndex:number) {
@@ -107,7 +112,11 @@ function ConversationalAssistant({language}:{language:Language}) {
     {!opened?<div className="assistant-welcome">
       <h3 id="assistant-title">{copy.welcomeTitle}</h3>
       <p className="assistant-welcome-intro">{copy.welcomeIntro}</p>
-      <div className="assistant-welcome-actions"><button type="button" className="btn primary" onClick={openChat}>{copy.enter}</button>{links.linkedIn&&<a className="btn outline" href={links.linkedIn}>{copy.contact} <span aria-hidden="true">↗</span></a>}</div>
+      <div className="assistant-welcome-actions">
+        <button type="button" className="btn primary" onClick={openChat}>{copy.enter}</button>
+        {openContact && <button className="btn outline" onClick={openContact}>{copy.contact}</button>}
+        {links.linkedIn && <a className="btn outline" onClick={()=>track('contact_click')} href={links.linkedIn}>{openContact?'LinkedIn':copy.contact} <span aria-hidden="true">↗</span></a>}
+      </div>
       <p className="assistant-local-note">{copy.welcomePrivacy}</p>
     </div>:<div className="conversation-heading"><div><h3 id="assistant-title">{copy.chat}</h3><p className="matching-muted">{copy.chatIntro}</p></div><button type="button" className="btn outline" onClick={reset} disabled={!turns.length&&!pending&&!question}>{copy.reset}</button></div>}
     {!turns.length&&!pending&&<div className="assistant-suggestions"><p>{copy.suggested}</p><div className="explorer-examples chat-examples">{examples.map(example=><button type="button" key={example} onClick={()=>ask(example)}>{example}</button>)}</div></div>}
@@ -137,10 +146,11 @@ function ConversationalAssistant({language}:{language:Language}) {
       <div className="explorer-query"><input ref={editor} id="assistant-question" type="text" value={question} onChange={event=>setQuestion(event.target.value)} maxLength={400} placeholder={copy.placeholder}/><button type="submit" className="btn primary" disabled={!question.trim()||pending!==null}>{copy.send}</button></div>
       <p className="matching-muted explorer-privacy">{copy.privacy}</p>
     </form>
+    {opened && openContact && <button className="btn outline" onClick={openContact}>{copy.contact}</button>}
   </div>
 }
 
-export default function ProfileExplorer({language}:{language:Language}) {
+export default function ProfileExplorer({language,openContact}:ExplorerProps) {
   const copy=messages[language]
   const [query,setQuery]=useState('')
   const [submitted,setSubmitted]=useState<string|null>(null)
@@ -156,7 +166,7 @@ export default function ProfileExplorer({language}:{language:Language}) {
   return <section className="band profile-explorer" id="explore-profile" aria-labelledby="explorer-title">
     <div className="shell section">
       <div className="section-head"><h2 id="explorer-title">{copy.title}</h2><p>{copy.intro}</p></div>
-      <ConversationalAssistant language={language}/>
+      <ConversationalAssistant language={language} openContact={openContact}/>
       <details className="explorer-panel detailed-search"><summary>{copy.details}</summary>
         <form onSubmit={submit}>
           <label className="matching-field" htmlFor="profile-question">{copy.question}</label>

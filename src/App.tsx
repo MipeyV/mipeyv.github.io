@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
 import { initialLanguage, links, profile } from './profile'
 import type { Language } from './profile'
+import { Contact } from './Contact'
+import { contactEnabled } from './contact'
+import { track } from './analytics'
+import { AudienceChoice, Privacy } from './Privacy'
 import OpportunityIntake from './OpportunityIntake'
 import ProfileExplorer from './ProfileExplorer'
 
@@ -9,6 +13,11 @@ const sections = ['about', 'experience', 'projects', 'skills', 'explore-profile'
 export default function App() {
   const [language, setLanguage] = useState<Language>(initialLanguage)
   const copy = profile[language]
+  const [contactOpen, setContactOpen] = useState(false)
+  const openContact = contactEnabled ? () => {
+    track('contact_click')
+    setContactOpen(true)
+  } : undefined
 
   useEffect(() => {
     document.documentElement.lang = language
@@ -36,6 +45,7 @@ export default function App() {
           </div>
         </div>
       </header>
+      <AudienceChoice language={language}/>
       <main id="main">
         <section className="hero shell" id="top">
           <div className="hero-copy">
@@ -44,7 +54,7 @@ export default function App() {
             <p className="lead">{copy.introduction}</p>
             <div className="actions">
               <a className="btn primary" href="#experience">{copy.explore} <span aria-hidden="true">↓</span></a>
-              {cv && <a className="btn outline" href={cv} download={language === 'fr' ? 'Mickael_Vo_CV_Public_FR.pdf' : 'Mickael_Vo_CV_Public_EN.pdf'}>{copy.cvLabel}</a>}
+              {cv && <a className="btn outline" href={cv} onClick={() => track('cv_download_click', language)} download={language === 'fr' ? 'Mickael_Vo_CV_Public_FR.pdf' : 'Mickael_Vo_CV_Public_EN.pdf'}>{copy.cvLabel}</a>}
               <a className="btn outline" href={links.github}>{copy.github} <span aria-hidden="true">↗</span></a>
             </div>
           </div>
@@ -105,7 +115,7 @@ export default function App() {
                     <h3>{project.title}</h3>
                     <p>{project.description}</p>
                     <ul className="tags" aria-label={language === 'fr' ? 'Domaines' : 'Topics'}>{project.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
-                    <a className="project-link" href={project.url} aria-label={copy.projectLink + ' : ' + project.title}>{copy.projectLink} <span aria-hidden="true">↗</span></a>
+                    <a className="project-link" href={project.url} onClick={() => track('project_link_click')} aria-label={copy.projectLink + ' : ' + project.title}>{copy.projectLink} <span aria-hidden="true">↗</span></a>
                   </div>
                 </article>
               ))}
@@ -123,7 +133,7 @@ export default function App() {
           ))}</div>
         </section>
 
-        <ProfileExplorer language={language} />
+        <ProfileExplorer language={language} openContact={openContact} />
 
         <OpportunityIntake language={language} />
 
@@ -131,13 +141,16 @@ export default function App() {
           <div className="shell split">
             <div><p className="section-label">{copy.nav.contact}</p><h2>{copy.contactTitle}</h2></div>
             <div><p>{copy.contactText}</p><div className="actions">
+              {openContact && <button className="btn primary" onClick={openContact}>{language==='fr'?'Me contacter':'Contact me'}</button>}
               <a className="btn primary" href={links.github}>{copy.github} <span aria-hidden="true">↗</span></a>
-              {links.linkedIn && <a className="btn outline" href={links.linkedIn}>{copy.linkedInLabel} <span aria-hidden="true">↗</span></a>}
-              {cv && <a className="btn outline" href={cv} download={language === 'fr' ? 'Mickael_Vo_CV_Public_FR.pdf' : 'Mickael_Vo_CV_Public_EN.pdf'}>{copy.cvLabel}</a>}
+              {links.linkedIn && <a className="btn outline" href={links.linkedIn} onClick={() => track('contact_click')}>{copy.linkedInLabel} <span aria-hidden="true">↗</span></a>}
+              {cv && <a className="btn outline" href={cv} onClick={() => track('cv_download_click', language)} download={language === 'fr' ? 'Mickael_Vo_CV_Public_FR.pdf' : 'Mickael_Vo_CV_Public_EN.pdf'}>{copy.cvLabel}</a>}
             </div></div>
           </div>
         </section>
+        <Privacy language={language}/>
       </main>
+      {contactOpen && <Contact language={language} close={()=>setContactOpen(false)}/>}
       <footer className="shell footer"><span>{copy.footer}</span><a href="#top">{language === 'fr' ? 'Retour en haut ↑' : 'Back to top ↑'}</a></footer>
     </>
   )

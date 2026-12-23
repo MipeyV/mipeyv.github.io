@@ -373,3 +373,25 @@ body { overflow-wrap: anywhere; }
 .conversation-heading { flex-wrap: wrap; }
 .conversation-heading > div { flex: 1 1 260px; }
 @media (max-width: 830px) { .hero { grid-template-columns: minmax(0, 1fr); } .profile-card dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.privacy { padding-block: 36px 12px; color: var(--muted); font-size: .94rem; }
+.privacy h2 { font-size: 1.4rem; color: var(--ink); }
+.privacy p { max-width: 90ch; margin-top: .55rem; }
+.audience, .reach-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.audience { padding: .9rem 0; border-bottom: 1px solid var(--border); font-size: .92rem; }
+.audience > div:first-child { flex: 1 1 420px; }
+.audience .actions { margin: 0; }
+.audience a, .reach a { text-decoration: underline; text-underline-offset: .2em; font-weight: 650; color: var(--accent); }
+.audience .btn, .reach .btn.outline, .conversation-panel > button.btn.outline { background: white; color: var(--ink); }
+.reach { width: min(610px, calc(100% - 24px)); max-height: 92dvh; border: 0; border-radius: 18px; padding: clamp(16px,4vw,32px); color: var(--ink); background: white; }
+.reach::backdrop { background: rgb(12 38 39 / .68); }
+.reach h2 { font-size: 1.8rem; }
+.reach fieldset, .reach-pair { display: grid; gap: .9rem; min-width: 0; padding: 0; margin: 0; border: 0; }
+.reach fieldset { margin-block: 1rem; }
+.reach-pair { grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); }
+.reach label { font-weight: 650; min-width: 0; }
+.reach input, .reach textarea { display: block; width: 100%; margin-top: .3rem; padding: .52rem .7rem; font: inherit; font-weight: 400; color: inherit; border: 1px solid #667d78; border-radius: 7px; }
+.reach textarea { resize: vertical; }
+.reach p, .reach small { color: var(--muted); font-size: .89rem; font-weight: 400; }
+.reach-feedback:not(:empty) { padding: .9rem; margin-block: 1rem; background: var(--paper); border-left: 4px solid var(--accent); }
+.reach :disabled { opacity: .7; cursor: wait; }

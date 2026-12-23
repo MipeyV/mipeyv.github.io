@@ -12,16 +12,16 @@ Les phases suivantes sont prévues pour des mandats distincts.
 - Effectuer des tests utilisateurs et une revue de l’utilité des réponses.
 - Optimiser le parcours et le contact professionnel.
 
-## P3.6.A — Backend & Access Control
+## P3.6.A — Contact
 
-- Étudier un backend léger et un stockage privé pour les contenus nécessitant une confidentialité réelle.
-- Étudier l’accès facultatif sur invitation et les notifications de contact.
-- Évaluer les coûts et impacts sur la confidentialité.
+- CONFIGURATION_PENDING. Formulaire FR/EN testé avec réponses simulées. Vérifier les réglages privés, l’archive, le quota et une notification réelle avant activation. Conserver LinkedIn.
+- Surveiller le compteur dès 30 demandes mensuelles. Suspendre avant saturation sans mise à niveau payante.
 
-## P3.6.B — Portfolio Analytics
+## P3.6.B — Mesure facultative
 
-- Étudier des indicateurs minimaux de fréquentation, de consultation du CV, d’ouverture de l’assistant et d’actions de contact.
-- Exclure par défaut la collecte du contenu des conversations.
+- PRIVACY_VALIDATION_PENDING. Confirmer le tableau privé, les réglages minimaux, la purge, les droits et la visibilité des compteurs de test. Laisser désactivé tant que ces points restent ouverts.
+- Vérifier les services qualifiés séparément puis ensemble en production selon la [procédure](README.md#p36--contact-and-optional-statistics). Aucun rapprochement des visites et contacts.
+- L’accès privé et un éventuel backend restent hors de cette livraison.
 
 ## P3.7 — Applied AI
 

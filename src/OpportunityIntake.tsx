@@ -3,6 +3,7 @@ import type { ChangeEvent } from 'react'
 import type { Language } from './profile'
 import { candidateProfile } from './candidateProfile'
 import OpportunityMatching from './OpportunityMatching'
+import { initialSimulation } from './skillsPotential'
 import { MAX_TEXT_LENGTH, OfferImportError, readOffer } from './offerImport'
 import type { ImportErrorCode } from './offerImport'
 
@@ -81,6 +82,7 @@ export default function OpportunityIntake({ language }: { language: Language }) 
   const copy = messages[language]
   const publicProfile = candidateProfile(language)
   const [text, setText] = useState('')
+  const [simulation,setSimulation]=useState(initialSimulation)
   const [fileName, setFileName] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<ImportErrorCode | null>(null)
@@ -115,6 +117,7 @@ export default function OpportunityIntake({ language }: { language: Language }) 
     controller.current = null
     setBusy(false)
     setText('')
+    setSimulation(initialSimulation)
     setFileName('')
     setError(null)
   }
@@ -171,7 +174,7 @@ export default function OpportunityIntake({ language }: { language: Language }) 
             </details>
           </aside>
         </div>
-        <OpportunityMatching key={text} text={text} language={language} busy={busy} />
+        <OpportunityMatching key={text} text={text} language={language} busy={busy} simulation={simulation} setSimulation={setSimulation} />
       </div>
     </section>
   )

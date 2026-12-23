@@ -5,12 +5,13 @@ import type { Bilingual, SkillRule } from './matchingRules'
 import type { Language } from './profile'
 import { detectDurations, isGeneralExperience, withoutDurations } from './experienceDuration'
 import type { DurationKind } from './experienceDuration'
+import { withoutLevelQualifiers } from './proficiencyLevels'
 
 export const MATCHING_RULES_VERSION = '1.0.1'
 
 export type Priority = 'required' | 'preferred' | 'unspecified'
 export type MatchStatus = 'DOCUMENTED' | 'DECLARED' | 'TRANSFERABLE' | 'UNKNOWN'
-export type ReviewIssue = 'ambiguous' | 'unrecognized' | 'conflict' | 'manual'
+export type ReviewIssue = 'ambiguous' | 'unrecognized' | 'conflict' | 'manual' | 'metadata'
 export type Requirement = {
   id: string
   skillId: string | null
@@ -58,11 +59,15 @@ function aliasPattern(alias: string): RegExp {
 function aliases(rule: SkillRule) {
   return [...new Set([rule.label.fr, rule.label.en, ...rule.aliases].map(normalize))]
 }
-const patterns = skillRules.flatMap(rule => aliases(rule).map(alias => ({ id: rule.id, pattern: aliasPattern(alias) })))
+export function createMatchingCatalog(rules: readonly SkillRule[], dashboard = false) {
+  return { byId: new Map(rules.map(rule=>[rule.id,rule])), patterns: rules.flatMap(rule=>aliases(rule).map(alias=>({id:rule.id,pattern:aliasPattern(alias)}))), dashboard }
+}
+export type MatchingCatalog = ReturnType<typeof createMatchingCatalog>
+const baseCatalog=createMatchingCatalog(skillRules)
 
-function recognizedSkills(text: string): { ids: string[]; residual: string } {
+export function recognizedSkills(text: string, catalog: MatchingCatalog = baseCatalog): { ids: string[]; residual: string } {
   const normalized = normalize(text)
-  const hits = patterns.flatMap(({ id, pattern }) => [...normalized.matchAll(pattern)].map(match => ({
+  const hits = catalog.patterns.flatMap(({ id, pattern }) => [...normalized.matchAll(pattern)].map(match => ({
     id, start: match.index, end: match.index + match[0].length,
   })))
   // Longest overlapping phrase wins (Azure DevOps vs Azure, multimodal vs deep learning).
@@ -89,7 +94,7 @@ const contextCue = /\b(?:we use|our stack|our platform|we offer|nous utilisons|n
 const roleMention = /\b(?:machine learning engineer|ml engineer|data scientist|applied scientist|software engineer|data engineer|business analyst|ingenieur(?:e)? (?:ml|machine learning|data|logiciel|ia)|developpeur(?:se)?(?: logiciel)?|analyste (?:business|data|de donnees))\b/u
 const sectionHeading = /^(?:responsibilities|duties|about us|benefits|company|job description|missions|responsabilites|avantages|a propos|entreprise|description du poste|skills|competences|qualifications|profil(?: recherche)?)\s*:?$/u
 const headerRequired = /^(?:required(?: skills| qualifications)?|requirements|mandatory(?: skills)?|must have|essential(?: skills)?|prerequisites|exigences(?: obligatoires)?|competences (?:requises|obligatoires)|obligatoire(?:s)?|prerequis|indispensables?)$/u
-const headerPreferred = /^(?:preferred(?: skills| qualifications)?|desirable(?: skills)?|nice to have|nice-to-have|bonus|souhaitable(?:s)?|competences souhaitees|atout(?:s)?|facultatif(?:s)?)$/u
+const headerPreferred = /^(?:preferred(?: skills| qualifications)?|desirable(?: skills)?|nice to have|nice-to-have|bonus|souhaitable(?:s)?|competences (?:souhaitees|appreciees|desirables|optionnelles)|preferred qualifications|desired skills|desired qualifications|appreciated skills|nice to have skills|nice-to-have skills|additional skills|bonus skills|atout(?:s)?|facultatif(?:s)?)$/u
 
 function priorityOf(text: string): Priority {
   const normalized = normalize(text)
@@ -116,7 +121,11 @@ function hasUninterpretedContent(residual: string) {
   return /[\p{L}\p{N}]/u.test(remainder)
 }
 
-export function extractRequirements(text: string): Extraction {
+// Only explicit labelled metadata is set aside by the dashboard. It remains
+// available for review; a protected excerpt is still excluded first.
+const metadataHeading = /^(?:salaire|remuneration|compensation|salary(?: range)?|pay(?: range)?|localisation|location|lieu(?: de travail)?|entreprise|employeur|company(?: description)?|employer|type de contrat|contract type|employment type|job type|type de poste|teletravail|work location|benefits|avantages|about us|a propos de l'entreprise)\s*(?::|\s-\s|$)/u
+const isMetadata = (excerpt:string) => metadataHeading.test(normalize(excerpt).replace(/^(?:[-*•]\s+|\d+[.)]\s+)/u,''))
+export function extractRequirements(text: string, catalog: MatchingCatalog = baseCatalog): Extraction {
   const requirements: Requirement[] = []
   const experienceConstraints: ExperienceConstraint[] = []
   const bySkill = new Map<string, Requirement>()
@@ -144,6 +153,7 @@ export function extractRequirements(text: string): Extraction {
   for (const excerpt of splitExcerpts(text)) {
     if (!excerpt) { inherited = 'unspecified'; heading = ''; continue }
     if (isProtectedExcerpt(excerpt)) { protectedExcerpts++; continue }
+    if (catalog.dashboard && isMetadata(excerpt)) { add(null,'unspecified',[excerpt],'metadata'); inherited='unspecified'; heading=''; continue }
     const colon = excerpt.indexOf(':')
     const prefix = normalize(colon < 0 ? excerpt : excerpt.slice(0, colon))
     const header = headerRequired.test(prefix) ? 'required' : headerPreferred.test(prefix) ? 'preferred' : null
@@ -156,13 +166,14 @@ export function extractRequirements(text: string): Extraction {
     if ((header || sectionHeading.test(prefix)) && (colon < 0 || !excerpt.slice(colon + 1).trim())) continue
     const content = (header || sectionHeading.test(prefix)) && colon >= 0 ? excerpt.slice(colon + 1).trim() : excerpt
     const normalizedContent = normalize(content)
-    const durations = detectDurations(normalizedContent, recognizedSkills(content).ids.length)
-    const ambiguous = isAmbiguous(durations.length ? withoutDurations(normalizedContent, durations) : content)
+    const durations = detectDurations(normalizedContent, recognizedSkills(content,catalog).ids.length)
+    const unqualified=durations.length ? withoutDurations(normalizedContent,durations) : normalizedContent
+    const ambiguous = isAmbiguous(catalog.dashboard ? withoutLevelQualifiers(unqualified) : unqualified)
     const linePriority = priorityOf(content)
     const mixedPriority = requiredCue.test(normalize(content)) && preferredCue.test(normalize(content))
     const parts = ambiguous || durations.length ? [content] : content.split(/,|\s+(?:and|et)\s+/iu).map(part => part.trim()).filter(Boolean)
     for (const part of parts) {
-      const { ids: skillIds, residual } = recognizedSkills(part)
+      const { ids: skillIds, residual } = recognizedSkills(part,catalog)
       const partPriority = priorityOf(part)
       const priority = partPriority !== 'unspecified' ? partPriority : mixedPriority ? 'unspecified' : inherited !== 'unspecified' ? inherited : linePriority
       const sources = unique([...(heading && priority === inherited ? [heading] : []), part])
@@ -181,12 +192,12 @@ export function extractRequirements(text: string): Extraction {
         const stripped = withoutDurations(normalizedContent, durations)
           .replace(/\b(?:professional|industry|work|professionnelle?|pratique|utilisation|usage|experience[s]?|hands-on|working|worked|years?|ans?|annees?|months?|mois)\b/gu,' ')
           .replace(/\b[dl]'/gu,' ')
-        const remaining = recognizedSkills(stripped).residual
+        const remaining = recognizedSkills(catalog.dashboard ? withoutLevelQualifiers(stripped) : stripped,catalog).residual
         if ((!skillIds.length && !general) || (!unclear && hasUninterpretedContent(remaining))) add(null, priority, sources, 'unrecognized')
         for (const skillId of skillIds) add(skillId, priority, sources, unclear || (mixedPriority && partPriority === 'unspecified') ? 'ambiguous' : undefined)
       } else {
         // An unknown list fragment or an unrecognised line is kept for human review.
-        if (!skillIds.length || (!ambiguous && hasUninterpretedContent(residual))) add(null, priority, sources, 'unrecognized')
+        if (!skillIds.length || (!ambiguous && hasUninterpretedContent(catalog.dashboard ? withoutLevelQualifiers(residual) : residual))) add(null, priority, sources, 'unrecognized')
         for (const skillId of skillIds) add(skillId, priority, sources, ambiguous || (mixedPriority && partPriority === 'unspecified') ? 'ambiguous' : undefined)
       }
     }
@@ -197,8 +208,8 @@ export function extractRequirements(text: string): Extraction {
   return { requirements, protectedExcerpts, experienceConstraints }
 }
 
-export function isReviewable(text: string, row: Requirement): boolean {
-  return Boolean(row.skillId && skillById.has(row.skillId) && row.sources.length && row.sources.every(source => source.trim() && text.includes(source) && !isProtectedExcerpt(source)))
+export function isReviewable(text: string, row: Requirement, catalog: MatchingCatalog = baseCatalog): boolean {
+  return Boolean(row.skillId && catalog.byId.has(row.skillId) && row.sources.length && row.sources.every(source => source.trim() && text.includes(source) && !isProtectedExcerpt(source)))
 }
 
 type PublicProfile = ReturnType<typeof candidateProfile>
@@ -208,8 +219,8 @@ function evidenceFor(profile: PublicProfile, ids: readonly string[]): Evidence[]
 function capabilityEvidence(profile: PublicProfile, id: string): Evidence[] {
   return evidenceFor(profile, profile.capabilities.find(capability => capability.id === id)?.sourceIds ?? [])
 }
-function matchRequirement(requirement: Requirement, profile: PublicProfile): Match {
-  const rule = skillById.get(requirement.skillId!)!
+function matchRequirement(requirement: Requirement, profile: PublicProfile, catalog:MatchingCatalog): Match {
+  const rule = catalog.byId.get(requirement.skillId!)!
   const documented = rule.sources ? evidenceFor(profile, rule.sources) : rule.capability && profile.capabilities.some(cap => cap.id === rule.capability && cap.relation === 'documented') ? capabilityEvidence(profile, rule.capability) : []
   if (documented.length) return { requirement, status: 'DOCUMENTED', evidence: documented }
   const declared = profile.declaredSkills.some(skill => aliases(rule).includes(normalize(skill)))
@@ -222,13 +233,13 @@ function matchRequirement(requirement: Requirement, profile: PublicProfile): Mat
   return { requirement, status: 'UNKNOWN', evidence: [], ...(rule.learning && learningEvidence.length ? { learning: { evidence: learningEvidence, explanation: rule.learning.explanation } } : {}) }
 }
 
-function acceptedRequirements(text: string, rows: Requirement[]) {
+function acceptedRequirements(text: string, rows: Requirement[],catalog:MatchingCatalog) {
   const accepted = new Map<string, Requirement>()
   let excluded = 0
   let uninterpreted = 0
   const conflicting = new Set<string>()
   for (const row of rows) {
-    const reviewable = isReviewable(text, row)
+    const reviewable = isReviewable(text, row,catalog)
     if (!row.include || !reviewable) {
       excluded++
       if (row.issue || !reviewable) uninterpreted++
@@ -247,10 +258,10 @@ function acceptedRequirements(text: string, rows: Requirement[]) {
   return { accepted: [...accepted.values()], excluded, uninterpreted, conflicting: conflicting.size }
 }
 
-function aspirationMatches(text: string, profile: PublicProfile, language: Language) {
+function aspirationMatches(text: string, profile: PublicProfile, language: Language, catalog: MatchingCatalog) {
   const evidence = evidenceFor(profile, ['career-interests'])
   if (!evidence.length) return []
-  const safe = splitExcerpts(text).filter(source => source && !isProtectedExcerpt(source) && !isAmbiguous(source))
+  const safe = splitExcerpts(text).filter(source => source && !isProtectedExcerpt(source) && !isAmbiguous(source) && (!catalog.dashboard || !isMetadata(source)))
   return aspirationRules.flatMap(rule => {
     if (!evidence.some(source => normalize(source.description).split(' · ').includes(normalize(rule.label[language])))) return []
     const sources = unique(safe.filter(source => rule.aliases.some(alias => aliasPattern(alias).test(normalize(source)))))
@@ -258,11 +269,11 @@ function aspirationMatches(text: string, profile: PublicProfile, language: Langu
   })
 }
 
-export function analyzeOffer(text: string, rows: Requirement[], language: Language) {
+export function analyzeOffer(text: string, rows: Requirement[], language: Language,catalog:MatchingCatalog=baseCatalog) {
   const profile = candidateProfile(language)
-  const { accepted, excluded, uninterpreted, conflicting } = acceptedRequirements(text, rows)
-  const experienceConstraints = extractRequirements(text).experienceConstraints
-  const matches = accepted.map(requirement => ({ ...matchRequirement(requirement, profile), experienceConstraints:experienceConstraints.filter(constraint => constraint.scope === 'skill' && constraint.skillIds.includes(requirement.skillId!) && requirement.sources.includes(constraint.source)) }))
+  const { accepted, excluded, uninterpreted, conflicting } = acceptedRequirements(text, rows,catalog)
+  const experienceConstraints = extractRequirements(text,catalog).experienceConstraints
+  const matches = accepted.map(requirement => ({ ...matchRequirement(requirement, profile,catalog), experienceConstraints:experienceConstraints.filter(constraint => constraint.scope === 'skill' && constraint.skillIds.includes(requirement.skillId!) && requirement.sources.includes(constraint.source)) }))
   const groups = priorities.map(priority => {
     const group = matches.filter(match => match.requirement.priority === priority)
     return { priority, total: group.length, counts: Object.fromEntries(matchStatuses.map(status => [status, group.filter(match => match.status === status).length])) as Record<MatchStatus, number> }
@@ -273,6 +284,6 @@ export function analyzeOffer(text: string, rows: Requirement[], language: Langua
     protectedExcerpts: splitExcerpts(text).filter(isProtectedExcerpt).length,
     transferable: matches.filter(match => match.status === 'TRANSFERABLE'),
     development: matches.filter(match => match.status === 'UNKNOWN' || match.status === 'TRANSFERABLE'),
-    aspirations: aspirationMatches(text, profile, language),
+    aspirations: aspirationMatches(text, profile, language, catalog),
   }
 }

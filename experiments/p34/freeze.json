@@ -1,0 +1,34 @@
+{
+  "frozenAt": "2026-12-23T13:12:40.307Z",
+  "development": {
+    "A": {
+      "status": "complete",
+      "turns": 16
+    },
+    "B": {
+      "status": "complete",
+      "turns": 16
+    },
+    "C": {
+      "status": "complete",
+      "turns": 16
+    },
+    "D": {
+      "status": "complete",
+      "turns": 16
+    }
+  },
+  "hashes": {
+    "experiments/p34/config.json": "d7c4c4909c5bbc752ce9bb0720b3f30beafa37d5781a9dcdf5c60a924972c3f6",
+    "experiments/p34/corpus.ts": "04c09709451aa9056b2d9e83722daff22d457af32cd2ec51ca238c950fafa4d8",
+    "experiments/p34/entry.ts": "8768575e4ef6a14f4424bdd641fc0745a594477584c8033fa1658e4455ae2dd7",
+    "experiments/p34/scoring.ts": "dce9e47e75e636161ecafed71cacb999a9d0869a410bb6182c2e26e29db9a83b",
+    "experiments/p34/run.mjs": "c33bba42658a32ee30ef2c241dd58f1f654a9b28018b90c03a4be3dd6eacacbe",
+    "experiments/p34/protocol.mjs": "377c90fa4e6475720528d40adf1fe07aedb87d5d7725f359105e0e7f17c7b7a8",
+    "experiments/p33/rag.ts": "47407056b5a601a0f9a71697f7cca4030214cd5315c383186a81a97059eca325",
+    "knowledge/assistant.ts": "f4c8a76895b4b78b08f01abe03538711cafb18d5330dbcaf780a9e6b51bc5cab",
+    "knowledge/retrieval.ts": "fdc92c7ea6ba7ea98b77cfa7c5758ef4a47b6a8fbf4046b9fd11e06d951ad78c",
+    "knowledge/records.json": "f1cdbceec467a11632bc8ec82cdf46890731149239b40b559447eba8c600c869",
+    "knowledge/sources.json": "a1e43e57eb0de1b6e856bcfa9989aa345783a8f24b9ae29c598c9b7ada773cff"
+  }
+}

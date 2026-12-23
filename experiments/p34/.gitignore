@@ -1,0 +1,7 @@
+*.gguf
+*.safetensors
+*.bin
+*.tar.gz
+runtime/
+models/
+local-results/

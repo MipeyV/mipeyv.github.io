@@ -28,7 +28,7 @@ async def generate(system, data, schema, budget, metrics):
     output = ""
     try:
         async with (
-            asyncio.timeout(25),
+            asyncio.timeout(min(25, float(os.getenv("P4_INFERENCE_TIMEOUT", "25")))),
             httpx.AsyncClient(trust_env=False, timeout=24) as client,
             client.stream("POST", URL + "/completion", json=payload, headers=headers) as stream,
         ):

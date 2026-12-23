@@ -47,6 +47,7 @@ try {
         }
       }
       ms.sort((a,b)=>a-b)
+      if (answer === search && (failures.length || cited !== hits || faithful !== hits)) process.exitCode = 1
       const latency=[.5,.95].map(p=>+ms[Math.ceil(ms.length*p)-1].toFixed(3))
       console.log(file,answer.name,JSON.stringify({total,responses,found,targets,correct,refusals,missing,faithful,cited,hits,latency,failures}))
     }

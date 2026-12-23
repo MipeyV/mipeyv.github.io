@@ -1,0 +1,6 @@
+# Future authorized pilot only. Compose 2.24.4+.
+services:
+  web:
+    ports: !override
+      - "80:80"
+      - "443:443"

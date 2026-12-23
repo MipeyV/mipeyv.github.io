@@ -4,7 +4,8 @@
 
 - P4.0 — Portfolio public simplifié sur GitHub Pages. Le CV, les quatre cartes et LinkedIn sont accessibles en FR/EN. Photos à ajouter sur autorisation ultérieure.
 - P4.1 à P4.4 — Développement full-stack en local.
-- P4.5 — Migration et qualification sur VPS ou serveur personnel.
+- P4.5.A — [Préparation du pilote privé](platform/vps/README.md) et [mesures CPU locales](platform/vps/RESULTS.md). Vérifier la pile Compose complète après résolution de la capacité physique et du montage WSL.
+- P4.5.B — En attente de validation explicite. Confirmer l’offre et qualifier le pilote sur le VPS avant toute décision de publication.
 - P4.6 — Réintroduction des fonctionnalités IA après validation, avec réexamen du périmètre des témoignages personnels.
 
 ## Travaux antérieurs en attente

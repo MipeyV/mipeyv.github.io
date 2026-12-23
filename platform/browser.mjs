@@ -173,15 +173,19 @@ try {
     const area = page.locator('#offer')
     const fill = async (text) =>
       page.waitForFunction((t) => document.getElementById('offer').value.includes(t), text)
+    const txtStart = performance.now()
     await file.setInputFiles({ name: 'test.txt', mimeType: 'text/plain', buffer: Buffer.from('SQL') })
     await fill('SQL')
+    console.log(lang, 'txt ms', Math.round(performance.now() - txtStart))
     for (const mode of fixture.modes) {
       const count = posts.length
       await area.fill('')
+      const buffer = await pdf(mode, fixture[lang])
+      const started = performance.now()
       await file.setInputFiles({
         name: mode + '.pdf',
         mimeType: 'application/pdf',
-        buffer: await pdf(mode, fixture[lang]),
+        buffer,
       })
       if (mode !== 'native') {
         await page.locator('.consent button').waitFor()
@@ -190,7 +194,7 @@ try {
       }
       await fill('Python')
       const text = await area.inputValue()
-      console.log(lang, mode, JSON.stringify(text))
+      console.log(lang, mode, 'ms', Math.round(performance.now() - started))
       assert(text.includes(fixture[lang]))
       if (mode === 'mixed') assert(text.includes('SQL'))
       assert.deepEqual(posts.slice(count), mode === 'native' ? [] : ['/api/ocr'])

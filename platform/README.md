@@ -1,4 +1,6 @@
-# P4.1 à P4.4 · Portfolio local
+# P4.1 à P4.5.A · Portfolio local
+
+[Pilote CPU privé OVHcloud](vps/README.md) · [Mesures et réserves](vps/RESULTS.md). La configuration VPS reste distincte du démarrage GPU local.
 
 Branche de revue issue de P4.0 (`5df0de0`). Ouvrir [le portfolio local](http://127.0.0.1:8765/). Le build public reste séparé. La PR #19 reste en attente d’évaluation humaine indépendante.
 
@@ -19,7 +21,7 @@ Le script installe les dépendances manquantes, compile le front et le moteur, d
 | Variable | Choix |
 | --- | --- |
 | P4_DB | `compose` par défaut, ou `native` avec initdb et pg_ctl 16 disponibles |
-| P4_MODEL | `small` pour 1,5B, `medium` pour Qwen3 4B, `large` pour 7B, `off` pour les règles seules |
+| P4_MODEL | `small` pour 1,5B, `medium` pour Qwen3 4B, `large` pour 7B (défaut), `off` pour les règles seules |
 | P4_DEVICE | `cpu` par défaut, ou `gpu` avec CUDA |
 | P4_THREADS | 4 par défaut |
 
@@ -37,8 +39,8 @@ Le modèle intermédiaire utilise [le GGUF Unsloth Q4_K_M](https://huggingface.c
 
 - React réutilise le portfolio, les deux CV et les quatre cartes P4.0. Le site local et le moteur Node disposent de sorties Vite séparées sous `.runtime`. Aucun artefact local dans `dist`.
 - FastAPI sert le site et `GET /api/health`, `GET /api/profile`, `POST /api/search`, `/api/chat`, `/api/match` et `/api/ocr`. Le moteur TypeScript échange du JSON sur les flux standard. Aucun service Node persistant.
-- L’import transactionnel remplace uniquement la table dédiée `p4_kb`. Il conserve les objets approuvés complets et les sources. La recherche lexicale utilise P3.2.1 et le routage éditorial P3.5.A/B en mémoire. L’API vérifie les passages retenus contre PostgreSQL avant restitution. La recherche et le chat appliquent les mêmes restrictions. Les cinq dernières questions de même langue permettent de reconstruire le contexte sans accepter de références imposées par un client.
-- Qwen génère un paragraphe d’ouverture et sa référence en JSON. Le contrôle accepte une restitution intégrale du texte validé, éventuellement avec une courte amorce neutre. Il enlève la question si elle est répétée. Les autres passages sont restitués directement. La citation originale reste consultable, y compris lorsque le texte éditorial est à la troisième personne. Une réponse invalide ou un modèle absent déclenche le repli. Sans passage pertinent, le système s’abstient.
+- L’import transactionnel remplace uniquement la table dédiée `p4_kb`. Il conserve les objets approuvés complets et les sources. La recherche lexicale ajoute la normalisation P4.5.A à P3.2.1 et le routage éditorial P3.5.A/B en mémoire. L’API vérifie les passages retenus contre PostgreSQL avant restitution. La recherche et le chat appliquent les mêmes restrictions. Les cinq dernières questions de même langue permettent de reconstruire le contexte sans accepter de références imposées par un client.
+- Le chat utilise le moteur documentaire par défaut. Le modèle intervient sur demande pour le matching. Dans les anciens essais de génération, Qwen produit un paragraphe d’ouverture et sa référence en JSON. Le contrôle accepte une restitution intégrale du texte validé, éventuellement avec une courte amorce neutre. Il enlève la question si elle est répétée. Les autres passages sont restitués directement. La citation originale reste consultable, y compris lorsque le texte éditorial est à la troisième personne. Une réponse invalide ou un modèle absent déclenche le repli. Sans passage pertinent, le système s’abstient.
 - Le navigateur traite les TXT UTF-8 et le texte natif des PDF. Les pages sans texte déclenchent une demande d’accord avant l’envoi de leur rendu PNG à OpenCV et Tesseract. Le PDF reste dans le navigateur. L’option IA demande un accord séparé pour le texte. Le modèle classe jusqu’à six extraits non reconnus de 240 caractères au plus. Les propositions restent à confirmer. Les corrections, preuves, niveaux et rapprochements sont calculés dans le navigateur avec le moteur historique. Les compétences transversales repérées hors référentiel sont des sujets d’entretien sans score.
 - Le niveau relatif est plafonné à 100 % et reste absent si un terme manque. Le potentiel reprend la relation étayée la plus forte du référentiel. Une durée demandée reste à vérifier. Aucun score d’embauche.
 
@@ -48,7 +50,7 @@ PostgreSQL écoute sur 127.0.0.1 au port 15437 via Compose, ou sur socket privé
 
 Les documents, questions et sorties du modèle transitent en mémoire. L’application n’écrit ni historique ni contenu soumis dans ses logs. Les fichiers de configuration et secrets locaux restent ignorés par Git. Deux opérations API simultanées, 35 secondes par requête, 25 secondes pour le modèle, 12 pour Tesseract. Limites de 400 caractères par question, 30 000 par offre, 10 Mo et 30 pages par fichier, 5 Mio et 5 millions de pixels par image OCR. Le filtrage des instructions dans une offre reste heuristique.
 
-En cas d’erreur, arrêter puis relancer le script. PostgreSQL conserve son volume et la base approuvée est reconstruite depuis le dépôt au démarrage. Pour tester une restauration sur une base vierge sans supprimer le volume Compose, arrêter la pile et passer au mode natif. Conserver le fichier local de mot de passe avec le volume. Ne jamais déposer de documents utilisateurs dans le dépôt.
+En cas d’erreur, arrêter puis relancer le script. PostgreSQL conserve son volume et la base approuvée est reconstruite depuis le dépôt au démarrage. Pour restaurer une sauvegarde sur une base isolée, suivre le guide du pilote. Conserver le fichier local de mot de passe avec le volume. Ne jamais déposer de documents utilisateurs dans le dépôt.
 
 ## Contrôles
 
@@ -57,7 +59,7 @@ npm ci
 npm test
 npm run build
 ./platform/run.sh
-( . platform/local.sh && pytest -q platform/test_api.py )
+( . platform/local.sh && pytest -q platform/test_api.py platform/test_pilot.py )
 npm install --prefix platform/.runtime playwright@1.66.1 axe-core@4.10.3
 platform/.runtime/node_modules/.bin/playwright install chromium
 node platform/browser.mjs

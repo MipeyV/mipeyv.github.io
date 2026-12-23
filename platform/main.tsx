@@ -12,8 +12,8 @@ function App() {
   const [hash, setHash] = useState(location.hash)
   const fr = language === 'fr'
   const pages = fr
-    ? ['Profil / CV', 'Assistant IA', 'Matching', 'Contact']
-    : ['Profile / CV', 'AI assistant', 'Matching', 'Contact']
+    ? ['Profil / CV', 'Assistant', 'Matching', 'Contact']
+    : ['Profile / CV', 'Assistant', 'Matching', 'Contact']
   const routes = ['#top', '#assistant', '#matching', '#contact']
   const page = Math.max(0, routes.indexOf(hash))
   useEffect(() => {

@@ -1,0 +1,152 @@
+name: portfolio45
+x-service: &service
+  restart: unless-stopped
+  security_opt: [no-new-privileges:true]
+  logging: {driver: none}
+  ulimits:
+    core: 0
+  stop_grace_period: 45s
+  pids_limit: 96
+x-restricted: &restricted
+  <<: *service
+  cap_drop: [ALL]
+  read_only: true
+  tmpfs: ["/tmp:size=64m,noexec,nosuid,nodev"]
+  user: "10001:10001"
+
+services:
+  web:
+    <<: *restricted
+    build: {context: ../.., dockerfile: platform/vps/Dockerfile, target: web}
+    environment:
+      P4_ORIGIN: ${P4_ORIGIN:?}
+    ports: ["127.0.0.1:8785:8785"]
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: 80
+    secrets: [access]
+    networks: [edge, http]
+    volumes: [certs:/data]
+    tmpfs: ["/config:uid=10001,gid=10001,size=8m,noexec,nosuid,nodev"]
+    mem_limit: 192m
+    memswap_limit: 192m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:2018/health"]
+      interval: 20s
+      timeout: 3s
+      retries: 3
+
+  api:
+    <<: *restricted
+    build: {context: ../.., dockerfile: platform/vps/Dockerfile, target: api}
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      P4_ORIGIN: ${P4_ORIGIN:?}
+      P4_MODEL: large
+      P4_KEY_FILE: /run/secrets/inference_key
+      PGHOST: db
+      PGDATABASE: portfolio
+      PGUSER: portfolio
+      PGPASSFILE: /run/secrets/pgpass
+      PGOPTIONS: "-c statement_timeout=3000"
+    secrets: [pgpass, inference_key]
+    networks: [http, sql, ai]
+    mem_limit: 1280m
+    memswap_limit: 1280m
+    cpus: 1.5
+    healthcheck:
+      test: ["CMD", "python", "-c", "import http.client,os,json,urllib.parse as u; c=http.client.HTTPConnection('127.0.0.1',8000,timeout=6); c.request('GET','/api/health',headers={'Host':u.urlsplit(os.environ['P4_ORIGIN']).netloc}); d=json.load(c.getresponse()); assert d['database'] and d['ocr']"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 20s
+
+  db:
+    <<: *service
+    image: postgres:16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
+    environment:
+      POSTGRES_DB: portfolio
+      POSTGRES_PASSWORD_FILE: /run/secrets/admin
+    secrets: [admin, role]
+    networks: [sql]
+    volumes:
+      - pg:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/10-role.sql:ro
+    command: ["postgres","-c","max_connections=30","-c","log_statement=none","-c","log_min_error_statement=panic","-c","log_parameter_max_length_on_error=0"]
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "portfolio"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  inference:
+    <<: *restricted
+    profiles: [llm]
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:f023d5250214d4f28efa3edba6d095d8fe60cd8717d18f195135bf51827c4170
+    networks: [ai]
+    secrets: [inference_key]
+    volumes:
+      - type: bind
+        source: ${P4_MODELS:?}
+        target: /models
+        read_only: true
+        bind: {create_host_path: false}
+    environment:
+      OMP_THREAD_LIMIT: "4"
+    command:
+      - -m
+      - /models/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --device
+      - none
+      - -ngl
+      - "0"
+      - -np
+      - "1"
+      - -t
+      - "4"
+      - -tb
+      - "4"
+      - -c
+      - "4096"
+      - --api-key-file
+      - /run/secrets/inference_key
+      - --offline
+      - --no-webui
+      - --no-slots
+      - --no-cache-prompt
+      - --cache-ram
+      - "0"
+      - --no-cache-idle-slots
+      - --log-disable
+    mem_limit: 8448m
+    memswap_limit: 8448m
+    cpus: 3.5
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "--max-time", "3", "http://127.0.0.1:8080/health"]
+      start_period: 120s
+      interval: 20s
+      timeout: 5s
+      retries: 3
+
+networks:
+  edge: {}
+  http: {internal: true}
+  sql: {internal: true}
+  ai: {internal: true}
+volumes:
+  pg: {}
+  certs: {}
+secrets:
+  access: {file: "${P4_SECRETS:?}/access"}
+  admin: {file: "${P4_SECRETS:?}/admin"}
+  role: {file: "${P4_SECRETS:?}/role"}
+  pgpass: {file: "${P4_SECRETS:?}/pgpass"}
+  inference_key: {file: "${P4_SECRETS:?}/inference_key"}

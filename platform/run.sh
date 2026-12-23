@@ -42,7 +42,7 @@ node_modules/.bin/tsc -p platform
 node platform/build.mjs
 database start
 trap 'stop' ERR
-export P4_MODEL="${P4_MODEL:-small}"
+export P4_MODEL="${P4_MODEL:-large}"
 if [ "$P4_MODEL" != off ]; then
   export P4_KEY_FILE="$P4_HOME/inference.key"
   openssl rand -hex 32 > "$P4_KEY_FILE"

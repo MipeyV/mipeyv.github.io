@@ -15,7 +15,7 @@ PIN = json.loads((ROOT.parent / "experiments/p34r1/config.json").read_text())
 CACHE = Path.home() / ".cache"
 RUNTIME = CACHE / "portfolio-p34/runtime"
 BIN = RUNTIME / "llama-b13642"
-URL = "http://127.0.0.1:11437"
+URL = "http://inference:8080" if os.getenv("P4_ORIGIN") else "http://127.0.0.1:11437"
 
 
 def verify(folder, entries):
@@ -59,9 +59,9 @@ def launch(path, device, threads):
         "-tb",
         str(threads),
         "-c",
-        "8192",
+        "4096" if os.getenv("P4_CPU_PILOT") else "8192",
         "-np",
-        "2",
+        "1" if os.getenv("P4_CPU_PILOT") else "2",
         "--offline",
         "--no-webui",
         "--no-slots",

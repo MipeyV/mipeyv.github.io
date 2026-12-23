@@ -2,6 +2,8 @@ import asyncio
 import json
 import os
 import struct
+import time
+from urllib.parse import urlsplit
 from contextlib import asynccontextmanager
 from typing import Annotated, Literal
 
@@ -24,8 +26,14 @@ DB = psycopg.AsyncConnection
 LANG = Literal["fr", "en"]
 Question = Annotated[str, Field(min_length=1, max_length=400)]
 LIMIT = 5 * 1024 * 1024
-slots = asyncio.Semaphore(2)
-enabled = os.getenv("P4_MODEL", "small") != "off"
+origin = os.getenv("P4_ORIGIN")
+slots = asyncio.Semaphore(6 if origin or os.getenv("P4_CPU_PILOT") else 2)
+inference = asyncio.Semaphore(1)
+scans = asyncio.Semaphore(1)
+matching_enabled = os.getenv("P4_MODEL", "off") != "off"
+enabled = matching_enabled and os.getenv("P4_CHAT") == "generate" and not origin
+# Single authenticated pilot, bounded global request budget, no client identifiers.
+requests = []
 
 
 class Query(BaseModel):
@@ -79,12 +87,16 @@ async def install():
         await db.execute(
             "CREATE TABLE IF NOT EXISTS p4_kb (id text PRIMARY KEY, entry jsonb NOT NULL)"
         )
+        expected = {r["id"]: r for r in records}
+        expected.update({"_" + k: catalog[k] for k in ("sources", "profile", "links")})
+        current = await db.execute("SELECT id,entry FROM p4_kb")
+        if dict(await current.fetchall()) == expected:
+            return catalog, counts
         await db.execute("DELETE FROM p4_kb")
         async with db.cursor() as c:
             await c.executemany(
                 "INSERT INTO p4_kb VALUES (%s,%s)",
-                [(r["id"], Jsonb(r)) for r in records]
-                + [("_" + k, Jsonb(catalog[k])) for k in ("sources", "profile", "links")],
+                [(key, Jsonb(value)) for key, value in expected.items()],
             )
     return catalog, counts
 
@@ -117,14 +129,19 @@ async def failure(request, exc):
 @app.middleware("http")
 async def local(request: Request, call_next):
     host = request.headers.get("host")
-    if (
-        host not in ("localhost:8765", "127.0.0.1:8765")
-        or request.headers.get("origin", "http://" + host) != "http://" + host
-    ):
+    valid = host == urlsplit(origin).netloc if origin else host in ("localhost:8765", "127.0.0.1:8765")
+    expected_origin = origin or f"http://{host}"
+    if not valid or request.headers.get("origin", expected_origin) != expected_origin:
         return error(403, "local_only")
     try:
         if request.url.path.startswith("/api/"):
             if request.method == "POST":
+                if origin:
+                    now = time.monotonic()
+                    requests[:] = [t for t in requests if now - t < 60]
+                    if len(requests) >= 60:
+                        return error(429, "busy")
+                    requests.append(now)
                 maximum = LIMIT if request.url.path == "/api/ocr" else 160000
                 size = int(request.headers.get("content-length", "-1"))
                 if not 0 < size <= maximum or "transfer-encoding" in request.headers:
@@ -161,7 +178,7 @@ async def lookup(ids):
 @app.get("/api/health")
 async def health():
     llm = False
-    if enabled:
+    if matching_enabled:
         try:
             async with httpx.AsyncClient(trust_env=False, timeout=1) as client:
                 llm = (await client.get(URL + "/health")).is_success
@@ -225,22 +242,41 @@ async def chat(query, use_model, metrics):
 
 @app.post("/api/chat")
 async def conversation(query: Query, request: Request):
-    task = asyncio.create_task(chat(query, enabled, {}))
+    return await connected(request, chat(query, enabled, {}))
+
+
+async def connected(request, operation):
+    # FastAPI has consumed the body. Wait for the ASGI disconnect event,
+    # including when the client disappears during a streaming inference.
+    async def disconnected():
+        while (await request.receive())["type"] != "http.disconnect":
+            pass
+
+    task = asyncio.create_task(operation)
+    watcher = asyncio.create_task(disconnected())
     try:
-        while not task.done():
-            await asyncio.wait({task}, timeout=0.15)
-            if await request.is_disconnected():
-                raise HTTPException(499, "cancelled")
+        await asyncio.wait({task, watcher}, return_when=asyncio.FIRST_COMPLETED)
+        if not task.done():
+            raise HTTPException(499, "cancelled")
         return await task
     finally:
-        if not task.done():
-            task.cancel()
+        for pending in (task, watcher):
+            if not pending.done():
+                pending.cancel()
+        await asyncio.gather(task, watcher, return_exceptions=True)
 
 
 @app.post("/api/match")
-async def matching(offer: Offer):
+async def matching(offer: Offer, request: Request):
+    return await connected(request, suggest(offer))
+
+
+async def suggest(offer):
     result = await engine("match", text=offer.text, language=offer.language)
-    hints = await enrich(result["extraction"], app.state.skills, {}) if enabled else None
+    hints = None
+    if matching_enabled and not inference.locked():
+        async with inference:
+            hints = await enrich(result["extraction"], app.state.skills, {})
     return dict(**result, hints=hints or [], fallback=hints is None)
 
 
@@ -263,7 +299,12 @@ async def recognize(data):
 async def ocr(request: Request):
     if request.headers.get("x-ocr-consent") != "yes":
         raise HTTPException(403, "consent")
-    return {"text": await recognize(await request.body())}
+    if scans.locked():
+        raise HTTPException(429, "busy")
+    async with scans:
+        data = await request.body()
+        return {"text": await connected(request, recognize(data))}
 
 
-app.mount("/", StaticFiles(directory=RUNTIME / "web", html=True, check_dir=False))
+if not origin:
+    app.mount("/", StaticFiles(directory=RUNTIME / "web", html=True, check_dir=False))

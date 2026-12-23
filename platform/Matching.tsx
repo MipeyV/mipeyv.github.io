@@ -159,7 +159,7 @@ export function Matching({ language }: Props) {
       <div role="status" lang={language}>
         {busy ? (
           <div className="spread">
-            {t('Traitement en cours…', 'Processing…')}
+            {t('Traitement en cours… Jusqu’à 25 s pour l’IA.', 'Processing… Allow up to 25 s for AI.')}
             <button className="plain" onClick={stop}>
               {t('Interrompre', 'Stop')}
             </button>
@@ -192,12 +192,12 @@ export function Matching({ language }: Props) {
             <div className="consent">
               <p>
                 {t(
-                  'Certaines pages sont sans texte. L’OCR enverra uniquement les images de ces pages au serveur local, sans conservation.',
-                  'Some pages have no text. OCR sends only images of those pages to the local server, without storage.',
+                  'Certaines pages sont sans texte. L’OCR enverra uniquement les images de ces pages au serveur du portfolio, sans conservation.',
+                  'Some pages have no text. OCR sends only images of those pages to the portfolio server, without storage.',
                 )}
               </p>
               <button className="btn primary" onClick={() => importFile(scan, true)}>
-                {t('Autoriser l’OCR local', 'Allow local OCR')}
+                {t('Autoriser l’OCR', 'Allow OCR')}
               </button>
             </div>
           )}
@@ -221,11 +221,11 @@ export function Matching({ language }: Props) {
             </button>
           </div>
           <details>
-            <summary>{t('Enrichir avec l’IA locale', 'Enhance with local AI')}</summary>
+            <summary>{t('Enrichir avec l’IA', 'Enhance with AI')}</summary>
             <p>
               {t(
-                'Cette option envoie le texte ci-dessus au serveur local pour suggérer des compétences à confirmer. Aucun enregistrement.',
-                'This sends the text above to the local server for skill suggestions you can review. Nothing is saved.',
+                'Cette option envoie le texte ci-dessus au serveur du portfolio pour suggérer des compétences à confirmer. Aucun enregistrement.',
+                'This sends the text above to the portfolio server for skill suggestions you can review. Nothing is saved.',
               )}
             </p>
             <button className="btn outline" disabled={busy || !text.trim()} onClick={() => review(true)}>

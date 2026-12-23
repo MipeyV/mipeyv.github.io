@@ -73,7 +73,7 @@ export function Chat({ language }: { language: Language }) {
       <div className="spread">
         <p className="kicker">
           <span className="status-dot" />
-          {fr ? 'Assistant IA · Local' : 'AI assistant · Local'}
+          {fr ? 'Assistant documentaire' : 'Document assistant'}
         </p>
         <button
           className="plain"
@@ -171,7 +171,7 @@ export function Chat({ language }: { language: Language }) {
           onChange={(e) => write(e.target.value)}
         />
         <div className="spread">
-          <small>{fr ? 'Session temporaire sur cet appareil' : 'Temporary session on this device'}</small>
+          <small>{fr ? 'Questions envoyées au serveur, sans enregistrement' : 'Questions sent to the server without storage'}</small>
           {pending ? (
             <button
               key="stop"

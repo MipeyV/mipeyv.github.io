@@ -1,6 +1,15 @@
 # Backlog — Portfolio intelligent
 
-Les phases suivantes sont prévues pour des mandats distincts.
+## P4 — Portfolio
+
+- P4.0 — Portfolio public simplifié sur GitHub Pages. Le CV, les quatre cartes et LinkedIn sont accessibles en FR/EN. Photos à ajouter sur autorisation ultérieure.
+- P4.1 à P4.4 — Développement full-stack en local.
+- P4.5 — Migration et qualification sur VPS ou serveur personnel.
+- P4.6 — Réintroduction des fonctionnalités IA après validation, avec réexamen du périmètre des témoignages personnels.
+
+## Travaux antérieurs en attente
+
+Les chantiers ci-dessous sont conservés hors du parcours public. P3.5.C/D reste HUMAN_EVALUATION_PENDING. Ne pas intégrer le candidat de la PR #19 sans validation distincte.
 
 ## P3.5.C — Human Evaluation & Retrieval
 

@@ -4,6 +4,25 @@ A bilingual professional portfolio designed to connect skills, experience, inter
 
 Target: [mipeyv.github.io](https://mipeyv.github.io).
 
+## P4.0 — Public portfolio
+
+The current [portfolio](src/Portfolio.tsx) presents a bilingual interactive CV, projects, skills, professional links and four expandable [More about me cards](src/More.tsx). Only the language preference is stored locally. LinkedIn is the contact channel. Form.taxi, GoatCounter, PDF.js, job matching, document search, the assistant and the knowledge base are outside the public import graph. The public CV PDFs remain downloadable.
+
+Old links to `#explore-profile` now lead to `#more`. Links to `#opportunities` and `#personal-skills-matrix` lead to `#skills`. Removing content from the interface does not remove it from the public GitHub repository, its history or previous downloads.
+
+The original P3.6 [App](src/App.tsx) remains available to historical UI tests. P1 checks in `src/App.test.tsx` now render Portfolio and check its new navigation, name and translated introduction. The P2 intake check still mounts the historical App. Additional cases cover all four cards, bilingual content, privacy and old links. No engine tests or frozen experiments changed. To reproduce earlier browser experiments, use their corresponding revisions (P3.6 at `7ac758c`). P3.5.C/D remains HUMAN_EVALUATION_PENDING.
+
+Production builds on Node 24, Vite 8.4.5, compared with `7ac758c`:
+
+| Asset | Before | P4.0 |
+| --- | ---: | ---: |
+| Main JS, bytes | 531,679 | 241,380 |
+| Main JS, gzip bytes (Node default) | 142,244 | 75,456 |
+| CSS, bytes | 31,538 | 8,845 |
+| Deferred PDF.js and worker, bytes | 1,715,790 | 0 |
+
+No personal photos ship in P4.0. Before filling the optional topic photos, confirm publication rights and third-party consent, remove sensitive metadata, optimise size and supply accurate captions and alt text in both languages.
+
 ## Roadmap
 
 | Phase | Scope |
@@ -11,8 +30,10 @@ Target: [mipeyv.github.io](https://mipeyv.github.io).
 | P1 — Portfolio | FR/EN, responsive profile, experience, education, project and skill highlights, validated CVs and professional links, GitHub Pages. |
 | P2 — Reverse recruitment | Local PDF/text intake (PDF.js), explainable multi-dimensional matching, acquired/transferable/developing skills, aspirations and learning potential. |
 | P3 — Applied AI | Structured knowledge base, semantic retrieval, sourced RAG; compare browser inference, self-hosted Qwen and remote APIs on quality, latency and cost. |
-
-P1 uses React, TypeScript, Vite and Vitest. P2 adds browser-local PDF.js text extraction. No application backend or remote model calls. P3.6 adds separately gated third-party contact and optional counters. See the [activation checklist](#p36--contact-and-optional-statistics).
+| P4.0 | Simplified public experience on GitHub Pages. |
+| P4.1–P4.4 | Local full-stack development. |
+| P4.5 | Migration and qualification on a VPS or personal server. |
+| P4.6 | Reintroduction of AI features after validation. |
 
 ## Run locally
 
@@ -39,6 +60,10 @@ Approved web CVs are stored under `public/cv/`, with language-specific download 
 ## Workflow
 
 Small focused PRs, essential tests, content/privacy review before publishing. Use GitHub's noreply email for local commits.
+
+## Historical implementations
+
+The sections below describe their respective releases. Their experimental controls and service activation instructions do not apply to the P4.0 public page.
 
 ### P2.1 / P2.2 — public profile and local offer intake
 

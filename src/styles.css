@@ -295,3 +295,8 @@ nav { display: flex; align-items: center; gap: clamp(14px, 2.8vw, 30px); flex-wr
 .matrix-sources { font-size: .75rem; }
 @media (max-width: 830px) { .dashboard-kpis { grid-template-columns: repeat(3,minmax(0,1fr)); } .dashboard-filters { grid-template-columns: repeat(2,minmax(0,1fr)); } .skill-row-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; } .skill-identity { grid-column: 1/-1; } .dashboard-dimensions { grid-template-columns: 1fr; } .matrix-entry { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 520px) { .dashboard-actions { width: 100%; } .dashboard-actions .btn { flex: 1 1 130px; font-size: .8rem; padding: 9px 10px; } .dashboard-kpis { grid-template-columns: repeat(2,minmax(0,1fr)); } .dashboard-kpis > div:first-child { grid-column: 1/-1; } .domain-summary { grid-template-columns: repeat(2,minmax(0,1fr)); } .skill-row-grid { grid-template-columns: minmax(0,1fr); gap: 10px; } .skill-identity { grid-column: auto; } .skill-metric { grid-template-columns: 95px minmax(0,1fr); align-items: center; gap: 3px 8px; } .metric-value { grid-column: 2; font-size: .73rem; } .potential-indicator { margin-left: 103px; } .compact-review-row { grid-template-columns: minmax(0,1fr); } .dashboard-filters { gap: 8px; } .dashboard-filters select { font-size: .77rem; padding: 6px; } .matrix-entry { grid-template-columns: minmax(0,1fr); } }
+
+.assessment-details { margin: 10px 0; padding: 10px; background: #edf2eb; border-radius: 6px; font-size: .85rem; }
+.assessment-details dl { margin: 8px 0 0; }
+.assessment-details dl div { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid var(--border); }
+.assessment-details dd { margin: 0; font-weight: 600; }

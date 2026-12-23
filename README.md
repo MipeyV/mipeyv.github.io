@@ -100,3 +100,7 @@ Run analysis directly after entering an offer. The compact review and the uninte
 | Engineering & business analysis | Problem-solving, Civil engineering |
 
 Tests: `npm test -- src/skillsPotential.test.tsx`. The fictional bilingual Data Scientist / ML Engineer offer verifies seven skills, preferred-heading and metadata handling, five-year duration, explicit levels, unknown values, transfer evidence, sorting/filtering and local simulation. The parser is heuristic and vocabulary-limited; review complex or ambiguous excerpts. P2.4, P3.1 and archived rules are preserved.
+
+### P2.3.3 — Personal skills calibration
+
+The owner approved 27 operational self-assessments (9 Data & MLOps, 18 Data Science & AI) in `src/personalAssessments.ts`. The other 15 personal levels remain unknown. These indicative declarations allow for possible AI assistance. Conceptual, autonomous and AI-assisted proficiency have separate optional fields, currently empty, and optional Personal Engineering Academy references. No assessment dates or technology durations were provided. The matching bars use the approved operational value, or an explicitly local simulated override. Public evidence and the 29 transfer relations remain separate. Knowledge base v1.1.0 adds 54 FR/EN records with `claim_type: self_assessment` and a dedicated public matrix source, with empty objective evidence IDs. It now contains 170 entries, 85 concepts and 23 sources.

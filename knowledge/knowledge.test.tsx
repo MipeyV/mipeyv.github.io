@@ -30,13 +30,13 @@ describe('P3.1 approved public knowledge', () => {
   })
   it('validates all schema fields and paired languages with unique stable identifiers',()=>{
     expect(()=>validateKnowledge(sourcesJson, recordsJson)).not.toThrow()
-    expect(records).toHaveLength(116)
-    expect(sources).toHaveLength(22)
-    expect(new Set(records.map(r=>r.id)).size).toBe(116)
-    expect(new Set(records.map(r=>r.concept_id)).size).toBe(58)
+    expect(records).toHaveLength(170)
+    expect(sources).toHaveLength(23)
+    expect(new Set(records.map(r=>r.id)).size).toBe(170)
+    expect(new Set(records.map(r=>r.concept_id)).size).toBe(85)
     for (const language of ['fr','en'] as const) {
       const entries=records.filter(r=>r.language===language)
-      expect(entries).toHaveLength(58)
+      expect(entries).toHaveLength(85)
       expect([...new Set(entries.map(r=>r.category))].sort()).toEqual(expectedCategories)
       expect(entries.every(r=>r.id===`${r.concept_id}:${language}`&&r.publication_status==='approved_public')).toBe(true)
     }

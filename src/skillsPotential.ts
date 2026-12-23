@@ -9,17 +9,15 @@ import type { SkillDomain } from './dashboardCatalog'
 import { levelMentions, proficiencyLevels, relativeLevel } from './proficiencyLevels'
 import type { Proficiency } from './proficiencyLevels'
 import type { Bilingual } from './matchingRules'
+import { approvedAssessments } from './personalAssessments'
+import type { ApprovedAssessment } from './personalAssessments'
 
 export const dashboardMatchingCatalog = createMatchingCatalog(dashboardSkillRules,true)
 export type Basis = { id:string; title:string; href:string; source_id:string; evidence_ids:string[]; knowledge_concept_id?:string }
 export type PersonalSkill = {
   id:string; name:string; domain:SkillDomain; approvedLevel:number|null; assessmentDate:string|null;
-  documentedExperienceMonths:number|null; evidence:Basis[]; relatedSkillIds:string[]; personal:boolean
+  documentedExperienceMonths:number|null; assessment:ApprovedAssessment|null; evidence:Basis[]; relatedSkillIds:string[]; personal:boolean
 }
-type ApprovedAssessment = { level:number; assessmentDate:string; documentedExperienceMonths?:number }
-// Owner-approved public values may be added here after explicit editorial
-// validation. No such assessment or technology duration has been supplied.
-const approvedAssessments: Partial<Record<string,ApprovedAssessment>> = {}
 // These exact declarations are visible in the approved public FR/EN CVs and
 // indexed as skill:<id> in P3.1. The dashboard cites them separately from P2.3.1.
 const cvCoursework: Record<string,string> = {probability:'education:engineering-degree-mathematics',statistics:'education:engineering-degree-mathematics',optimization:'education:engineering-degree-mathematics','computer-vision':'education:engineering-degree-ai-computing',nlp:'education:engineering-degree-ai-computing'}
@@ -89,7 +87,7 @@ export function buildSkillsMatrix(language:Language):PersonalSkill[] {
     if(cvDeclaredIds.has(rule.id) && links.cv[language]) proofs.push({id:`cv-${language}-${rule.id}`,title:language==='fr'?'Déclaration dans le CV public':'Declaration in public CV',href:links.cv[language]+'#page=1',source_id:`cv:${language}`,evidence_ids:[],knowledge_concept_id:`skill:${rule.id}`})
     if(cvCoursework[rule.id]) proofs.push({id:`cv-coursework-${language}-${rule.id}`,title:language==='fr'?'Enseignement mentionné dans le CV public':'Coursework listed in public CV',href:links.cv[language]+'#page=1',source_id:`cv:${language}`,evidence_ids:[],knowledge_concept_id:cvCoursework[rule.id]})
     const assessment=approvedAssessments[rule.id]
-    return {id:rule.id,name:rule.label[language],domain:skillDomain(rule.id),approvedLevel:assessment?.level??null,assessmentDate:assessment?.assessmentDate??null,documentedExperienceMonths:assessment?.documentedExperienceMonths??null,evidence:proofs,relatedSkillIds:[...new Set(skillRelations.flatMap(edge=>edge.from===rule.id?[edge.to]:edge.to===rule.id?[edge.from]:[]))],personal:proofs.length>0||Boolean(assessment)}
+    return {id:rule.id,name:rule.label[language],domain:skillDomain(rule.id),approvedLevel:assessment?.operational_proficiency??null,assessment:assessment??null,assessmentDate:assessment?.assessmentDate??null,documentedExperienceMonths:assessment?.documentedExperienceMonths??null,evidence:proofs,relatedSkillIds:[...new Set(skillRelations.flatMap(edge=>edge.from===rule.id?[edge.to]:edge.to===rule.id?[edge.from]:[]))],personal:proofs.length>0||Boolean(assessment)}
   })
 }
 export type PotentialJustification = SkillRelation & { index:number; evidence:Basis[] }

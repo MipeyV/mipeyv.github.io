@@ -1,5 +1,5 @@
-export const KNOWLEDGE_VERSION = '1.0.0'
-export const SOURCE_REVISION = 'ac290970bfa1e78eb028800c41ff412d8dff22f2'
+export const KNOWLEDGE_VERSION = '1.1.0'
+export const SOURCE_REVISION = '487097f01159ff5344b888c5db893ca05f1aa0f3'
 export const categories = [
   'professional_profile', 'experience', 'education', 'technical_skills', 'transferable_skills', 'public_projects', 'professional_aspirations', 'interests',
   'personal_background', 'accessibility', 'disability', 'research', 'professional_faq',
@@ -7,7 +7,7 @@ export const categories = [
 export type Category = typeof categories[number]
 export type Language = 'fr' | 'en'
 export const sourceKinds = ['portfolio', 'public_cv', 'approved_link'] as const
-export const claimTypes = ['statement', 'declared_skill', 'documented_capability', 'transferable_capability', 'reference', 'cv_statement'] as const
+export const claimTypes = ['statement', 'declared_skill', 'documented_capability', 'transferable_capability', 'reference', 'cv_statement', 'self_assessment'] as const
 export type PublicationStatus = 'approved_public'
 export type Source = {
   id: string
@@ -107,6 +107,10 @@ export function validateKnowledge(sourcesInput: unknown, recordsInput: unknown):
     assert(stringIds(record.related_source_ids) && record.related_source_ids.every(ref => bySource.has(ref) && ref !== record.source_id), `Unknown/duplicate related source ${id}`)
     assert(record.related_source_ids.every(ref => {const language=bySource.get(ref)!.language;return language==='both'||language===record.language}), `Wrong related source language ${id}`)
     if (record.claim_type === 'documented_capability' || record.claim_type === 'transferable_capability') assert(record.evidence_ids.length > 0, `Missing capability evidence ${id}`)
+    if (record.claim_type === 'self_assessment') {
+      assert(record.evidence_ids.length === 0 && record.related_source_ids.length === 0 && record.source_id === 'portfolio:assessments', `Invalid self-assessment source/evidence ${id}`)
+      assert(record.category === 'technical_skills', `Invalid self-assessment category ${id}`)
+    }
     if (record.claim_type === 'cv_statement') assert(primary.kind === 'public_cv', `CV statement lacks CV source ${id}`)
     const signature = [...record.evidence_ids].sort().join('|')
     const pair = concepts.get(record.concept_id) ?? { category:record.category, claim:record.claim_type, evidence:signature, languages:new Set() }

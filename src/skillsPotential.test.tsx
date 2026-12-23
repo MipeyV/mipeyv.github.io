@@ -82,12 +82,13 @@ describe('Explicit proficiency and relative level',()=>{
 })
 
 describe('Personal matrix and source-backed transferability',()=>{
-  it('keeps all personal assessments and technology durations empty with bilingual public sources',()=>{
+  it('keeps uncalibrated personal values and technology durations empty with bilingual public sources',()=>{
     const fr=buildSkillsMatrix('fr'), en=buildSkillsMatrix('en')
     expect(fr.map(skill=>skill.id)).toEqual(en.map(skill=>skill.id))
     expect(fr.filter(skill=>skill.personal).map(skill=>skill.id)).toEqual(en.filter(skill=>skill.personal).map(skill=>skill.id))
     for(const matrix of [fr,en])for(const skill of matrix){
-      expect(skill.approvedLevel).toBeNull();expect(skill.assessmentDate).toBeNull();expect(skill.documentedExperienceMonths).toBeNull()
+      expect(skill.approvedLevel).toBe(skill.assessment?.operational_proficiency??null);expect(skill.assessmentDate).toBeNull();expect(skill.documentedExperienceMonths).toBeNull()
+      expect(skill.assessment?.conceptual_proficiency).toBeUndefined();expect(skill.assessment?.autonomous_proficiency).toBeUndefined();expect(skill.assessment?.ai_augmented_proficiency).toBeUndefined()
       for(const proof of skill.evidence){
         expect(sources.sources.some(source=>source.id===proof.source_id)).toBe(true)
         if(proof.knowledge_concept_id)expect(records.records.some(record=>record.concept_id===proof.knowledge_concept_id)).toBe(true)

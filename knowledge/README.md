@@ -49,3 +49,7 @@ Après modification approuvée d'une source, re-vérifier le contenu, mettre à 
 - Éventuel `personal_background`, `accessibility` ou `disability` uniquement sur initiative et validation explicite du propriétaire; ces catégories ne contiennent aucune donnée dans cette version. Les informations confidentielles ou documents privés restent hors du dépôt.
 
 Ces points sont des besoins documentaires potentiels, pas des lacunes de compétences. Pour P3.2, la prochaine étape recommandée est une recherche sur unités textuelles versionnées et filtrées avec tests de pertinence, de citation et d'abstention, puis une comparaison reproductible des représentations sémantiques avant toute activation publique.
+
+## v1.1.0 — P2.3.3
+
+Sur la base du commit `487097f01159ff5344b888c5db893ca05f1aa0f3`, ajout de 27 autoévaluations opérationnelles déclaratives explicitement approuvées par le propriétaire, avec assistance IA possible. Le catalogue contient désormais **170 entrées (85 FR, 85 EN), 85 concepts et 23 sources**. Les 116 entrées initiales conservent leurs contenus. Chaque `assessment:<skill>` est une affirmation `self_assessment`, citant le référentiel personnel public avec un localisateur par compétence et sans identifiant de preuve objective. Les trois dimensions individuelles, dates et anciennetés restent non renseignées. Les 15 niveaux personnels non approuvés restent absents des déclarations.

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { createRetrieval } from '../knowledge/retrieval'
-import { createProfileAssistant } from '../knowledge/assistant'
+import { createRetrievalV2 } from '../knowledge/retrievalV2'
+import { createProfileAssistantV2 } from '../knowledge/assistantV2'
 import type { AssistantAnswer } from '../knowledge/assistant'
 import { categories, validateKnowledge } from '../knowledge/schema'
 import type { Category, Language, RecordCatalog, SourceCatalog, RecordEntry, Source } from '../knowledge/schema'
@@ -9,8 +9,8 @@ import recordsJson from '../knowledge/records.json'
 import sourcesJson from '../knowledge/sources.json'
 
 validateKnowledge(sourcesJson, recordsJson)
-const search=createRetrieval({records:recordsJson as RecordCatalog,sources:sourcesJson as SourceCatalog})
-const answerQuestion=createProfileAssistant(search)
+const search=createRetrievalV2({records:recordsJson as RecordCatalog,sources:sourcesJson as SourceCatalog})
+const answerQuestion=createProfileAssistantV2(search)
 const availableCategories=categories.filter(category=>recordsJson.records.some(record=>record.category===category))
 const labels: Record<Category,Record<Language,string>>={
   professional_profile:{fr:'Profil professionnel',en:'Professional profile'},

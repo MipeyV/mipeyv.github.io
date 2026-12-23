@@ -1,0 +1,26 @@
+{
+  "createdAt": "2026-12-23T13:48:13.549Z",
+  "reference": "9eb2a41f8c8a83f4333458940e447e2f09c338b2",
+  "hashes": {
+    "experiments/p321/criteria.md": "0ffc937aa3c0cf7f455af3a0bd54f9e1e6d49b722710fe3a2c18f6af10a3fa8e",
+    "experiments/p321/corpus.ts": "ca433fbfd25e7e4329ab25b09e928643f514c5369c01eb4d65057eb53dfa70c8",
+    "experiments/p321/entry.ts": "4f98ebb553e7f8d48ff0ee287c56d84cd0dffce498f5bee9f76a70058f742c4c",
+    "experiments/p321/run.mjs": "2866d13adc6c448905f72df6013fcd35bc99e041a4881d5995ee53b7d7f04406",
+    "experiments/p321/dev-results.json": "b7ea87c806dbe0f7bd5b4e0191d8d9db449eb69b2ad17441f93736ae4fa5bf08",
+    "experiments/p321/regression-results.json": "071092fe2efea2e5fe882350daeb1c98766c958b1cb7d6511fa5ed2557db9fe8",
+    "experiments/p34/corpus.ts": "04c09709451aa9056b2d9e83722daff22d457af32cd2ec51ca238c950fafa4d8",
+    "experiments/p34/scoring.ts": "dce9e47e75e636161ecafed71cacb999a9d0869a410bb6182c2e26e29db9a83b",
+    "knowledge/records.json": "f1cdbceec467a11632bc8ec82cdf46890731149239b40b559447eba8c600c869",
+    "knowledge/sources.json": "a1e43e57eb0de1b6e856bcfa9989aa345783a8f24b9ae29c598c9b7ada773cff",
+    "knowledge/schema.ts": "9818a3262df03725f87375ffd1546e2af9bcc0a9c9d46c2f2ab1671124209783",
+    "knowledge/retrieval.ts": "fdc92c7ea6ba7ea98b77cfa7c5758ef4a47b6a8fbf4046b9fd11e06d951ad78c",
+    "knowledge/assistant.ts": "f4c8a76895b4b78b08f01abe03538711cafb18d5330dbcaf780a9e6b51bc5cab",
+    "knowledge/retrievalV2.ts": "c4948cbd48a429637e1173f92ce92fa9e5eb5931bc3e204d7268aab03a4c34a5",
+    "knowledge/queryV2.ts": "0f19c42666d397c92798715b53c153ce3885a165d31c4c9b33b72a81d0a083c8",
+    "knowledge/assistantV2.ts": "dbca4509f8c4b7e8e80c68eb65ce7bb9e74dae9a9cdaa20fc3609f1adb408a19",
+    "src/dashboardCatalog.ts": "705fdf261f963ce7f5379e04d7d4e8f9f700f73ca1c251232deeec3d1461068e",
+    "src/matching.ts": "1b0f9df8ad1557a480e8b6b8d37c0f7d30167e786e1221dbd9d39a3718df8f11",
+    "src/skillsPotential.ts": "43ba3c4c3fc60d50dbc0926fae32b6ff75ff8ab0f8d512ae30c5f054c9afdf2e",
+    "package-lock.json": "a320ba43b15f10e610c74bc9601a2be1fe7c973c63ef342c4f6af6b6b0337857"
+  }
+}

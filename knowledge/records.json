@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "source_revision": "ac290970bfa1e78eb028800c41ff412d8dff22f2",
+  "version": "1.1.0",
+  "source_revision": "487097f01159ff5344b888c5db893ca05f1aa0f3",
   "records": [
     {
       "id": "aspiration:about:en",
@@ -18,7 +18,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "aspiration:about:fr",
@@ -36,7 +36,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "aspiration:professional-projects:en",
@@ -52,7 +52,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "aspiration:professional-projects:fr",
@@ -68,7 +68,871 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:azure-devops:en",
+      "concept_id": "assessment:azure-devops",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — Azure DevOps",
+      "content": "Azure DevOps: 80% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → Azure DevOps, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:azure-devops:fr",
+      "concept_id": "assessment:azure-devops",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — Azure DevOps",
+      "content": "Azure DevOps : 80 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → Azure DevOps, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:catboost:en",
+      "concept_id": "assessment:catboost",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — CatBoost",
+      "content": "CatBoost: 85% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → CatBoost, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:catboost:fr",
+      "concept_id": "assessment:catboost",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — CatBoost",
+      "content": "CatBoost : 85 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → CatBoost, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:ci-cd:en",
+      "concept_id": "assessment:ci-cd",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — CI/CD",
+      "content": "CI/CD: 80% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → CI/CD, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:ci-cd:fr",
+      "concept_id": "assessment:ci-cd",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — CI/CD",
+      "content": "CI/CD : 80 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → CI/CD, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:computer-vision:en",
+      "concept_id": "assessment:computer-vision",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — Computer vision",
+      "content": "Computer vision: 80% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → Computer vision, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:computer-vision:fr",
+      "concept_id": "assessment:computer-vision",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — Vision par ordinateur",
+      "content": "Vision par ordinateur : 80 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → Vision par ordinateur, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:databricks:en",
+      "concept_id": "assessment:databricks",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — Databricks",
+      "content": "Databricks: 80% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → Databricks, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:databricks:fr",
+      "concept_id": "assessment:databricks",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — Databricks",
+      "content": "Databricks : 80 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → Databricks, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:deep-learning:en",
+      "concept_id": "assessment:deep-learning",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — Deep learning",
+      "content": "Deep learning: 80% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → Deep learning, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:deep-learning:fr",
+      "concept_id": "assessment:deep-learning",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — Deep learning",
+      "content": "Deep learning : 80 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → Deep learning, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:kedro:en",
+      "concept_id": "assessment:kedro",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — Kedro",
+      "content": "Kedro: 85% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → Kedro, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:kedro:fr",
+      "concept_id": "assessment:kedro",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — Kedro",
+      "content": "Kedro : 85 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → Kedro, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:langchain:en",
+      "concept_id": "assessment:langchain",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — LangChain",
+      "content": "LangChain: 80% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → LangChain, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:langchain:fr",
+      "concept_id": "assessment:langchain",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — LangChain",
+      "content": "LangChain : 80 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → LangChain, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:machine-learning:en",
+      "concept_id": "assessment:machine-learning",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — Machine learning",
+      "content": "Machine learning: 85% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → Machine learning, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:machine-learning:fr",
+      "concept_id": "assessment:machine-learning",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — Apprentissage automatique",
+      "content": "Apprentissage automatique : 85 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → Apprentissage automatique, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:mlflow:en",
+      "concept_id": "assessment:mlflow",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — MLflow",
+      "content": "MLflow: 85% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → MLflow, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:mlflow:fr",
+      "concept_id": "assessment:mlflow",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — MLflow",
+      "content": "MLflow : 85 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → MLflow, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:mlops:en",
+      "concept_id": "assessment:mlops",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — MLOps",
+      "content": "MLOps: 85% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → MLOps, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:mlops:fr",
+      "concept_id": "assessment:mlops",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — MLOps",
+      "content": "MLOps : 85 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → MLOps, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:model-evaluation:en",
+      "concept_id": "assessment:model-evaluation",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — Model evaluation",
+      "content": "Model evaluation: 85% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → Model evaluation, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:model-evaluation:fr",
+      "concept_id": "assessment:model-evaluation",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — Évaluation de modèles",
+      "content": "Évaluation de modèles : 85 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → Évaluation de modèles, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:model-monitoring:en",
+      "concept_id": "assessment:model-monitoring",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — ML monitoring",
+      "content": "ML monitoring: 70% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → ML monitoring, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:model-monitoring:fr",
+      "concept_id": "assessment:model-monitoring",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — Monitoring ML",
+      "content": "Monitoring ML : 70 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → Monitoring ML, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:multimodal:en",
+      "concept_id": "assessment:multimodal",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — Multimodal deep learning",
+      "content": "Multimodal deep learning: 80% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → Multimodal deep learning, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:multimodal:fr",
+      "concept_id": "assessment:multimodal",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — Deep learning multimodal",
+      "content": "Deep learning multimodal : 80 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → Deep learning multimodal, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:nlp:en",
+      "concept_id": "assessment:nlp",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — Natural language processing",
+      "content": "Natural language processing: 65% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → Natural language processing, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:nlp:fr",
+      "concept_id": "assessment:nlp",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — Traitement automatique du langage naturel",
+      "content": "Traitement automatique du langage naturel : 65 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → Traitement automatique du langage naturel, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:numpy:en",
+      "concept_id": "assessment:numpy",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — NumPy",
+      "content": "NumPy: 80% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → NumPy, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:numpy:fr",
+      "concept_id": "assessment:numpy",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — NumPy",
+      "content": "NumPy : 80 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → NumPy, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:ollama:en",
+      "concept_id": "assessment:ollama",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — Ollama",
+      "content": "Ollama: 75% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → Ollama, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:ollama:fr",
+      "concept_id": "assessment:ollama",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — Ollama",
+      "content": "Ollama : 75 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → Ollama, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:opencv:en",
+      "concept_id": "assessment:opencv",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — OpenCV",
+      "content": "OpenCV: 60% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → OpenCV, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:opencv:fr",
+      "concept_id": "assessment:opencv",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — OpenCV",
+      "content": "OpenCV : 60 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → OpenCV, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:optuna:en",
+      "concept_id": "assessment:optuna",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — Optuna",
+      "content": "Optuna: 80% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → Optuna, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:optuna:fr",
+      "concept_id": "assessment:optuna",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — Optuna",
+      "content": "Optuna : 80 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → Optuna, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:pandas:en",
+      "concept_id": "assessment:pandas",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — pandas",
+      "content": "pandas: 85% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → pandas, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:pandas:fr",
+      "concept_id": "assessment:pandas",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — pandas",
+      "content": "pandas : 85 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → pandas, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:predictive-modelling:en",
+      "concept_id": "assessment:predictive-modelling",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — Predictive modelling",
+      "content": "Predictive modelling: 90% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → Predictive modelling, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:predictive-modelling:fr",
+      "concept_id": "assessment:predictive-modelling",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — Modélisation prédictive",
+      "content": "Modélisation prédictive : 90 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → Modélisation prédictive, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:pyspark:en",
+      "concept_id": "assessment:pyspark",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — PySpark",
+      "content": "PySpark: 70% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → PySpark, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:pyspark:fr",
+      "concept_id": "assessment:pyspark",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — PySpark",
+      "content": "PySpark : 70 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → PySpark, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:pytorch:en",
+      "concept_id": "assessment:pytorch",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — PyTorch",
+      "content": "PyTorch: 80% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → PyTorch, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:pytorch:fr",
+      "concept_id": "assessment:pytorch",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — PyTorch",
+      "content": "PyTorch : 80 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → PyTorch, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:scikit-learn:en",
+      "concept_id": "assessment:scikit-learn",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — scikit-learn",
+      "content": "scikit-learn: 90% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → scikit-learn, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:scikit-learn:fr",
+      "concept_id": "assessment:scikit-learn",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — scikit-learn",
+      "content": "scikit-learn : 90 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → scikit-learn, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:sql:en",
+      "concept_id": "assessment:sql",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — SQL",
+      "content": "SQL: 70% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → SQL, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:sql:fr",
+      "concept_id": "assessment:sql",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — SQL",
+      "content": "SQL : 70 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → SQL, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:tensorflow:en",
+      "concept_id": "assessment:tensorflow",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — TensorFlow",
+      "content": "TensorFlow: 60% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → TensorFlow, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:tensorflow:fr",
+      "concept_id": "assessment:tensorflow",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — TensorFlow",
+      "content": "TensorFlow : 60 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → TensorFlow, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:xgboost:en",
+      "concept_id": "assessment:xgboost",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Self-assessment — XGBoost",
+      "content": "XGBoost: 85% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Personal skills matrix → XGBoost, approved self-assessment",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
+    },
+    {
+      "id": "assessment:xgboost:fr",
+      "concept_id": "assessment:xgboost",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Autoévaluation — XGBoost",
+      "content": "XGBoost : 85 % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.",
+      "claim_type": "self_assessment",
+      "source_id": "portfolio:assessments",
+      "source_url": "https://mipeyv.github.io/#personal-skills-matrix",
+      "source_locator": "Référentiel personnel → XGBoost, autoévaluation approuvée",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.1.0"
     },
     {
       "id": "education:ats:en",
@@ -86,7 +950,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "education:ats:fr",
@@ -104,7 +968,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "education:civil-engineering:en",
@@ -122,7 +986,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "education:civil-engineering:fr",
@@ -140,7 +1004,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "education:engineering-degree-ai-computing:en",
@@ -156,7 +1020,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "education:engineering-degree-ai-computing:fr",
@@ -172,7 +1036,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "education:engineering-degree-mathematics:en",
@@ -188,7 +1052,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "education:engineering-degree-mathematics:fr",
@@ -204,7 +1068,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "education:engineering-degree:en",
@@ -222,7 +1086,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "education:engineering-degree:fr",
@@ -240,7 +1104,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "experience:applied-ml:en",
@@ -258,7 +1122,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "experience:applied-ml:fr",
@@ -276,7 +1140,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "experience:site-management:en",
@@ -294,7 +1158,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "experience:site-management:fr",
@@ -312,7 +1176,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "experience:site-work:en",
@@ -330,7 +1194,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "experience:site-work:fr",
@@ -348,7 +1212,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "interest:community-engagement:en",
@@ -364,7 +1228,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "interest:community-engagement:fr",
@@ -380,7 +1244,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "interest:hobbies:en",
@@ -396,7 +1260,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "interest:hobbies:fr",
@@ -412,7 +1276,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "interest:professional:en",
@@ -430,7 +1294,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "interest:professional:fr",
@@ -448,7 +1312,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "profile:introduction:en",
@@ -464,7 +1328,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "profile:introduction:fr",
@@ -480,7 +1344,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "profile:languages:en",
@@ -496,7 +1360,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "profile:languages:fr",
@@ -512,7 +1376,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "profile:professional-links:en",
@@ -531,7 +1395,7 @@
         "link:linkedin"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "profile:professional-links:fr",
@@ -550,7 +1414,7 @@
         "link:linkedin"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "profile:public-cv:en",
@@ -566,7 +1430,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "profile:public-cv:fr",
@@ -582,7 +1446,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "project:fgi-deepfake:en",
@@ -602,7 +1466,7 @@
         "repo:fgi-deepfake"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "project:fgi-deepfake:fr",
@@ -622,7 +1486,7 @@
         "repo:fgi-deepfake"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "project:financial-mdl:en",
@@ -642,7 +1506,7 @@
         "repo:financial-mdl"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "project:financial-mdl:fr",
@@ -662,7 +1526,7 @@
         "repo:financial-mdl"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "project:notebook-to-kedro:en",
@@ -682,7 +1546,7 @@
         "repo:notebook-to-kedro"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "project:notebook-to-kedro:fr",
@@ -702,7 +1566,7 @@
         "repo:notebook-to-kedro"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "project:prim:en",
@@ -718,7 +1582,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "project:prim:fr",
@@ -734,7 +1598,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:applied-maths:en",
@@ -752,7 +1616,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:applied-maths:fr",
@@ -770,7 +1634,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:azure-devops:en",
@@ -788,7 +1652,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:azure-devops:fr",
@@ -806,7 +1670,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:c:en",
@@ -822,7 +1686,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:c:fr",
@@ -838,7 +1702,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:catboost:en",
@@ -856,7 +1720,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:catboost:fr",
@@ -874,7 +1738,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:ci-cd:en",
@@ -892,7 +1756,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:ci-cd:fr",
@@ -910,7 +1774,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:cpp:en",
@@ -926,7 +1790,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:cpp:fr",
@@ -942,7 +1806,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:databricks:en",
@@ -960,7 +1824,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:databricks:fr",
@@ -978,7 +1842,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:experimentation:en",
@@ -996,7 +1860,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:experimentation:fr",
@@ -1014,7 +1878,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:git:en",
@@ -1032,7 +1896,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:git:fr",
@@ -1050,7 +1914,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:java:en",
@@ -1066,7 +1930,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:java:fr",
@@ -1082,7 +1946,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:kedro:en",
@@ -1103,7 +1967,7 @@
         "portfolio:project:notebook-to-kedro"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:kedro:fr",
@@ -1124,7 +1988,7 @@
         "portfolio:project:notebook-to-kedro"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:langchain:en",
@@ -1140,7 +2004,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:langchain:fr",
@@ -1156,7 +2020,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:mlflow:en",
@@ -1174,7 +2038,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:mlflow:fr",
@@ -1192,7 +2056,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:mlops:en",
@@ -1214,7 +2078,7 @@
         "portfolio:project:notebook-to-kedro"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:mlops:fr",
@@ -1236,7 +2100,7 @@
         "portfolio:project:notebook-to-kedro"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:model-evaluation:en",
@@ -1262,7 +2126,7 @@
         "portfolio:skills"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:model-evaluation:fr",
@@ -1288,7 +2152,7 @@
         "portfolio:skills"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:multimodal:en",
@@ -1308,7 +2172,7 @@
         "portfolio:project:fgi-deepfake"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:multimodal:fr",
@@ -1328,7 +2192,7 @@
         "portfolio:project:fgi-deepfake"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:numpy:en",
@@ -1344,7 +2208,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:numpy:fr",
@@ -1360,7 +2224,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:ollama:en",
@@ -1376,7 +2240,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:ollama:fr",
@@ -1392,7 +2256,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:opencv:en",
@@ -1408,7 +2272,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:opencv:fr",
@@ -1424,7 +2288,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:optimization:en",
@@ -1442,7 +2306,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:optimization:fr",
@@ -1460,7 +2324,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:optuna:en",
@@ -1476,7 +2340,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:optuna:fr",
@@ -1492,7 +2356,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:pandas:en",
@@ -1508,7 +2372,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:pandas:fr",
@@ -1524,7 +2388,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:predictive-modelling:en",
@@ -1546,7 +2410,7 @@
         "portfolio:project:financial-mdl"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:predictive-modelling:fr",
@@ -1568,7 +2432,7 @@
         "portfolio:project:financial-mdl"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:problem-solving:en",
@@ -1586,7 +2450,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:problem-solving:fr",
@@ -1604,7 +2468,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:pyspark:en",
@@ -1622,7 +2486,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:pyspark:fr",
@@ -1640,7 +2504,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:pytest:en",
@@ -1658,7 +2522,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:pytest:fr",
@@ -1676,7 +2540,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:python:en",
@@ -1699,7 +2563,7 @@
         "portfolio:project:notebook-to-kedro"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:python:fr",
@@ -1722,7 +2586,7 @@
         "portfolio:project:notebook-to-kedro"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:pytorch:en",
@@ -1743,7 +2607,7 @@
         "portfolio:project:fgi-deepfake"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:pytorch:fr",
@@ -1764,7 +2628,7 @@
         "portfolio:project:fgi-deepfake"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:scikit-learn:en",
@@ -1782,7 +2646,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:scikit-learn:fr",
@@ -1800,7 +2664,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:sql:en",
@@ -1818,7 +2682,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:sql:fr",
@@ -1836,7 +2700,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:statistics:en",
@@ -1854,7 +2718,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:statistics:fr",
@@ -1872,7 +2736,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:tensorflow:en",
@@ -1890,7 +2754,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:tensorflow:fr",
@@ -1908,7 +2772,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:typescript:en",
@@ -1924,7 +2788,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:typescript:fr",
@@ -1940,7 +2804,7 @@
       "evidence_ids": [],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:xgboost:en",
@@ -1958,7 +2822,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "skill:xgboost:fr",
@@ -1976,7 +2840,7 @@
       ],
       "related_source_ids": [],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "transferable:applied-maths:en",
@@ -2000,7 +2864,7 @@
         "portfolio:project:financial-mdl"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "transferable:applied-maths:fr",
@@ -2024,7 +2888,7 @@
         "portfolio:project:financial-mdl"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "transferable:experimentation:en",
@@ -2046,7 +2910,7 @@
         "portfolio:project:financial-mdl"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "transferable:experimentation:fr",
@@ -2068,7 +2932,7 @@
         "portfolio:project:financial-mdl"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "transferable:practical-problem-solving:en",
@@ -2092,7 +2956,7 @@
         "portfolio:experience:site-work"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "transferable:practical-problem-solving:fr",
@@ -2116,7 +2980,7 @@
         "portfolio:experience:site-work"
       ],
       "publication_status": "approved_public",
-      "version": "1.0.0"
+      "version": "1.1.0"
     }
   ]
 }

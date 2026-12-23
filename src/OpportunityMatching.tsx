@@ -44,8 +44,8 @@ const messages = {
     potentialScale: 'Indice de transférabilité : 80 fondements très proches, 50 partiellement transférables, 25 liens indirects. Le lien justifié le plus proche est retenu. Aucun indice sans preuve publique connexe. Cet indice ne prédit ni réussite ni durée d’apprentissage.',
     strength: {close:'Fondements très proches',partial:'Fondements partiellement transférables',indirect:'Fondements indirectement liés'},
     relationKinds: {theoretical:'Fondements théoriques',technical:'Compétences techniques',similar:'Technologies similaires',ecosystem:'Écosystème logiciel',method:'Méthodes transférables',experience:'Expérience professionnelle'},
-    detailToggle:'Sources et justifications', matrix:'Référentiel personnel', matrixSearch:'Rechercher une compétence du profil', matrixDescription:'Les compétences répertoriées ont une référence publique. Les niveaux, dates d’autoévaluation et durées par technologie restent à renseigner par Mickaël. Les déclarations et enseignements des CV publics sont identifiés séparément.',
-    simulation:'Activer la simulation locale', simulationNotice:'Simulation locale active — valeurs hypothétiques, non approuvées, effacées au rechargement. Elles ne constituent pas les niveaux de Mickaël VO.', simulationReset:'Effacer les valeurs simulées', simulated:'Simulé', simulationLevel:'Niveau simulé', assessment:'Niveau approuvé', date:'Date d’évaluation', documentedDuration:'Ancienneté documentée', related:'Compétences connexes', evidenceMatrix:'Références du profil / CV',
+    detailToggle:'Sources et justifications', matrix:'Référentiel personnel', matrixSearch:'Rechercher une compétence du profil', matrixDescription:'Autoévaluations opérationnelles déclaratives approuvées par Mickaël. Les références publiques et les évaluations sont distinctes.',
+    simulation:'Activer la simulation locale', simulationNotice:'Simulation locale active — valeurs hypothétiques, non approuvées, effacées au rechargement. Elles ne constituent pas les niveaux de Mickaël VO.', simulationReset:'Effacer les valeurs simulées', simulated:'Simulé', simulationLevel:'Niveau simulé', assessment:'Autoévaluation approuvée', assessmentNote:'Évaluation opérationnelle déclarative, avec assistance IA possible. Les pourcentages sont indicatifs. Les trois dimensions restent à calibrer individuellement.', conceptual:'Maîtrise conceptuelle', autonomous:'Autonomie', augmented:'Capacité assistée par IA', academy:'Personal Engineering Academy', date:'Date d’évaluation', documentedDuration:'Ancienneté documentée', related:'Compétences connexes', evidenceMatrix:'Références du profil / CV',
     domain:'Domaine', status:'Statut', all:'Tous', sort:'Trier par', sortPriority:'Priorité', sortName:'Nom', sortPotential:'Potentiel décroissant', sortRelative:'Niveau relatif décroissant', shown:'Compétences affichées', noFiltered:'Aucune compétence ne correspond aux filtres.', potentialCount:'avec indice de potentiel', breakdown:'Répartition par priorité', explanationLevel:'Niveau attendu détecté dans le texte',
     version: 'Dictionnaire', rules: 'Règles', note: 'Cette comparaison aide à préparer un échange humain. Elle ne calcule aucun score global ni décision de recrutement.',
   },
@@ -82,8 +82,8 @@ const messages = {
     potentialScale: 'Transferability index: 80 closely related foundations, 50 partly transferable foundations, 25 indirect links. The strongest evidenced relationship is used. No index without relevant public evidence. The index predicts neither success nor learning time.',
     strength: {close:'Closely related foundations',partial:'Partly transferable foundations',indirect:'Indirectly related foundations'},
     relationKinds: {theoretical:'Theoretical foundations',technical:'Related technical skills',similar:'Similar technologies',ecosystem:'Software ecosystem',method:'Transferable methods',experience:'Professional experience'},
-    detailToggle:'Sources and explanations', matrix:'Personal skills matrix', matrixSearch:'Search profile skills', matrixDescription:'Listed personal skills have a public reference. Levels, assessment dates and technology-specific experience remain to be provided by Mickaël. Public CV declarations and coursework are identified separately.',
-    simulation:'Enable local simulation', simulationNotice:'Local simulation active — hypothetical, unapproved values, cleared on reload. These are not Mickaël VO’s assessed levels.', simulationReset:'Clear simulated values', simulated:'Simulated', simulationLevel:'Simulated level', assessment:'Approved level', date:'Assessment date', documentedDuration:'Documented experience', related:'Related skills', evidenceMatrix:'Profile / CV references',
+    detailToggle:'Sources and explanations', matrix:'Personal skills matrix', matrixSearch:'Search profile skills', matrixDescription:'Operational self-assessments approved by Mickaël. Public references and assessments are distinct.',
+    simulation:'Enable local simulation', simulationNotice:'Local simulation active — hypothetical, unapproved values, cleared on reload. These are not Mickaël VO’s assessed levels.', simulationReset:'Clear simulated values', simulated:'Simulated', simulationLevel:'Simulated level', assessment:'Approved self-assessment', assessmentNote:'Declarative operational assessment, with possible AI assistance. Percentages are indicative. The three dimensions require individual calibration.', conceptual:'Conceptual proficiency', autonomous:'Autonomous proficiency', augmented:'AI-assisted proficiency', academy:'Personal Engineering Academy', date:'Assessment date', documentedDuration:'Documented experience', related:'Related skills', evidenceMatrix:'Profile / CV references',
     domain:'Domain', status:'Status', all:'All', sort:'Sort by', sortPriority:'Priority', sortName:'Name', sortPotential:'Potential descending', sortRelative:'Relative level descending', shown:'Skills displayed', noFiltered:'No skills match the filters.', potentialCount:'with a potential index', breakdown:'Breakdown by priority', explanationLevel:'Requested level identified in the text',
     version: 'Dictionary', rules: 'Rules', note: 'This comparison supports a human conversation. It calculates no overall score or hiring decision.',
   },
@@ -148,20 +148,44 @@ function Bar({label,value,description,tone}:{label:string;value:number|null;desc
     <p className="metric-value">{description}</p>
   </div>
 }
+function AssessmentDetails({skill,copy}:{skill:PersonalSkill;copy:Copy}) {
+  const assessment=skill.assessment
+  if(!assessment)return <p className="matching-muted">{copy.assessment} — {copy.notEntered}</p>
+  const dimensions = [
+    [copy.conceptual,assessment.conceptual_proficiency],
+    [copy.autonomous,assessment.autonomous_proficiency],
+    [copy.augmented,assessment.ai_augmented_proficiency],
+  ] as const
+  return <div className="assessment-details">
+    <p><strong>{copy.assessment} — {assessment.operational_proficiency}/100</strong></p>
+    <p className="matching-muted">{copy.assessmentNote}</p>
+    <dl>{dimensions.map(([label,level])=><div key={label}><dt>{label}</dt><dd>{level===undefined?copy.notEntered:`${level}/100`}</dd></div>)}</dl>
+    {assessment.academy&&<p>{copy.academy} — {assessment.academy.reference}</p>}
+  </div>
+}
 function MatrixPanel({matrix,language,copy,simulation,setSimulation}:{matrix:PersonalSkill[];language:Language;copy:Copy;simulation:Simulation;setSimulation:SimulationSetter}) {
   const [query,setQuery]=useState('')
   const personal=matrix.filter(skill=>skill.personal)
+  const calibrated=personal.filter(skill=>skill.approvedLevel!==null).length
+  const panel=useRef<HTMLDetailsElement>(null)
+  useEffect(()=>{
+    const openFromCitation=()=>{if(window.location.hash==='#personal-skills-matrix'&&panel.current)panel.current.open=true}
+    openFromCitation()
+    window.addEventListener('hashchange',openFromCitation)
+    return ()=>window.removeEventListener('hashchange',openFromCitation)
+  },[])
   const visible=personal.filter(skill=>`${skill.name} ${domainLabels[skill.domain][language]}`.toLocaleLowerCase(language).includes(query.toLocaleLowerCase(language)))
-  return <details className="dashboard-disclosure matrix-panel">
-    <summary><strong>{copy.matrix}</strong><span>{personal.length}</span></summary>
+  return <details className="dashboard-disclosure matrix-panel" id="personal-skills-matrix" ref={panel}>
+    <summary><strong>{copy.matrix}</strong><span>{calibrated}/{personal.length} {copy.assessment.toLocaleLowerCase(language)}</span></summary>
     <p className="matching-muted">{copy.matrixDescription}</p>
+    <p className="matching-muted">{copy.assessmentNote}</p>
     <p className="matching-muted">{copy.scale}</p>
     <label className="matching-field matrix-search">{copy.matrixSearch}<input type="search" value={query} onChange={event=>setQuery(event.target.value)} /></label>
     <div className="matrix-entries">{visible.map(skill=><article key={skill.id} className="matrix-entry">
       <div><strong>{skill.name}</strong><p className="matching-muted">{domainLabels[skill.domain][language]}</p></div>
       <div><span className="metric-label">{copy.assessment}</span><strong>{skill.approvedLevel===null?copy.notEntered:`${skill.approvedLevel}/100`}</strong>{simulation.enabled&&<LocalLevelInput id={skill.id} name={skill.name} simulation={simulation} setSimulation={setSimulation} copy={copy}/>}</div>
       <div className="matching-muted">{copy.date} — {skill.assessmentDate??'—'}<br/>{copy.documentedDuration} — {skill.documentedExperienceMonths===null?'—':`${skill.documentedExperienceMonths} ${copy.months}`}</div>
-      <details className="matrix-sources"><summary>{copy.evidenceMatrix}</summary><ul>{skill.evidence.map(item=><li key={item.id}><a href={item.href}>{item.title}</a></li>)}</ul>{skill.relatedSkillIds.length>0&&<p>{copy.related} — {skill.relatedSkillIds.map(id=>skillLabel(id,language)).join(' · ')}</p>}</details>
+      <details className="matrix-sources"><summary>{copy.evidenceMatrix}</summary><AssessmentDetails skill={skill} copy={copy}/><ul>{skill.evidence.map(item=><li key={item.id}><a href={item.href}>{item.title}</a></li>)}</ul>{skill.relatedSkillIds.length>0&&<p>{copy.related} — {skill.relatedSkillIds.map(id=>skillLabel(id,language)).join(' · ')}</p>}</details>
     </article>)}</div>
   </details>
 }
@@ -169,7 +193,7 @@ function MatchDetails({ comparison, language, copy, simulation, setSimulation }:
   const {match,skill,expected,current,relative,potential,simulated}=comparison
   const percent=(value:number)=>`${value.toLocaleString(language,{maximumFractionDigits:1})} %`
   const expectedText=expected.tier?`${copy.reference} · ${copy.levelLabels[expected.tier]} (${expected.score}/100)`:`${copy.reference} · ${expected.ambiguity?copy.ambiguousLevel:copy.notSpecified}`
-  const relativeText=relative===null?(current===null?copy.notEntered:`${simulated?copy.simulated:copy.assessment} ${current}/100 · ${copy.notAssessed}`):`${percent(relative)}${simulated?` · ${copy.simulated} ${current}/100`:''}`
+  const relativeText=relative===null?(current===null?copy.notEntered:`${simulated?copy.simulated:copy.assessment} ${current}/100 · ${copy.notAssessed}`):`${percent(relative)} · ${simulated?copy.simulated:copy.assessment} ${current}/100`
   const potentialText=potential.index===null?copy.notAssessed:`${potential.index}/100`
   return <article className="match-detail skill-dashboard-row">
     <div className="skill-row-grid">
@@ -180,6 +204,7 @@ function MatchDetails({ comparison, language, copy, simulation, setSimulation }:
     </div>
     {match.experienceConstraints?.map(constraint=><p className="matching-issue duration-inline" key={constraint.id}><strong>{copy.durationStatus}</strong> — {durationLabel(constraint,language,copy)}</p>)}
     <details className="skill-explanation"><summary>{copy.detailToggle}</summary>
+      <AssessmentDetails skill={skill} copy={copy}/>
       <Excerpts sources={match.requirement.sources} label={copy.sources}/>
       <p>{match.explanation?.[language]??copy.explanation[match.status]}</p>
       {expected.sources.length>0&&<Excerpts sources={expected.sources} label={copy.explanationLevel}/>}

@@ -1,5 +1,7 @@
 import { candidateProfile } from '../src/candidateProfile'
 import { links, profile } from '../src/profile'
+import { dashboardSkillById } from '../src/dashboardCatalog'
+import { approvedAssessments } from '../src/personalAssessments'
 import { skillRules } from '../src/matchingRules'
 import { normalize } from '../src/matchingV1'
 import { cvHashes, cvSupplement } from './cvSupplement'
@@ -25,6 +27,7 @@ export function buildKnowledge(): KnowledgeBase {
   source('portfolio:contact',publicUrl('#contact'),'src/profile.ts — profile[language].contactTitle, contactText, links')
   source('portfolio:skills',publicUrl('#skills'),'src/profile.ts — profile[language].skills','portfolio','both',['skills'])
   source('portfolio:opportunities',publicUrl('#opportunities'),'src/candidateProfile.ts — approved public capability index and sourceIds')
+  source('portfolio:assessments',publicUrl('#personal-skills-matrix'),'src/personalAssessments.ts — owner-approved operational self-assessments')
   source('portfolio:interests',publicUrl('#top'),'src/profile.ts — profile[language].profile, Intérêts / Interests','portfolio','both',['career-interests'])
   for (const [kind,entries] of [['experience',profile.fr.experience],['education',profile.fr.education]] as const) for (const entry of entries) {
     source(`portfolio:${kind}:${entry.id}`,publicUrl('#'+entry.id),`src/profile.ts — profile[language].${kind}, id=${entry.id}`,'portfolio','both',[entry.id])
@@ -112,6 +115,15 @@ export function buildKnowledge(): KnowledgeBase {
     const interests=evidence.get('career-interests')
     if(!interests) throw new Error(`Missing approved interests ${language}`)
     add(language,'interest:professional','interests',interests.title,interests.description,'portfolio:interests',`profile.${language}.profile (${interests.title})`,'statement',['career-interests'])
+    for (const [id, assessment] of Object.entries(approvedAssessments)) {
+      if (!assessment) continue
+      const rule=dashboardSkillById.get(id)
+      if (!rule) throw new Error(`Unknown assessed skill ${id}`)
+      const name=rule.label[language], level=assessment.operational_proficiency
+      const title=fr?`Autoévaluation — ${name}`:`Self-assessment — ${name}`
+      const content=fr?`${name} : ${level} % — autoévaluation opérationnelle déclarative approuvée par Mickaël VO, avec assistance IA possible. Valeur indicative. Les niveaux conceptuel, autonome et assisté par IA restent non renseignés.`:`${name}: ${level}% — declarative operational self-assessment approved by Mickaël VO, with possible AI assistance. Indicative value. Conceptual, autonomous and AI-assisted levels remain unprovided.`
+      add(language,`assessment:${id}`,'technical_skills',title,content,'portfolio:assessments',fr?`Référentiel personnel → ${name}, autoévaluation approuvée`:`Personal skills matrix → ${name}, approved self-assessment`,'self_assessment')
+    }
     for(const item of cvSupplement) add(language,item.concept_id,item.category,item.title[language],item.content[language],`cv:${language}`,item.source_locator[language],item.claim_type)
   }
   const knowledge: KnowledgeBase = {

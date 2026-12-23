@@ -1,6 +1,6 @@
 # P3.1 — Base documentaire publique v1.0.0
 
-Base bilingue destinée aux futures recherches et citations. Elle contient **116 entrées autonomes (58 FR, 58 EN), 58 concepts, 22 sources**. Le portfolio public au commit `ac290970bfa1e78eb028800c41ff412d8dff22f2` constitue la source initiale de vérité. Les documents JSON sont accessibles dans le dépôt GitHub public. Ils ne sont pas importés par React ni copiés dans `dist/`.
+Base bilingue destinée aux futures recherches et citations. Elle contient **116 entrées autonomes (58 FR, 58 EN), 58 concepts, 22 sources**. Le portfolio public au commit `ac290970bfa1e78eb028800c41ff412d8dff22f2` constitue la source initiale de vérité. Les documents JSON sont accessibles dans le dépôt GitHub public. À l’étape P3.1, ils restaient hors du build web. Depuis P3.2, le catalogue public mis à jour est intégré au bundle navigateur pour la recherche locale.
 
 ## Sources et unité documentaire
 
@@ -53,3 +53,27 @@ Ces points sont des besoins documentaires potentiels, pas des lacunes de compét
 ## v1.1.0 — P2.3.3
 
 Sur la base du commit `487097f01159ff5344b888c5db893ca05f1aa0f3`, ajout de 27 autoévaluations opérationnelles déclaratives explicitement approuvées par le propriétaire, avec assistance IA possible. Le catalogue contient désormais **170 entrées (85 FR, 85 EN), 85 concepts et 23 sources**. Les 116 entrées initiales conservent leurs contenus. Chaque `assessment:<skill>` est une affirmation `self_assessment`, citant le référentiel personnel public avec un localisateur par compétence et sans identifiant de preuve objective. Les trois dimensions individuelles, dates et anciennetés restent non renseignées. Les 15 niveaux personnels non approuvés restent absents des déclarations.
+
+## P3.2 — Recherche lexicale et citations
+
+`retrieval.ts` indexe les 85 concepts FR/EN en mémoire, à partir des 170 entrées publiques v1.1.0. Normalisation sans accents, mots outils FR/EN, variantes lexicales explicites et alias du dictionnaire de compétences. BM25 (k1=1,2, b=0,75), fréquence maximale entre langues, pondération de titre et bonus d’expression. Le classement renvoie au plus cinq concepts dans l’interface, dédupliqués, avec la langue et la catégorie sélectionnées. Les seuils de couverture lexicale et de pertinence, ainsi que les intentions explicitement non documentées, déclenchent une abstention. Une question de niveau déclaré recherche les seules autoévaluations approuvées. Chaque résultat restitue le texte exact de l’unité documentaire, son type d’affirmation, sa source primaire, son URL et son localisateur. L’API pure `createRetrieval` fournit ces objets pour une future utilisation RAG. La base publique est désormais intégrée au build navigateur, sans appel réseau pour les questions.
+
+### Benchmark P3.2
+
+`npm test -- knowledge/retrieval.test.tsx --reporter=verbose --silent=false` mesure le moteur à partir des 40 questions annotées de `retrievalBenchmark.ts` (16 développement, 24 évaluation, moitié FR/EN dans chaque lot). Les paires traduites restent dans le même lot. Les concepts pertinents et les identifiants de sources attendues ont été annotés avant le classement. Precision@5 utilise un dénominateur fixe de cinq, Recall@5 et MRR sont des moyennes sur les questions répondables. La précision des résultats effectivement retournés et l’abstention sont mesurées séparément. Vingt répétitions de chaque requête mesurent la latence du moteur seul, index préconstruit, sous Node 24.
+
+| Mesure | Développement (16) | Évaluation (24), version finale |
+| --- | ---: | ---: |
+| Precision@5 | 40,00 % | 24,44 % |
+| Recall@5 | 92,86 % | 94,44 % |
+| MRR | 1,0000 | 1,0000 |
+| Précision des résultats retournés | 24/24 (100 %) | 22/24 (91,67 %) |
+| Intégrité des citations (URL, passage, localisateur) | 24/24 | 24/24 |
+| Source annotée correcte pour les résultats pertinents | 24/24 | 22/22 |
+| Abstentions correctes (sans réponse) | 4/4 | 6/6 |
+| Abstentions sur questions répondables | 0/12 | 0/18 |
+| Latence médiane / p95 (ms) | 0,018 / 0,074 | 0,007 / 0,012 |
+
+Le premier passage du lot d’évaluation, avant correction du test de recherche linguistique/TOEIC, a obtenu Precision@5 22,22 %, Recall@5 83,33 %, MRR 0,8889, précision retournée 20/22 (90,91 %), 6/6 abstentions correctes et 2/18 abstentions erronées. La correction ciblée d’un défaut de traitement des questions sur les langues a supprimé ces deux abstentions. Le lot final constitue donc une régression post-correction. La question sur la conduite de travaux renvoie encore le contexte transférable de résolution de problèmes au lieu de l’expérience de terrain secondaire. La question large sur les mathématiques ne récupère pas toutes les unités pertinentes.
+
+Le petit corpus est synthétique, construit à partir de faits connus et inclut des paires traduites. Il ne démontre ni généralisation à toutes les formulations ni exactitude d’une future génération de réponses. La pertinence lexicale dépend des mots explicites et du périmètre des sources. Les mesures d’exactitude des citations vérifient la fidélité aux enregistrements et les identifiants annotés, pas une validation externe de toutes les affirmations. Les latences excluent le chargement initial, le rendu et le réseau. Les questions restent en mémoire, sans télémétrie, et la recherche retourne des passages documentaires sourcés.

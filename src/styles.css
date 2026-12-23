@@ -300,3 +300,27 @@ nav { display: flex; align-items: center; gap: clamp(14px, 2.8vw, 30px); flex-wr
 .assessment-details dl { margin: 8px 0 0; }
 .assessment-details dl div { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid var(--border); }
 .assessment-details dd { margin: 0; font-weight: 600; }
+
+/* Public document retrieval */
+.profile-explorer { background: #edf2eb; }
+.explorer-panel { background: #fff; padding: clamp(14px, 3vw, 28px); border: 1px solid var(--border); border-radius: 12px; }
+.explorer-query { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin-top: 6px; }
+.explorer-query input { flex: 1 1 280px; min-width: 0; border: 1px solid #879e95; border-radius: 7px; padding: 10px 12px; font: inherit; color: var(--ink); }
+.explorer-privacy { margin: 8px 0 16px; }
+.explorer-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 600px; }
+.explorer-examples { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0 0; }
+.explorer-examples button { background: #f4f6f2; border: 1px solid var(--border); border-radius: 7px; color: var(--accent); padding: 7px 10px; text-align: left; font: inherit; font-size: .82rem; cursor: pointer; }
+.explorer-examples button:hover { border-color: var(--accent); }
+.explorer-results { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 16px; }
+.explorer-count { font-weight: 700; }
+.explorer-list { list-style: none; padding: 0; display: grid; gap: 12px; margin: 12px 0 0; }
+.explorer-card { border: 1px solid var(--border); border-radius: 9px; padding: clamp(12px, 2vw, 20px); min-width: 0; }
+.explorer-card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.explorer-card-tags span { border: 1px solid #c7d7d0; background: #e8f1ec; color: #234f43; font-size: .75rem; font-weight: 600; padding: 2px 6px; border-radius: 4px; }
+.explorer-card-tags .explorer-assessment { background: #fff0d9; border-color: #b69a61; color: #704a15; }
+.explorer-card h3 { font-size: 1.15rem; overflow-wrap: anywhere; }
+.explorer-excerpt { white-space: pre-line; font-size: .94rem; line-height: 1.55; margin: 8px 0 14px; overflow-wrap: anywhere; }
+.explorer-citation { border-top: 1px solid var(--border); padding-top: 9px; }
+.explorer-citation a { font-weight: 700; font-size: .87rem; }
+.explorer-citation p { margin-top: 4px; overflow-wrap: anywhere; font-size: .78rem; }
+@media (max-width: 520px) { .explorer-query input { flex-basis: 100%; } .explorer-query .btn { flex: 1 1 125px; font-size: .83rem; } .explorer-filters { grid-template-columns: minmax(0,1fr); } .explorer-examples button { flex-basis: 100%; } }

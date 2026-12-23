@@ -1,16 +1,16 @@
 # Backlog — Portfolio intelligent
 
-Les phases suivantes sont prévues pour des mandats distincts.
+## P3.5.C — Évaluation humaine et retrieval
 
-## P3.5.C — Human Evaluation & Retrieval
+- [Kit et protocole prêts](experiments/p35cd/README.md). HUMAN_EVALUATION_PENDING, sans contribution humaine à ce stade.
+- Recueillir 3 à 5 retours indépendants et environ 20 à 40 tours naturels, anonymiser et geler les annotations avant réglage.
+- INSUFFICIENT_EVIDENCE. Vérifier sur des formulations inédites les gains synthétiques et les six abstentions restantes. Maintenir A en production.
 
-- Collecter des questions formulées par des humains et des annotations indépendantes.
-- Évaluer le retrieval sur un corpus naturel et prioriser les corrections.
+## P3.5.D — Expérience recruteur
 
-## P3.5.D — Recruiter Experience Validation
-
-- Effectuer des tests utilisateurs et une revue de l’utilité des réponses.
-- Optimiser le parcours et le contact professionnel.
+- Recueillir les notes et les frictions des neuf étapes. Compléter le contrôle automatique par un essai au lecteur d’écran.
+- Soumettre le correctif des jauges sans valeur à validation séparée. KEEP_CURRENT_BUILD, gain gzip mesuré trop faible.
+- Aucun changement public sans validation explicite du propriétaire.
 
 ## P3.6.A — Backend & Access Control
 

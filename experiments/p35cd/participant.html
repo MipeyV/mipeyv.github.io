@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Portfolio · Retour de visite / Visit feedback</title>
+<style>
+*{box-sizing:border-box}body{max-width:48rem;margin:2rem auto;padding:0 1rem;background:#f4f6f2;color:#173338;font:1rem/1.5 system-ui}
+h1,h2{line-height:1.16}h2{font-size:1.25rem}section,fieldset{min-width:0;background:white;border:1px solid #b0c1ba;border-radius:.7rem;padding:1rem;margin:1rem 0}
+fieldset{background:#f4f6f2}legend{font-weight:bold}label{display:block;margin:.75rem 0}textarea,select,button,input{font:inherit;max-width:100%;padding:.4rem;border:1px solid #527071;border-radius:.3rem;color:inherit}
+textarea{display:block;width:100%}select{display:block;background:white}button{background:#07564d;color:white;padding:.55rem .85rem;cursor:pointer;margin:.25rem 0}
+a{color:#07564d;font-weight:bold}:focus-visible{outline:3px solid #0059bf;outline-offset:3px}small{display:block}#lang{float:right}input[type=checkbox]{width:1.2rem;height:1.2rem}
+</style>
+<body><button id="lang">English</button>
+<main><h1 data-en="Your visit">Votre visite</h1>
+<p data-en="Explore the portfolio freely first. Take your time. No specific questions are expected. Open it in another tab and keep this page open.">Découvrez d’abord le portfolio à votre façon. Prenez votre temps. Aucune question particulière n’est attendue. Ouvrez-le dans un autre onglet et gardez cette page ouverte.</p>
+<a href="https://mipeyv.github.io/" target="_blank" rel="noopener noreferrer" data-en="Visit the portfolio ↗">Visiter le portfolio ↗</a>
+<p data-en="This form sends and saves nothing automatically. Remove names, contact details, real offers and confidential information. Refreshing clears the form.">Cette fiche ne transmet et n’enregistre rien automatiquement. Retirez les noms, coordonnées, offres réelles et informations confidentielles. Recharger efface la saisie.</p>
+<form autocomplete="off">
+<section><h2 data-en="1 · Your exchanges">1 · Vos échanges</h2>
+<p data-en="Add each turn in order. Change the conversation number after a reset. Keep the original wording, even if the answer was missing.">Ajoutez chaque tour dans l’ordre. Changez de numéro de conversation après une réinitialisation. Conservez les mots d’origine, même en l’absence de réponse.</p>
+<div id="turns"></div><button type="button" id="add" data-en="+ Add a turn">+ Ajouter un tour</button></section>
+<button type="button" id="next" data-en="I’ve finished exploring freely">J’ai terminé la découverte libre</button>
+<section hidden id="review"><h2 tabindex="-1" data-en="2 · Looking back">2 · Votre bilan</h2>
+<p data-en="If you want to explore further, use only a fictional job description. Leave untested items blank. You do not need to contact anyone.">Pour compléter la visite, utilisez uniquement une offre fictive. Laissez les éléments non testés vides. Aucun besoin de prendre contact.</p>
+<div id="steps"></div>
+<h2 data-en="3 · Your assessment">3 · Votre avis</h2>
+<p data-en="1 = very poor, 5 = excellent. Skip anything you cannot assess.">1 = très insuffisant, 5 = excellent. Passez ce que vous ne pouvez pas évaluer.</p>
+<div id="ratings"></div>
+<label><span data-en="What helped, confused you or was missing? Where did you get stuck?">Qu’est-ce qui vous a aidé, surpris ou manqué ? Où avez-vous hésité ?</span><textarea name="comments" rows="4"></textarea></label>
+<label><input name="consent" type="checkbox" required> <span data-en="I have removed personal data and agree to private local analysis of this feedback. No publication.">J’ai retiré les données personnelles et j’accepte l’analyse locale privée de ces retours, sans publication.</span></label>
+<button data-en="Download my feedback">Télécharger mon retour</button>
+<p role="status" hidden id="done" data-en="Send the JSON file privately to the person who invited you. Nothing has been sent automatically.">Remettez le fichier JSON en privé à la personne qui vous a invité. Rien n’a été envoyé automatiquement.</p>
+</section></form></main>
+<script>
+const el=id=>document.getElementById(id),form=document.querySelector('form')
+let en=false
+function translate(){
+ document.documentElement.lang=en?'en':'fr'
+ el('lang').textContent=en?'Français':'English'
+ for(const node of document.querySelectorAll('[data-en]')){
+   node.dataset.fr??=node.textContent
+   node.textContent=en?node.dataset.en:node.dataset.fr
+ }
+}
+el('lang').onclick=()=>{en=!en;translate()}
+const rating=['—','1','2','3','4','5']
+function field(parent,key,fr,english,options){
+ const label=document.createElement('label'),span=document.createElement('span')
+ span.textContent=fr;span.dataset.en=english
+ const input=document.createElement(options?'select':'textarea')
+ input.name=key
+ if(options)options.forEach((v,i)=>{
+   const [f,e]=Array.isArray(v)?v:[v,v]
+   const o=new Option(f,i?String(i):'')
+   o.dataset.en=e;input.add(o)
+ })
+ label.append(span,input);parent.append(label)
+ return input
+}
+el('add').onclick=()=>{
+ const box=document.createElement('fieldset')
+ const count=el('turns').children.length
+ box.innerHTML='<legend data-en="Turn '+(count+1)+'">Tour '+(count+1)+'</legend>'
+ const session=field(box,'session','Conversation','Conversation',['—',...Array.from({length:40},(_,i)=>String(i+1))])
+ session.value=el('turns').lastElementChild?.querySelector('select').value||'1';session.required=true
+ const lang=field(box,'language','Langue du site pour ce tour','Site language for this turn',['—','FR','EN'])
+ lang.value=en?'2':'1';lang.required=true
+ const original=field(box,'original','Langue de la question','Question language',['—','FR','EN'])
+ original.required=true;original.value=lang.value
+ field(box,'origin','Origine','Origin',['—',['Mes propres mots','My own wording'],['Suggestion du site','Site suggestion'],['Autre','Other']]).required=true
+ const q=field(box,'question','Question exacte','Exact question');q.required=true
+ field(box,'context','Contexte ou attente','Context or expectation')
+ field(box,'response','Réponse reçue ou absence de réponse','Answer received or lack of answer').required=true
+ field(box,'relevance','Pertinence (1 faible – 5 élevée)','Relevance (1 low – 5 high)',rating)
+ field(box,'clarity','Clarté des réponses et sources (1–5)','Clarity of answers and sources (1–5)',rating)
+ field(box,'comment','Incompréhension ou remarque','Confusion or comment')
+ const remove=document.createElement('button')
+ remove.type='button';remove.textContent='Retirer ce tour';remove.dataset.en='Remove this turn'
+ remove.onclick=()=>{box.remove();[...el('turns').children].forEach((b,i)=>{b.firstChild.dataset.fr='Tour '+(i+1);b.firstChild.dataset.en='Turn '+(i+1)});translate()}
+ box.append(remove);el('turns').append(box);translate();q.focus()
+}
+const steps=[['Accueil','Homepage'],['Compréhension du profil','Understanding the profile'],['Parcours et compétences','Background and skills'],['Ouverture de l’assistant','Opening the assistant'],['Questions libres','Free-form questions'],['Réponses et citations','Answers and citations'],['Comparaison avec une offre fictive','Matching a fictional job description'],['Consultation du CV','Viewing the CV'],['Moyen de contact','Finding how to contact']]
+const scores=[['Clarté de la présentation','Presentation clarity'],['Facilité de navigation','Navigation'],['Pertinence des réponses','Answer relevance'],['Utilité pour comprendre le candidat','Understanding the candidate'],['Confiance dans les informations','Trust in the information'],['Facilité de prise de contact','Ease of contact']]
+steps.forEach(([f,e],i)=>field(el('steps'),'step'+i,f,e,['—',['Facile','Easy'],['Difficile','Difficult'],['Bloqué','Blocked']]))
+scores.forEach(([f,e],i)=>field(el('ratings'),'score'+i,f,e,rating))
+el('next').onclick=()=>{el('review').hidden=false;el('next').hidden=true;el('review').querySelector('h2').focus()}
+form.onsubmit=event=>{
+ event.preventDefault()
+ if(el('review').hidden)return
+ const fields=node=>Object.fromEntries([...node.querySelectorAll('[name]')].map(e=>[e.name,e.value]))
+ const turns=[...el('turns').children].map(box=>{
+   const t=fields(box)
+   for(const k of ['language','original'])t[k]=['','fr','en'][Number(t[k])]
+   t.origin=['','human','suggestion','other'][Number(t.origin)]
+   return t
+ })
+ const result={format:'p35cd-1',localOnly:true,turns,review:fields(el('review'))}
+ const a=document.createElement('a')
+ a.download='portfolio-feedback.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);el('done').hidden=false
+}
+translate()
+</script></body></html>

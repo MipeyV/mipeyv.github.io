@@ -1,0 +1,5 @@
+local-results/
+*.gguf
+*.bin
+*.log
+blind-review*

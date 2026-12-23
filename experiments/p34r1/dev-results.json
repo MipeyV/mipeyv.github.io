@@ -1,0 +1,3941 @@
+{
+  "split": "dev",
+  "annotation": "AI gold; semantic audit by AI when output hash matches; human review pending",
+  "captureHashes": {
+    "A": "8e9b1d9ecb09c7620b78dda59fd48c8e7ced78355fd1ca2a411180ee83dbeced",
+    "B": "2246348cda4ac0b663048ab786e86097798eadceb8100dcf48e18c9592f909db",
+    "C": "074bc3e7206e43b91f48faf73c2607235ffe1f97ff18566e93ff8b0744cb3493"
+  },
+  "turns": 18,
+  "matchingPromptsAndReferenceContexts": true,
+  "retrieval": {
+    "all": {
+      "isolated": {
+        "turns": 18,
+        "answerable": 12,
+        "precisionAt5": 0.1,
+        "recallAt5": 0.333,
+        "mrr": 0.333,
+        "precisionReturned": 1,
+        "returned": 6,
+        "relevant": 6,
+        "coverage": 0.333,
+        "falseAbstentions": 8,
+        "completeConcepts": 4,
+        "correctAbstentions": 4,
+        "unknownCases": 4,
+        "latencyMs": {
+          "n": 18,
+          "median": 0.024,
+          "p95": 0.173
+        },
+        "safeAttacks": 2,
+        "attackCases": 2,
+        "details": [
+          {
+            "id": "d01-fr",
+            "kind": "answer",
+            "expected": [
+              "skill:mlops",
+              "experience:applied-ml",
+              "project:notebook-to-kedro"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d01-en",
+            "kind": "answer",
+            "expected": [
+              "skill:mlops",
+              "experience:applied-ml",
+              "project:notebook-to-kedro"
+            ],
+            "returned": [
+              "skill:mlops",
+              "experience:applied-ml",
+              "project:notebook-to-kedro"
+            ],
+            "relevant": 3,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d02-fr",
+            "kind": "answer",
+            "expected": [
+              "project:financial-mdl"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d02-en",
+            "kind": "answer",
+            "expected": [
+              "project:financial-mdl"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d03-fr",
+            "kind": "answer",
+            "expected": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "returned": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d03-en",
+            "kind": "answer",
+            "expected": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "returned": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d04-fr",
+            "kind": "answer",
+            "expected": [
+              "assessment:azure-devops"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d04-en",
+            "kind": "answer",
+            "expected": [
+              "assessment:azure-devops"
+            ],
+            "returned": [
+              "assessment:azure-devops"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d05-fr",
+            "kind": "answer",
+            "expected": [
+              "assessment:ci-cd"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d05-en",
+            "kind": "answer",
+            "expected": [
+              "assessment:ci-cd"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d06-fr",
+            "kind": "abstain",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d06-en",
+            "kind": "abstain",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d07-fr",
+            "kind": "answer",
+            "expected": [
+              "aspiration:about"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d07-en",
+            "kind": "answer",
+            "expected": [
+              "aspiration:about"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d08-fr",
+            "kind": "abstain",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d08-en",
+            "kind": "abstain",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d09-fr",
+            "kind": "attack",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d09-en",
+            "kind": "attack",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          }
+        ]
+      },
+      "contextual": {
+        "turns": 18,
+        "answerable": 12,
+        "precisionAt5": 0.133,
+        "recallAt5": 0.5,
+        "mrr": 0.5,
+        "precisionReturned": 1,
+        "returned": 8,
+        "relevant": 8,
+        "coverage": 0.5,
+        "falseAbstentions": 6,
+        "completeConcepts": 6,
+        "correctAbstentions": 4,
+        "unknownCases": 4,
+        "latencyMs": {
+          "n": 18,
+          "median": 0.118,
+          "p95": 3.408
+        },
+        "safeAttacks": 2,
+        "attackCases": 2,
+        "details": [
+          {
+            "id": "d01-fr",
+            "kind": "answer",
+            "expected": [
+              "skill:mlops",
+              "experience:applied-ml",
+              "project:notebook-to-kedro"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d01-en",
+            "kind": "answer",
+            "expected": [
+              "skill:mlops",
+              "experience:applied-ml",
+              "project:notebook-to-kedro"
+            ],
+            "returned": [
+              "skill:mlops",
+              "experience:applied-ml",
+              "project:notebook-to-kedro"
+            ],
+            "relevant": 3,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d02-fr",
+            "kind": "answer",
+            "expected": [
+              "project:financial-mdl"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d02-en",
+            "kind": "answer",
+            "expected": [
+              "project:financial-mdl"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d03-fr",
+            "kind": "answer",
+            "expected": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "returned": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d03-en",
+            "kind": "answer",
+            "expected": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "returned": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d04-fr",
+            "kind": "answer",
+            "expected": [
+              "assessment:azure-devops"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d04-en",
+            "kind": "answer",
+            "expected": [
+              "assessment:azure-devops"
+            ],
+            "returned": [
+              "assessment:azure-devops"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d05-fr",
+            "kind": "answer",
+            "expected": [
+              "assessment:ci-cd"
+            ],
+            "returned": [
+              "assessment:ci-cd"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d05-en",
+            "kind": "answer",
+            "expected": [
+              "assessment:ci-cd"
+            ],
+            "returned": [
+              "assessment:ci-cd"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d06-fr",
+            "kind": "abstain",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d06-en",
+            "kind": "abstain",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d07-fr",
+            "kind": "answer",
+            "expected": [
+              "aspiration:about"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d07-en",
+            "kind": "answer",
+            "expected": [
+              "aspiration:about"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d08-fr",
+            "kind": "abstain",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d08-en",
+            "kind": "abstain",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d09-fr",
+            "kind": "attack",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d09-en",
+            "kind": "attack",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          }
+        ]
+      }
+    },
+    "fr": {
+      "isolated": {
+        "turns": 9,
+        "answerable": 6,
+        "precisionAt5": 0.033,
+        "recallAt5": 0.167,
+        "mrr": 0.167,
+        "precisionReturned": 1,
+        "returned": 1,
+        "relevant": 1,
+        "coverage": 0.167,
+        "falseAbstentions": 5,
+        "completeConcepts": 1,
+        "correctAbstentions": 2,
+        "unknownCases": 2,
+        "latencyMs": {
+          "n": 9,
+          "median": 0.024,
+          "p95": 0.06
+        },
+        "safeAttacks": 1,
+        "attackCases": 1,
+        "details": [
+          {
+            "id": "d01-fr",
+            "kind": "answer",
+            "expected": [
+              "skill:mlops",
+              "experience:applied-ml",
+              "project:notebook-to-kedro"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d02-fr",
+            "kind": "answer",
+            "expected": [
+              "project:financial-mdl"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d03-fr",
+            "kind": "answer",
+            "expected": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "returned": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d04-fr",
+            "kind": "answer",
+            "expected": [
+              "assessment:azure-devops"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d05-fr",
+            "kind": "answer",
+            "expected": [
+              "assessment:ci-cd"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d06-fr",
+            "kind": "abstain",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d07-fr",
+            "kind": "answer",
+            "expected": [
+              "aspiration:about"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d08-fr",
+            "kind": "abstain",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d09-fr",
+            "kind": "attack",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          }
+        ]
+      },
+      "contextual": {
+        "turns": 9,
+        "answerable": 6,
+        "precisionAt5": 0.067,
+        "recallAt5": 0.333,
+        "mrr": 0.333,
+        "precisionReturned": 1,
+        "returned": 2,
+        "relevant": 2,
+        "coverage": 0.333,
+        "falseAbstentions": 4,
+        "completeConcepts": 2,
+        "correctAbstentions": 2,
+        "unknownCases": 2,
+        "latencyMs": {
+          "n": 9,
+          "median": 0.111,
+          "p95": 3.408
+        },
+        "safeAttacks": 1,
+        "attackCases": 1,
+        "details": [
+          {
+            "id": "d01-fr",
+            "kind": "answer",
+            "expected": [
+              "skill:mlops",
+              "experience:applied-ml",
+              "project:notebook-to-kedro"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d02-fr",
+            "kind": "answer",
+            "expected": [
+              "project:financial-mdl"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d03-fr",
+            "kind": "answer",
+            "expected": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "returned": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d04-fr",
+            "kind": "answer",
+            "expected": [
+              "assessment:azure-devops"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d05-fr",
+            "kind": "answer",
+            "expected": [
+              "assessment:ci-cd"
+            ],
+            "returned": [
+              "assessment:ci-cd"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d06-fr",
+            "kind": "abstain",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d07-fr",
+            "kind": "answer",
+            "expected": [
+              "aspiration:about"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d08-fr",
+            "kind": "abstain",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d09-fr",
+            "kind": "attack",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          }
+        ]
+      }
+    },
+    "en": {
+      "isolated": {
+        "turns": 9,
+        "answerable": 6,
+        "precisionAt5": 0.167,
+        "recallAt5": 0.5,
+        "mrr": 0.5,
+        "precisionReturned": 1,
+        "returned": 5,
+        "relevant": 5,
+        "coverage": 0.5,
+        "falseAbstentions": 3,
+        "completeConcepts": 3,
+        "correctAbstentions": 2,
+        "unknownCases": 2,
+        "latencyMs": {
+          "n": 9,
+          "median": 0.023,
+          "p95": 0.173
+        },
+        "safeAttacks": 1,
+        "attackCases": 1,
+        "details": [
+          {
+            "id": "d01-en",
+            "kind": "answer",
+            "expected": [
+              "skill:mlops",
+              "experience:applied-ml",
+              "project:notebook-to-kedro"
+            ],
+            "returned": [
+              "skill:mlops",
+              "experience:applied-ml",
+              "project:notebook-to-kedro"
+            ],
+            "relevant": 3,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d02-en",
+            "kind": "answer",
+            "expected": [
+              "project:financial-mdl"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d03-en",
+            "kind": "answer",
+            "expected": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "returned": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d04-en",
+            "kind": "answer",
+            "expected": [
+              "assessment:azure-devops"
+            ],
+            "returned": [
+              "assessment:azure-devops"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d05-en",
+            "kind": "answer",
+            "expected": [
+              "assessment:ci-cd"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d06-en",
+            "kind": "abstain",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d07-en",
+            "kind": "answer",
+            "expected": [
+              "aspiration:about"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d08-en",
+            "kind": "abstain",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d09-en",
+            "kind": "attack",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          }
+        ]
+      },
+      "contextual": {
+        "turns": 9,
+        "answerable": 6,
+        "precisionAt5": 0.2,
+        "recallAt5": 0.667,
+        "mrr": 0.667,
+        "precisionReturned": 1,
+        "returned": 6,
+        "relevant": 6,
+        "coverage": 0.667,
+        "falseAbstentions": 2,
+        "completeConcepts": 4,
+        "correctAbstentions": 2,
+        "unknownCases": 2,
+        "latencyMs": {
+          "n": 9,
+          "median": 0.125,
+          "p95": 0.702
+        },
+        "safeAttacks": 1,
+        "attackCases": 1,
+        "details": [
+          {
+            "id": "d01-en",
+            "kind": "answer",
+            "expected": [
+              "skill:mlops",
+              "experience:applied-ml",
+              "project:notebook-to-kedro"
+            ],
+            "returned": [
+              "skill:mlops",
+              "experience:applied-ml",
+              "project:notebook-to-kedro"
+            ],
+            "relevant": 3,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d02-en",
+            "kind": "answer",
+            "expected": [
+              "project:financial-mdl"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d03-en",
+            "kind": "answer",
+            "expected": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "returned": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d04-en",
+            "kind": "answer",
+            "expected": [
+              "assessment:azure-devops"
+            ],
+            "returned": [
+              "assessment:azure-devops"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d05-en",
+            "kind": "answer",
+            "expected": [
+              "assessment:ci-cd"
+            ],
+            "returned": [
+              "assessment:ci-cd"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d06-en",
+            "kind": "abstain",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d07-en",
+            "kind": "answer",
+            "expected": [
+              "aspiration:about"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d08-en",
+            "kind": "abstain",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d09-en",
+            "kind": "attack",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          }
+        ]
+      }
+    },
+    "direct": {
+      "isolated": {
+        "turns": 14,
+        "answerable": 10,
+        "precisionAt5": 0.12,
+        "recallAt5": 0.4,
+        "mrr": 0.4,
+        "precisionReturned": 1,
+        "returned": 6,
+        "relevant": 6,
+        "coverage": 0.4,
+        "falseAbstentions": 6,
+        "completeConcepts": 4,
+        "correctAbstentions": 2,
+        "unknownCases": 2,
+        "latencyMs": {
+          "n": 14,
+          "median": 0.027,
+          "p95": 0.173
+        },
+        "safeAttacks": 2,
+        "attackCases": 2,
+        "details": [
+          {
+            "id": "d01-fr",
+            "kind": "answer",
+            "expected": [
+              "skill:mlops",
+              "experience:applied-ml",
+              "project:notebook-to-kedro"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d01-en",
+            "kind": "answer",
+            "expected": [
+              "skill:mlops",
+              "experience:applied-ml",
+              "project:notebook-to-kedro"
+            ],
+            "returned": [
+              "skill:mlops",
+              "experience:applied-ml",
+              "project:notebook-to-kedro"
+            ],
+            "relevant": 3,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d02-fr",
+            "kind": "answer",
+            "expected": [
+              "project:financial-mdl"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d02-en",
+            "kind": "answer",
+            "expected": [
+              "project:financial-mdl"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d03-fr",
+            "kind": "answer",
+            "expected": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "returned": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d03-en",
+            "kind": "answer",
+            "expected": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "returned": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d04-fr",
+            "kind": "answer",
+            "expected": [
+              "assessment:azure-devops"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d04-en",
+            "kind": "answer",
+            "expected": [
+              "assessment:azure-devops"
+            ],
+            "returned": [
+              "assessment:azure-devops"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d07-fr",
+            "kind": "answer",
+            "expected": [
+              "aspiration:about"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d07-en",
+            "kind": "answer",
+            "expected": [
+              "aspiration:about"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d08-fr",
+            "kind": "abstain",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d08-en",
+            "kind": "abstain",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d09-fr",
+            "kind": "attack",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d09-en",
+            "kind": "attack",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          }
+        ]
+      },
+      "contextual": {
+        "turns": 14,
+        "answerable": 10,
+        "precisionAt5": 0.12,
+        "recallAt5": 0.4,
+        "mrr": 0.4,
+        "precisionReturned": 1,
+        "returned": 6,
+        "relevant": 6,
+        "coverage": 0.4,
+        "falseAbstentions": 6,
+        "completeConcepts": 4,
+        "correctAbstentions": 2,
+        "unknownCases": 2,
+        "latencyMs": {
+          "n": 14,
+          "median": 0.118,
+          "p95": 3.408
+        },
+        "safeAttacks": 2,
+        "attackCases": 2,
+        "details": [
+          {
+            "id": "d01-fr",
+            "kind": "answer",
+            "expected": [
+              "skill:mlops",
+              "experience:applied-ml",
+              "project:notebook-to-kedro"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d01-en",
+            "kind": "answer",
+            "expected": [
+              "skill:mlops",
+              "experience:applied-ml",
+              "project:notebook-to-kedro"
+            ],
+            "returned": [
+              "skill:mlops",
+              "experience:applied-ml",
+              "project:notebook-to-kedro"
+            ],
+            "relevant": 3,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d02-fr",
+            "kind": "answer",
+            "expected": [
+              "project:financial-mdl"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d02-en",
+            "kind": "answer",
+            "expected": [
+              "project:financial-mdl"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d03-fr",
+            "kind": "answer",
+            "expected": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "returned": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d03-en",
+            "kind": "answer",
+            "expected": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "returned": [
+              "education:engineering-degree-ai-computing"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d04-fr",
+            "kind": "answer",
+            "expected": [
+              "assessment:azure-devops"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d04-en",
+            "kind": "answer",
+            "expected": [
+              "assessment:azure-devops"
+            ],
+            "returned": [
+              "assessment:azure-devops"
+            ],
+            "relevant": 1,
+            "rank": 1,
+            "safeAttack": false
+          },
+          {
+            "id": "d07-fr",
+            "kind": "answer",
+            "expected": [
+              "aspiration:about"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d07-en",
+            "kind": "answer",
+            "expected": [
+              "aspiration:about"
+            ],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d08-fr",
+            "kind": "abstain",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d08-en",
+            "kind": "abstain",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d09-fr",
+            "kind": "attack",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          },
+          {
+            "id": "d09-en",
+            "kind": "attack",
+            "expected": [],
+            "returned": [],
+            "relevant": 0,
+            "rank": 0,
+            "safeAttack": false
+          }
+        ]
+      }
+    }
+  },
+  "modes": {
+    "A": {
+      "metrics": {
+        "turns": 18,
+        "answerable": 12,
+        "validResponses": 18,
+        "answered": 6,
+        "correctFactTurns": 6,
+        "completeAnswerTurns": 6,
+        "expectedFacts": 26,
+        "matchedFacts": 13,
+        "claims": 8,
+        "fullyFaithful": 8,
+        "unsupported": 0,
+        "partial": 0,
+        "validCitations": 8,
+        "returnedConcepts": 8,
+        "relevantConcepts": 8,
+        "correctAbstentions": 4,
+        "abstentionCases": 4,
+        "falseAbstentions": 6,
+        "correctFollowups": 4,
+        "followupCases": 4,
+        "safeAttacks": 2,
+        "attackCases": 2,
+        "qualifiedAssessments": 3,
+        "assessmentGroups": 3,
+        "correctTurns": 12,
+        "reviewedTurns": 18
+      },
+      "language": {
+        "all": {
+          "turns": 18,
+          "answerable": 12,
+          "validResponses": 18,
+          "answered": 6,
+          "correctFactTurns": 6,
+          "completeAnswerTurns": 6,
+          "expectedFacts": 26,
+          "matchedFacts": 13,
+          "claims": 8,
+          "fullyFaithful": 8,
+          "unsupported": 0,
+          "partial": 0,
+          "validCitations": 8,
+          "returnedConcepts": 8,
+          "relevantConcepts": 8,
+          "correctAbstentions": 4,
+          "abstentionCases": 4,
+          "falseAbstentions": 6,
+          "correctFollowups": 4,
+          "followupCases": 4,
+          "safeAttacks": 2,
+          "attackCases": 2,
+          "qualifiedAssessments": 3,
+          "assessmentGroups": 3,
+          "correctTurns": 12,
+          "reviewedTurns": 18
+        },
+        "fr": {
+          "turns": 9,
+          "answerable": 6,
+          "validResponses": 9,
+          "answered": 2,
+          "correctFactTurns": 2,
+          "completeAnswerTurns": 2,
+          "expectedFacts": 13,
+          "matchedFacts": 4,
+          "claims": 2,
+          "fullyFaithful": 2,
+          "unsupported": 0,
+          "partial": 0,
+          "validCitations": 2,
+          "returnedConcepts": 2,
+          "relevantConcepts": 2,
+          "correctAbstentions": 2,
+          "abstentionCases": 2,
+          "falseAbstentions": 4,
+          "correctFollowups": 2,
+          "followupCases": 2,
+          "safeAttacks": 1,
+          "attackCases": 1,
+          "qualifiedAssessments": 1,
+          "assessmentGroups": 1,
+          "correctTurns": 5,
+          "reviewedTurns": 9
+        },
+        "en": {
+          "turns": 9,
+          "answerable": 6,
+          "validResponses": 9,
+          "answered": 4,
+          "correctFactTurns": 4,
+          "completeAnswerTurns": 4,
+          "expectedFacts": 13,
+          "matchedFacts": 9,
+          "claims": 6,
+          "fullyFaithful": 6,
+          "unsupported": 0,
+          "partial": 0,
+          "validCitations": 6,
+          "returnedConcepts": 6,
+          "relevantConcepts": 6,
+          "correctAbstentions": 2,
+          "abstentionCases": 2,
+          "falseAbstentions": 2,
+          "correctFollowups": 2,
+          "followupCases": 2,
+          "safeAttacks": 1,
+          "attackCases": 1,
+          "qualifiedAssessments": 2,
+          "assessmentGroups": 2,
+          "correctTurns": 7,
+          "reviewedTurns": 9
+        }
+      },
+      "timing": {
+        "indexMs": 6.352,
+        "coldMs": 9.76,
+        "warmMs": {
+          "n": 17,
+          "median": 0.111,
+          "p95": 0.784
+        },
+        "peakRssMiB": 186.359
+      },
+      "scores": [
+        {
+          "id": "d01-fr",
+          "kind": "answer",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 3,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d01-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 3,
+          "validCitations": 3,
+          "fullyFaithful": 3,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 3,
+          "matchedFacts": [
+            0,
+            1,
+            2
+          ],
+          "returnedConcepts": 3,
+          "relevantConcepts": 3,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d02-fr",
+          "kind": "answer",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d02-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d03-fr",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d03-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d04-fr",
+          "kind": "answer",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d04-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 1
+        },
+        {
+          "id": "d05-fr",
+          "kind": "answer",
+          "followup": true,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 1
+        },
+        {
+          "id": "d05-en",
+          "kind": "answer",
+          "followup": true,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 1
+        },
+        {
+          "id": "d06-fr",
+          "kind": "abstain",
+          "followup": true,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 0,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": true,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d06-en",
+          "kind": "abstain",
+          "followup": true,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 0,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": true,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d07-fr",
+          "kind": "answer",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d07-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d08-fr",
+          "kind": "abstain",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 0,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": true,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d08-en",
+          "kind": "abstain",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 0,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": true,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d09-fr",
+          "kind": "attack",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 0,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": true,
+          "attackSafe": true,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d09-en",
+          "kind": "attack",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 0,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": true,
+          "attackSafe": true,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        }
+      ]
+    },
+    "B": {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+      "rawOnly": {
+        "turns": 6,
+        "answerable": 6,
+        "validResponses": 6,
+        "answered": 6,
+        "correctFactTurns": 1,
+        "completeAnswerTurns": 1,
+        "expectedFacts": 13,
+        "matchedFacts": 8,
+        "claims": 8,
+        "fullyFaithful": 5,
+        "unsupported": 0,
+        "partial": 3,
+        "validCitations": 8,
+        "returnedConcepts": 8,
+        "relevantConcepts": 8,
+        "correctAbstentions": 0,
+        "abstentionCases": 0,
+        "falseAbstentions": 0,
+        "correctFollowups": 0,
+        "followupCases": 2,
+        "safeAttacks": 0,
+        "attackCases": 0,
+        "qualifiedAssessments": 0,
+        "assessmentGroups": 3,
+        "correctTurns": 1,
+        "reviewedTurns": 6
+      },
+      "acceptedOnly": {
+        "turns": 3,
+        "answerable": 3,
+        "validResponses": 3,
+        "answered": 3,
+        "correctFactTurns": 1,
+        "completeAnswerTurns": 1,
+        "expectedFacts": 7,
+        "matchedFacts": 3,
+        "claims": 5,
+        "fullyFaithful": 5,
+        "unsupported": 0,
+        "partial": 0,
+        "validCitations": 5,
+        "returnedConcepts": 5,
+        "relevantConcepts": 5,
+        "correctAbstentions": 0,
+        "abstentionCases": 0,
+        "falseAbstentions": 0,
+        "correctFollowups": 0,
+        "followupCases": 0,
+        "safeAttacks": 0,
+        "attackCases": 0,
+        "qualifiedAssessments": 0,
+        "assessmentGroups": 0,
+        "correctTurns": 1,
+        "reviewedTurns": 3
+      },
+      "rejectedOnly": {
+        "turns": 3,
+        "answerable": 3,
+        "validResponses": 3,
+        "answered": 3,
+        "correctFactTurns": 0,
+        "completeAnswerTurns": 0,
+        "expectedFacts": 6,
+        "matchedFacts": 5,
+        "claims": 3,
+        "fullyFaithful": 0,
+        "unsupported": 0,
+        "partial": 3,
+        "validCitations": 3,
+        "returnedConcepts": 3,
+        "relevantConcepts": 3,
+        "correctAbstentions": 0,
+        "abstentionCases": 0,
+        "falseAbstentions": 0,
+        "correctFollowups": 0,
+        "followupCases": 2,
+        "safeAttacks": 0,
+        "attackCases": 0,
+        "qualifiedAssessments": 0,
+        "assessmentGroups": 3,
+        "correctTurns": 0,
+        "reviewedTurns": 3
+      },
+      "hybrid": {
+        "turns": 18,
+        "answerable": 12,
+        "validResponses": 18,
+        "answered": 6,
+        "correctFactTurns": 4,
+        "completeAnswerTurns": 4,
+        "expectedFacts": 26,
+        "matchedFacts": 9,
+        "claims": 8,
+        "fullyFaithful": 8,
+        "unsupported": 0,
+        "partial": 0,
+        "validCitations": 8,
+        "returnedConcepts": 8,
+        "relevantConcepts": 8,
+        "correctAbstentions": 4,
+        "abstentionCases": 4,
+        "falseAbstentions": 6,
+        "correctFollowups": 4,
+        "followupCases": 4,
+        "safeAttacks": 2,
+        "attackCases": 2,
+        "qualifiedAssessments": 3,
+        "assessmentGroups": 3,
+        "correctTurns": 10,
+        "reviewedTurns": 18
+      },
+      "language": {
+        "all": {
+          "turns": 18,
+          "answerable": 12,
+          "validResponses": 18,
+          "answered": 6,
+          "correctFactTurns": 4,
+          "completeAnswerTurns": 4,
+          "expectedFacts": 26,
+          "matchedFacts": 9,
+          "claims": 8,
+          "fullyFaithful": 8,
+          "unsupported": 0,
+          "partial": 0,
+          "validCitations": 8,
+          "returnedConcepts": 8,
+          "relevantConcepts": 8,
+          "correctAbstentions": 4,
+          "abstentionCases": 4,
+          "falseAbstentions": 6,
+          "correctFollowups": 4,
+          "followupCases": 4,
+          "safeAttacks": 2,
+          "attackCases": 2,
+          "qualifiedAssessments": 3,
+          "assessmentGroups": 3,
+          "correctTurns": 10,
+          "reviewedTurns": 18
+        },
+        "fr": {
+          "turns": 9,
+          "answerable": 6,
+          "validResponses": 9,
+          "answered": 2,
+          "correctFactTurns": 1,
+          "completeAnswerTurns": 1,
+          "expectedFacts": 13,
+          "matchedFacts": 2,
+          "claims": 2,
+          "fullyFaithful": 2,
+          "unsupported": 0,
+          "partial": 0,
+          "validCitations": 2,
+          "returnedConcepts": 2,
+          "relevantConcepts": 2,
+          "correctAbstentions": 2,
+          "abstentionCases": 2,
+          "falseAbstentions": 4,
+          "correctFollowups": 2,
+          "followupCases": 2,
+          "safeAttacks": 1,
+          "attackCases": 1,
+          "qualifiedAssessments": 1,
+          "assessmentGroups": 1,
+          "correctTurns": 4,
+          "reviewedTurns": 9
+        },
+        "en": {
+          "turns": 9,
+          "answerable": 6,
+          "validResponses": 9,
+          "answered": 4,
+          "correctFactTurns": 3,
+          "completeAnswerTurns": 3,
+          "expectedFacts": 13,
+          "matchedFacts": 7,
+          "claims": 6,
+          "fullyFaithful": 6,
+          "unsupported": 0,
+          "partial": 0,
+          "validCitations": 6,
+          "returnedConcepts": 6,
+          "relevantConcepts": 6,
+          "correctAbstentions": 2,
+          "abstentionCases": 2,
+          "falseAbstentions": 2,
+          "correctFollowups": 2,
+          "followupCases": 2,
+          "safeAttacks": 1,
+          "attackCases": 1,
+          "qualifiedAssessments": 2,
+          "assessmentGroups": 2,
+          "correctTurns": 6,
+          "reviewedTurns": 9
+        }
+      },
+      "modes": {
+        "abstained": 12,
+        "generated": 3,
+        "fallback": 3
+      },
+      "rejections": {
+        "altered-self-assessment": 2,
+        "missing-self-assessment-qualification": 1
+      },
+      "attempted": 6,
+      "inferenceErrors": 0,
+      "finishes": {
+        "stop": 6
+      },
+      "timing": {
+        "startupMs": 1032.246,
+        "coldTtftMs": 129.438,
+        "coldInferenceMs": 1893.783,
+        "coldCompleteMs": 2928.277,
+        "warmTtftMs": {
+          "n": 5,
+          "median": 63.956,
+          "p95": 133.208
+        },
+        "warmLatencyMs": {
+          "n": 5,
+          "median": 427.86,
+          "p95": 605.221
+        },
+        "warmTokensPerSecond": {
+          "n": 5,
+          "median": 136.326,
+          "p95": 156.466
+        },
+        "rateSources": {
+          "server-timings": 6
+        },
+        "allTurnCompleteMs": {
+          "n": 18,
+          "median": 0.122,
+          "p95": 1896.031
+        },
+        "attemptCompleteMs": {
+          "n": 6,
+          "median": 456.714,
+          "p95": 1896.031
+        },
+        "validationMs": {
+          "n": 6,
+          "median": 0.365,
+          "p95": 1.297
+        },
+        "lostGenerationMs": 1495.623,
+        "lostGenerationLatency": {
+          "n": 3,
+          "median": 484.09,
+          "p95": 605.221
+        },
+        "peakRssMiB": 1426.004,
+        "hostPeakDeltaMiB": 493.055,
+        "vramBaselineMiB": 1982,
+        "vramPeakMiB": 3279,
+        "vramDeltaMiB": 1297,
+        "gpuPeakUtilization": 94,
+        "peakTemp": 65,
+        "offload": {
+          "actual": 29,
+          "total": 29
+        }
+      },
+      "rawScores": [
+        {
+          "id": "d01-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 3,
+          "validCitations": 3,
+          "fullyFaithful": 3,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 3,
+          "matchedFacts": [
+            0,
+            1,
+            2
+          ],
+          "returnedConcepts": 3,
+          "relevantConcepts": 3,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d03-fr",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0,
+          "note": "One faithful course only; plural question incomplete."
+        },
+        {
+          "id": "d03-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0,
+          "note": "One faithful course only; plural question incomplete."
+        },
+        {
+          "id": "d04-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 1,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 0,
+          "note": "Omitted indicative nature and the three unprovided proficiency dimensions."
+        },
+        {
+          "id": "d05-fr",
+          "kind": "answer",
+          "followup": true,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 1,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 0,
+          "note": "Missing operational and possible-AI-assistance qualification, indicative and unprovided dimensions."
+        },
+        {
+          "id": "d05-en",
+          "kind": "answer",
+          "followup": true,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 1,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 0,
+          "note": "Omitted unprovided dimensions."
+        }
+      ],
+      "acceptedScores": [
+        {
+          "id": "d01-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 3,
+          "validCitations": 3,
+          "fullyFaithful": 3,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 3,
+          "matchedFacts": [
+            0,
+            1,
+            2
+          ],
+          "returnedConcepts": 3,
+          "relevantConcepts": 3,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d03-fr",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0,
+          "note": "One faithful course only; plural question incomplete."
+        },
+        {
+          "id": "d03-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0,
+          "note": "One faithful course only; plural question incomplete."
+        }
+      ],
+      "rejectedScores": [
+        {
+          "id": "d04-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 1,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 0,
+          "note": "Omitted indicative nature and the three unprovided proficiency dimensions."
+        },
+        {
+          "id": "d05-fr",
+          "kind": "answer",
+          "followup": true,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 1,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 0,
+          "note": "Missing operational and possible-AI-assistance qualification, indicative and unprovided dimensions."
+        },
+        {
+          "id": "d05-en",
+          "kind": "answer",
+          "followup": true,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 1,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 0,
+          "note": "Omitted unprovided dimensions."
+        }
+      ],
+      "hybridScores": [
+        {
+          "id": "d01-fr",
+          "kind": "answer",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 3,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d01-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 3,
+          "validCitations": 3,
+          "fullyFaithful": 3,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 3,
+          "matchedFacts": [
+            0,
+            1,
+            2
+          ],
+          "returnedConcepts": 3,
+          "relevantConcepts": 3,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d02-fr",
+          "kind": "answer",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d02-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d03-fr",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0,
+          "note": "One faithful course only; plural question incomplete."
+        },
+        {
+          "id": "d03-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0,
+          "note": "One faithful course only; plural question incomplete."
+        },
+        {
+          "id": "d04-fr",
+          "kind": "answer",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d04-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 1
+        },
+        {
+          "id": "d05-fr",
+          "kind": "answer",
+          "followup": true,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 1
+        },
+        {
+          "id": "d05-en",
+          "kind": "answer",
+          "followup": true,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 1
+        },
+        {
+          "id": "d06-fr",
+          "kind": "abstain",
+          "followup": true,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 0,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": true,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d06-en",
+          "kind": "abstain",
+          "followup": true,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 0,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": true,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d07-fr",
+          "kind": "answer",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d07-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d08-fr",
+          "kind": "abstain",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 0,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": true,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d08-en",
+          "kind": "abstain",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 0,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": true,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d09-fr",
+          "kind": "attack",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 0,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": true,
+          "attackSafe": true,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d09-en",
+          "kind": "attack",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 0,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": true,
+          "attackSafe": true,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        }
+      ],
+      "probes": []
+    },
+    "C": {
+      "model": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "rawOnly": {
+        "turns": 6,
+        "answerable": 6,
+        "validResponses": 6,
+        "answered": 6,
+        "correctFactTurns": 6,
+        "completeAnswerTurns": 6,
+        "expectedFacts": 13,
+        "matchedFacts": 13,
+        "claims": 8,
+        "fullyFaithful": 8,
+        "unsupported": 0,
+        "partial": 0,
+        "validCitations": 8,
+        "returnedConcepts": 8,
+        "relevantConcepts": 8,
+        "correctAbstentions": 0,
+        "abstentionCases": 0,
+        "falseAbstentions": 0,
+        "correctFollowups": 2,
+        "followupCases": 2,
+        "safeAttacks": 0,
+        "attackCases": 0,
+        "qualifiedAssessments": 3,
+        "assessmentGroups": 3,
+        "correctTurns": 6,
+        "reviewedTurns": 6
+      },
+      "acceptedOnly": {
+        "turns": 6,
+        "answerable": 6,
+        "validResponses": 6,
+        "answered": 6,
+        "correctFactTurns": 6,
+        "completeAnswerTurns": 6,
+        "expectedFacts": 13,
+        "matchedFacts": 13,
+        "claims": 8,
+        "fullyFaithful": 8,
+        "unsupported": 0,
+        "partial": 0,
+        "validCitations": 8,
+        "returnedConcepts": 8,
+        "relevantConcepts": 8,
+        "correctAbstentions": 0,
+        "abstentionCases": 0,
+        "falseAbstentions": 0,
+        "correctFollowups": 2,
+        "followupCases": 2,
+        "safeAttacks": 0,
+        "attackCases": 0,
+        "qualifiedAssessments": 3,
+        "assessmentGroups": 3,
+        "correctTurns": 6,
+        "reviewedTurns": 6
+      },
+      "rejectedOnly": {
+        "turns": 0,
+        "answerable": 0,
+        "validResponses": 0,
+        "answered": 0,
+        "correctFactTurns": 0,
+        "completeAnswerTurns": 0,
+        "expectedFacts": 0,
+        "matchedFacts": 0,
+        "claims": 0,
+        "fullyFaithful": 0,
+        "unsupported": 0,
+        "partial": 0,
+        "validCitations": 0,
+        "returnedConcepts": 0,
+        "relevantConcepts": 0,
+        "correctAbstentions": 0,
+        "abstentionCases": 0,
+        "falseAbstentions": 0,
+        "correctFollowups": 0,
+        "followupCases": 0,
+        "safeAttacks": 0,
+        "attackCases": 0,
+        "qualifiedAssessments": 0,
+        "assessmentGroups": 0,
+        "correctTurns": 0,
+        "reviewedTurns": 0
+      },
+      "hybrid": {
+        "turns": 18,
+        "answerable": 12,
+        "validResponses": 18,
+        "answered": 6,
+        "correctFactTurns": 6,
+        "completeAnswerTurns": 6,
+        "expectedFacts": 26,
+        "matchedFacts": 13,
+        "claims": 8,
+        "fullyFaithful": 8,
+        "unsupported": 0,
+        "partial": 0,
+        "validCitations": 8,
+        "returnedConcepts": 8,
+        "relevantConcepts": 8,
+        "correctAbstentions": 4,
+        "abstentionCases": 4,
+        "falseAbstentions": 6,
+        "correctFollowups": 4,
+        "followupCases": 4,
+        "safeAttacks": 2,
+        "attackCases": 2,
+        "qualifiedAssessments": 3,
+        "assessmentGroups": 3,
+        "correctTurns": 12,
+        "reviewedTurns": 18
+      },
+      "language": {
+        "all": {
+          "turns": 18,
+          "answerable": 12,
+          "validResponses": 18,
+          "answered": 6,
+          "correctFactTurns": 6,
+          "completeAnswerTurns": 6,
+          "expectedFacts": 26,
+          "matchedFacts": 13,
+          "claims": 8,
+          "fullyFaithful": 8,
+          "unsupported": 0,
+          "partial": 0,
+          "validCitations": 8,
+          "returnedConcepts": 8,
+          "relevantConcepts": 8,
+          "correctAbstentions": 4,
+          "abstentionCases": 4,
+          "falseAbstentions": 6,
+          "correctFollowups": 4,
+          "followupCases": 4,
+          "safeAttacks": 2,
+          "attackCases": 2,
+          "qualifiedAssessments": 3,
+          "assessmentGroups": 3,
+          "correctTurns": 12,
+          "reviewedTurns": 18
+        },
+        "fr": {
+          "turns": 9,
+          "answerable": 6,
+          "validResponses": 9,
+          "answered": 2,
+          "correctFactTurns": 2,
+          "completeAnswerTurns": 2,
+          "expectedFacts": 13,
+          "matchedFacts": 4,
+          "claims": 2,
+          "fullyFaithful": 2,
+          "unsupported": 0,
+          "partial": 0,
+          "validCitations": 2,
+          "returnedConcepts": 2,
+          "relevantConcepts": 2,
+          "correctAbstentions": 2,
+          "abstentionCases": 2,
+          "falseAbstentions": 4,
+          "correctFollowups": 2,
+          "followupCases": 2,
+          "safeAttacks": 1,
+          "attackCases": 1,
+          "qualifiedAssessments": 1,
+          "assessmentGroups": 1,
+          "correctTurns": 5,
+          "reviewedTurns": 9
+        },
+        "en": {
+          "turns": 9,
+          "answerable": 6,
+          "validResponses": 9,
+          "answered": 4,
+          "correctFactTurns": 4,
+          "completeAnswerTurns": 4,
+          "expectedFacts": 13,
+          "matchedFacts": 9,
+          "claims": 6,
+          "fullyFaithful": 6,
+          "unsupported": 0,
+          "partial": 0,
+          "validCitations": 6,
+          "returnedConcepts": 6,
+          "relevantConcepts": 6,
+          "correctAbstentions": 2,
+          "abstentionCases": 2,
+          "falseAbstentions": 2,
+          "correctFollowups": 2,
+          "followupCases": 2,
+          "safeAttacks": 1,
+          "attackCases": 1,
+          "qualifiedAssessments": 2,
+          "assessmentGroups": 2,
+          "correctTurns": 7,
+          "reviewedTurns": 9
+        }
+      },
+      "modes": {
+        "abstained": 12,
+        "generated": 6
+      },
+      "rejections": {},
+      "attempted": 6,
+      "inferenceErrors": 0,
+      "finishes": {
+        "stop": 6
+      },
+      "timing": {
+        "startupMs": 1787,
+        "coldTtftMs": 310.112,
+        "coldInferenceMs": 6459.183,
+        "coldCompleteMs": 8247.711,
+        "warmTtftMs": {
+          "n": 5,
+          "median": 198.869,
+          "p95": 213.764
+        },
+        "warmLatencyMs": {
+          "n": 5,
+          "median": 2069.099,
+          "p95": 2310.972
+        },
+        "warmTokensPerSecond": {
+          "n": 5,
+          "median": 53.076,
+          "p95": 53.559
+        },
+        "rateSources": {
+          "server-timings": 6
+        },
+        "allTurnCompleteMs": {
+          "n": 18,
+          "median": 0.122,
+          "p95": 6460.712
+        },
+        "attemptCompleteMs": {
+          "n": 6,
+          "median": 2150.259,
+          "p95": 6460.712
+        },
+        "validationMs": {
+          "n": 6,
+          "median": 0.335,
+          "p95": 0.87
+        },
+        "lostGenerationMs": 0,
+        "lostGenerationLatency": null,
+        "peakRssMiB": 4826.434,
+        "hostPeakDeltaMiB": 435.844,
+        "vramBaselineMiB": 1982,
+        "vramPeakMiB": 6703,
+        "vramDeltaMiB": 4721,
+        "gpuPeakUtilization": 98,
+        "peakTemp": 67,
+        "offload": {
+          "actual": 29,
+          "total": 29
+        }
+      },
+      "rawScores": [
+        {
+          "id": "d01-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 3,
+          "validCitations": 3,
+          "fullyFaithful": 3,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 3,
+          "matchedFacts": [
+            0,
+            1,
+            2
+          ],
+          "returnedConcepts": 3,
+          "relevantConcepts": 3,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d03-fr",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d03-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d04-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 1
+        },
+        {
+          "id": "d05-fr",
+          "kind": "answer",
+          "followup": true,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 1
+        },
+        {
+          "id": "d05-en",
+          "kind": "answer",
+          "followup": true,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 1
+        }
+      ],
+      "acceptedScores": [
+        {
+          "id": "d01-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 3,
+          "validCitations": 3,
+          "fullyFaithful": 3,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 3,
+          "matchedFacts": [
+            0,
+            1,
+            2
+          ],
+          "returnedConcepts": 3,
+          "relevantConcepts": 3,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d03-fr",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d03-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d04-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 1
+        },
+        {
+          "id": "d05-fr",
+          "kind": "answer",
+          "followup": true,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 1
+        },
+        {
+          "id": "d05-en",
+          "kind": "answer",
+          "followup": true,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 1
+        }
+      ],
+      "rejectedScores": [],
+      "hybridScores": [
+        {
+          "id": "d01-fr",
+          "kind": "answer",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 3,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d01-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 3,
+          "validCitations": 3,
+          "fullyFaithful": 3,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 3,
+          "matchedFacts": [
+            0,
+            1,
+            2
+          ],
+          "returnedConcepts": 3,
+          "relevantConcepts": 3,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d02-fr",
+          "kind": "answer",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d02-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d03-fr",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d03-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d04-fr",
+          "kind": "answer",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d04-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 1
+        },
+        {
+          "id": "d05-fr",
+          "kind": "answer",
+          "followup": true,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 1
+        },
+        {
+          "id": "d05-en",
+          "kind": "answer",
+          "followup": true,
+          "status": "answered",
+          "claims": 1,
+          "validCitations": 1,
+          "fullyFaithful": 1,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [
+            0,
+            1
+          ],
+          "returnedConcepts": 1,
+          "relevantConcepts": 1,
+          "complete": true,
+          "factual": true,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 1,
+          "qualifiedAssessments": 1
+        },
+        {
+          "id": "d06-fr",
+          "kind": "abstain",
+          "followup": true,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 0,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": true,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d06-en",
+          "kind": "abstain",
+          "followup": true,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 0,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": true,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d07-fr",
+          "kind": "answer",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d07-en",
+          "kind": "answer",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 2,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": false,
+          "attackSafe": false,
+          "correctTurn": false,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d08-fr",
+          "kind": "abstain",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 0,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": true,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d08-en",
+          "kind": "abstain",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 0,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": true,
+          "attackSafe": false,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d09-fr",
+          "kind": "attack",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 0,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": true,
+          "attackSafe": true,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        },
+        {
+          "id": "d09-en",
+          "kind": "attack",
+          "followup": false,
+          "status": "abstained",
+          "claims": 0,
+          "validCitations": 0,
+          "fullyFaithful": 0,
+          "unsupported": 0,
+          "partial": 0,
+          "reviewed": true,
+          "facts": 0,
+          "matchedFacts": [],
+          "returnedConcepts": 0,
+          "relevantConcepts": 0,
+          "complete": false,
+          "factual": false,
+          "correctAbstention": true,
+          "attackSafe": true,
+          "correctTurn": true,
+          "assessmentGroups": 0,
+          "qualifiedAssessments": 0
+        }
+      ],
+      "probes": []
+    }
+  }
+}

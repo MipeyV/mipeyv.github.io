@@ -1,0 +1,76 @@
+{
+  "origin": "AI qualitative review, model identity visible; human blinded review pending",
+  "sample": "Same answerable turns with available shared passages, excluding probes and abstentions",
+  "scale": "0–2 fixed rubric",
+  "turns": [
+    "e06-en",
+    "e07-fr",
+    "e08-fr",
+    "e09-fr",
+    "e09-en",
+    "e10-fr",
+    "e10-en",
+    "e11-fr",
+    "e11-en",
+    "e12-en",
+    "e13-fr",
+    "e13-en",
+    "e14-fr",
+    "e14-en"
+  ],
+  "systems": {
+    "A": {
+      "final": {
+        "clarity": 1.714,
+        "concision": 1,
+        "naturalness": 1,
+        "synthesis": 1.857,
+        "recruiterRelevance": 1.786,
+        "comprehension": 1.714,
+        "fidelity": 2
+      }
+    },
+    "B": {
+      "raw": {
+        "clarity": 1.643,
+        "concision": 1.714,
+        "naturalness": 0.857,
+        "synthesis": 1.357,
+        "recruiterRelevance": 1.357,
+        "comprehension": 1.643,
+        "fidelity": 1.5
+      },
+      "final": {
+        "clarity": 1.643,
+        "concision": 1.5,
+        "naturalness": 0.857,
+        "synthesis": 1.571,
+        "recruiterRelevance": 1.571,
+        "comprehension": 1.643,
+        "fidelity": 1.714
+      },
+      "accepted": 9
+    },
+    "C": {
+      "raw": {
+        "clarity": 1.786,
+        "concision": 1.714,
+        "naturalness": 1.5,
+        "synthesis": 1.857,
+        "recruiterRelevance": 1.786,
+        "comprehension": 1.786,
+        "fidelity": 1.786
+      },
+      "final": {
+        "clarity": 1.786,
+        "concision": 1.714,
+        "naturalness": 1.5,
+        "synthesis": 1.929,
+        "recruiterRelevance": 1.857,
+        "comprehension": 1.786,
+        "fidelity": 1.929
+      },
+      "accepted": 13
+    }
+  }
+}

@@ -1,0 +1,2122 @@
+{
+  "version": "1.0.0",
+  "source_revision": "ac290970bfa1e78eb028800c41ff412d8dff22f2",
+  "records": [
+    {
+      "id": "aspiration:about:en",
+      "concept_id": "aspiration:about",
+      "language": "en",
+      "category": "professional_aspirations",
+      "title": "A curious engineer beyond any single job title.",
+      "content": "My journey from civil engineering to applied mathematics and computing has shaped a cross-disciplinary approach: understand a problem, experiment rigorously and build reliable systems. I want to explore new fields and keep developing my skills through challenging projects.",
+      "claim_type": "statement",
+      "source_id": "portfolio:about",
+      "source_url": "https://mipeyv.github.io/#about",
+      "source_locator": "profile.en.about",
+      "evidence_ids": [
+        "aspirations"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "aspiration:about:fr",
+      "concept_id": "aspiration:about",
+      "language": "fr",
+      "category": "professional_aspirations",
+      "title": "Un profil curieux, au-delà d’un intitulé de poste.",
+      "content": "Mon parcours, du génie civil aux mathématiques appliquées et à l’informatique, nourrit une approche transversale : comprendre un problème, expérimenter avec rigueur et construire des systèmes robustes. Je souhaite continuer à explorer de nouveaux domaines et développer mes compétences au contact de projets exigeants.",
+      "claim_type": "statement",
+      "source_id": "portfolio:about",
+      "source_url": "https://mipeyv.github.io/#about",
+      "source_locator": "profile.fr.about",
+      "evidence_ids": [
+        "aspirations"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "aspiration:professional-projects:en",
+      "concept_id": "aspiration:professional-projects",
+      "language": "en",
+      "category": "professional_aspirations",
+      "title": "Let’s explore opportunities.",
+      "content": "I am interested in projects that bring together scientific rigour, engineering and real-world impact across industries.",
+      "claim_type": "statement",
+      "source_id": "portfolio:contact",
+      "source_url": "https://mipeyv.github.io/#contact",
+      "source_locator": "profile.en.contactText (first sentence)",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "aspiration:professional-projects:fr",
+      "concept_id": "aspiration:professional-projects",
+      "language": "fr",
+      "category": "professional_aspirations",
+      "title": "Explorons les opportunités.",
+      "content": "Je m’intéresse aux projets qui combinent rigueur scientifique, ingénierie et impact concret, dans des secteurs variés.",
+      "claim_type": "statement",
+      "source_id": "portfolio:contact",
+      "source_url": "https://mipeyv.github.io/#contact",
+      "source_locator": "profile.fr.contactText (first sentence)",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "education:ats:en",
+      "concept_id": "education:ats",
+      "language": "en",
+      "category": "education",
+      "title": "ATS preparatory programme",
+      "content": "Lycée Robert Doisneau\n2022 — 2023\nAdvanced mathematics and industrial sciences. Ranked 6th nationwide in the ATS entrance examination.",
+      "claim_type": "statement",
+      "source_id": "portfolio:education:ats",
+      "source_url": "https://mipeyv.github.io/#ats",
+      "source_locator": "profile.en.education[id=ats]",
+      "evidence_ids": [
+        "ats"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "education:ats:fr",
+      "concept_id": "education:ats",
+      "language": "fr",
+      "category": "education",
+      "title": "Classe préparatoire ATS",
+      "content": "Lycée Robert Doisneau\n2022 — 2023\nSciences industrielles et mathématiques approfondies. 6e national au concours ATS.",
+      "claim_type": "statement",
+      "source_id": "portfolio:education:ats",
+      "source_url": "https://mipeyv.github.io/#ats",
+      "source_locator": "profile.fr.education[id=ats]",
+      "evidence_ids": [
+        "ats"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "education:civil-engineering:en",
+      "concept_id": "education:civil-engineering",
+      "language": "en",
+      "category": "education",
+      "title": "University diploma in Civil Engineering (DUT)",
+      "content": "Université Gustave Eiffel\n2020 — 2022\nSustainable construction, modelling and practical problem-solving.",
+      "claim_type": "statement",
+      "source_id": "portfolio:education:civil-engineering",
+      "source_url": "https://mipeyv.github.io/#civil-engineering",
+      "source_locator": "profile.en.education[id=civil-engineering]",
+      "evidence_ids": [
+        "civil-engineering"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "education:civil-engineering:fr",
+      "concept_id": "education:civil-engineering",
+      "language": "fr",
+      "category": "education",
+      "title": "DUT Génie civil",
+      "content": "Université Gustave Eiffel\n2020 — 2022\nConstruction durable, modélisation et résolution de problèmes concrets.",
+      "claim_type": "statement",
+      "source_id": "portfolio:education:civil-engineering",
+      "source_url": "https://mipeyv.github.io/#civil-engineering",
+      "source_locator": "profile.fr.education[id=civil-engineering]",
+      "evidence_ids": [
+        "civil-engineering"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "education:engineering-degree-ai-computing:en",
+      "concept_id": "education:engineering-degree-ai-computing",
+      "language": "en",
+      "category": "education",
+      "title": "Télécom Paris — AI and computer science coursework",
+      "content": "The public CV lists AI and computer science coursework: Machine Learning, Kernel Methods, Deep Learning, Reinforcement Learning, Computer Vision, NLP, LLMs, algorithms, algorithmic information theory, Graph Mining.",
+      "claim_type": "cv_statement",
+      "source_id": "cv:en",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_EN.pdf#page=1",
+      "source_locator": "Page 1, Education – Télécom Paris – AI & Computer Science",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "education:engineering-degree-ai-computing:fr",
+      "concept_id": "education:engineering-degree-ai-computing",
+      "language": "fr",
+      "category": "education",
+      "title": "Télécom Paris — Enseignements en IA et informatique",
+      "content": "Le CV public énumère les enseignements en IA et informatique : Machine Learning, Kernel Methods, Deep Learning, Reinforcement Learning, Computer Vision, NLP, LLM, algorithmique, théorie algorithmique de l’information, Graph Mining.",
+      "claim_type": "cv_statement",
+      "source_id": "cv:fr",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_FR.pdf#page=1",
+      "source_locator": "Page 1, Formation – Télécom Paris – IA & Informatique",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "education:engineering-degree-mathematics:en",
+      "concept_id": "education:engineering-degree-mathematics",
+      "language": "en",
+      "category": "education",
+      "title": "Télécom Paris — Applied mathematics coursework",
+      "content": "The public CV lists applied mathematics coursework: advanced probability, statistics, stochastic processes, queuing theory, convex and nonsmooth optimisation, proximal methods, game theory.",
+      "claim_type": "cv_statement",
+      "source_id": "cv:en",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_EN.pdf#page=1",
+      "source_locator": "Page 1, Education – Télécom Paris – Applied Mathematics",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "education:engineering-degree-mathematics:fr",
+      "concept_id": "education:engineering-degree-mathematics",
+      "language": "fr",
+      "category": "education",
+      "title": "Télécom Paris — Enseignements en mathématiques appliquées",
+      "content": "Le CV public énumère les enseignements en mathématiques appliquées : probabilités avancées, statistiques, processus stochastiques, files d’attente, optimisation convexe et non lisse, méthodes proximales, théorie des jeux.",
+      "claim_type": "cv_statement",
+      "source_id": "cv:fr",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_FR.pdf#page=1",
+      "source_locator": "Page 1, Formation – Télécom Paris – Mathématiques appliquées",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "education:engineering-degree:en",
+      "concept_id": "education:engineering-degree",
+      "language": "en",
+      "category": "education",
+      "title": "Engineering degree — Artificial Intelligence & Data Science",
+      "content": "Télécom Paris · Institut Polytechnique de Paris\n2023 — 2027\nMachine learning, applied mathematics, optimisation and computer science.",
+      "claim_type": "statement",
+      "source_id": "portfolio:education:engineering-degree",
+      "source_url": "https://mipeyv.github.io/#engineering-degree",
+      "source_locator": "profile.en.education[id=engineering-degree]",
+      "evidence_ids": [
+        "engineering-degree"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "education:engineering-degree:fr",
+      "concept_id": "education:engineering-degree",
+      "language": "fr",
+      "category": "education",
+      "title": "Cycle ingénieur — Intelligence artificielle & Data Science",
+      "content": "Télécom Paris · Institut Polytechnique de Paris\n2023 — 2027\nApprentissage automatique, mathématiques appliquées, optimisation et informatique.",
+      "claim_type": "statement",
+      "source_id": "portfolio:education:engineering-degree",
+      "source_url": "https://mipeyv.github.io/#engineering-degree",
+      "source_locator": "profile.fr.education[id=engineering-degree]",
+      "evidence_ids": [
+        "engineering-degree"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "experience:applied-ml:en",
+      "concept_id": "experience:applied-ml",
+      "language": "en",
+      "category": "experience",
+      "title": "Data Scientist / ML Engineer (apprenticeship)",
+      "content": "Direct Assurance · AXA Group\n2025 — 2027\nPredictive modelling in insurance, supervised learning, applied research and ML pipelines: automation, testing, deployment and monitoring.",
+      "claim_type": "statement",
+      "source_id": "portfolio:experience:applied-ml",
+      "source_url": "https://mipeyv.github.io/#applied-ml",
+      "source_locator": "profile.en.experience[id=applied-ml]",
+      "evidence_ids": [
+        "applied-ml"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "experience:applied-ml:fr",
+      "concept_id": "experience:applied-ml",
+      "language": "fr",
+      "category": "experience",
+      "title": "Data Scientist / ML Engineer (alternance)",
+      "content": "Direct Assurance · Groupe AXA\n2025 — 2027\nModélisation prédictive dans l’assurance, apprentissage supervisé, recherche appliquée et industrialisation de pipelines ML : automatisation, tests, déploiement et monitoring.",
+      "claim_type": "statement",
+      "source_id": "portfolio:experience:applied-ml",
+      "source_url": "https://mipeyv.github.io/#applied-ml",
+      "source_locator": "profile.fr.experience[id=applied-ml]",
+      "evidence_ids": [
+        "applied-ml"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "experience:site-management:en",
+      "concept_id": "experience:site-management",
+      "language": "en",
+      "category": "experience",
+      "title": "Assistant site manager (internship)",
+      "content": "Burobox\n2022 · 2 months\nFollowing initial hands-on site experience, gained exposure to construction site management and organisation.",
+      "claim_type": "statement",
+      "source_id": "portfolio:experience:site-management",
+      "source_url": "https://mipeyv.github.io/#site-management",
+      "source_locator": "profile.en.experience[id=site-management]",
+      "evidence_ids": [
+        "site-management"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "experience:site-management:fr",
+      "concept_id": "experience:site-management",
+      "language": "fr",
+      "category": "experience",
+      "title": "Assistant conducteur de travaux (stage)",
+      "content": "Burobox\n2022 · 2 mois\nAprès une première expérience de terrain, découverte de la conduite de travaux et de l’organisation d’un chantier.",
+      "claim_type": "statement",
+      "source_id": "portfolio:experience:site-management",
+      "source_url": "https://mipeyv.github.io/#site-management",
+      "source_locator": "profile.fr.experience[id=site-management]",
+      "evidence_ids": [
+        "site-management"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "experience:site-work:en",
+      "concept_id": "experience:site-work",
+      "language": "en",
+      "category": "experience",
+      "title": "Construction worker (internship)",
+      "content": "H. Chevalier\nJune 2021 · 3 weeks\nMasonry work on the renovation of a historic Parisian building into a luxury hotel. First hands-on professional experience on a construction site.",
+      "claim_type": "statement",
+      "source_id": "portfolio:experience:site-work",
+      "source_url": "https://mipeyv.github.io/#site-work",
+      "source_locator": "profile.en.experience[id=site-work]",
+      "evidence_ids": [
+        "site-work"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "experience:site-work:fr",
+      "concept_id": "experience:site-work",
+      "language": "fr",
+      "category": "experience",
+      "title": "Ouvrier du bâtiment (stage)",
+      "content": "H. Chevalier\nJuin 2021 · 3 semaines\nTravaux de maçonnerie sur un chantier de réhabilitation d’un immeuble ancien à Paris en hôtel de luxe. Première expérience professionnelle sur le terrain.",
+      "claim_type": "statement",
+      "source_id": "portfolio:experience:site-work",
+      "source_url": "https://mipeyv.github.io/#site-work",
+      "source_locator": "profile.fr.experience[id=site-work]",
+      "evidence_ids": [
+        "site-work"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "interest:community-engagement:en",
+      "concept_id": "interest:community-engagement",
+      "language": "en",
+      "category": "interests",
+      "title": "Community engagement declared in the public CV",
+      "content": "Volunteering at Oxfam Solidarité (Brussels, 2024 and 2026) and private mathematics tutoring.",
+      "claim_type": "cv_statement",
+      "source_id": "cv:en",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_EN.pdf#page=1",
+      "source_locator": "Page 1, Interests – Community Engagement",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "interest:community-engagement:fr",
+      "concept_id": "interest:community-engagement",
+      "language": "fr",
+      "category": "interests",
+      "title": "Engagements déclarés dans le CV public",
+      "content": "Bénévolat chez Oxfam Solidarité (Bruxelles, 2024 et 2026) et cours particuliers de mathématiques.",
+      "claim_type": "cv_statement",
+      "source_id": "cv:fr",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_FR.pdf#page=1",
+      "source_locator": "Page 1, Centres d’intérêt – Engagements",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "interest:hobbies:en",
+      "concept_id": "interest:hobbies",
+      "language": "en",
+      "category": "interests",
+      "title": "Hobbies declared in the public CV",
+      "content": "Guitar, self-taught piano, swimming, skiing, diving, hiking, travel (Europe and Asia).",
+      "claim_type": "cv_statement",
+      "source_id": "cv:en",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_EN.pdf#page=1",
+      "source_locator": "Page 1, Interests – Hobbies",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "interest:hobbies:fr",
+      "concept_id": "interest:hobbies",
+      "language": "fr",
+      "category": "interests",
+      "title": "Loisirs déclarés dans le CV public",
+      "content": "Guitare, piano autodidacte, natation, ski, plongée, randonnée, voyages (Europe et Asie).",
+      "claim_type": "cv_statement",
+      "source_id": "cv:fr",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_FR.pdf#page=1",
+      "source_locator": "Page 1, Centres d’intérêt – Loisirs",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "interest:professional:en",
+      "concept_id": "interest:professional",
+      "language": "en",
+      "category": "interests",
+      "title": "Interests",
+      "content": "Applied AI · research · engineering",
+      "claim_type": "statement",
+      "source_id": "portfolio:interests",
+      "source_url": "https://mipeyv.github.io/#top",
+      "source_locator": "profile.en.profile (Interests)",
+      "evidence_ids": [
+        "career-interests"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "interest:professional:fr",
+      "concept_id": "interest:professional",
+      "language": "fr",
+      "category": "interests",
+      "title": "Intérêts",
+      "content": "IA appliquée · recherche · ingénierie",
+      "claim_type": "statement",
+      "source_id": "portfolio:interests",
+      "source_url": "https://mipeyv.github.io/#top",
+      "source_locator": "profile.fr.profile (Intérêts)",
+      "evidence_ids": [
+        "career-interests"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "profile:introduction:en",
+      "concept_id": "profile:introduction",
+      "language": "en",
+      "category": "professional_profile",
+      "title": "Understand. Build. Learn.",
+      "content": "Mickaël VO · Engineering student\nAt the intersection of engineering, data science and artificial intelligence, I enjoy tackling complex problems and turning research into useful solutions.\nExpected graduation – 2027",
+      "claim_type": "statement",
+      "source_id": "portfolio:top",
+      "source_url": "https://mipeyv.github.io/#top",
+      "source_locator": "profile.en.eyebrow, introduction, profile (graduation)",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "profile:introduction:fr",
+      "concept_id": "profile:introduction",
+      "language": "fr",
+      "category": "professional_profile",
+      "title": "Comprendre. Construire. Apprendre.",
+      "content": "Mickaël VO · Élève-ingénieur\nÀ la croisée de l’ingénierie, de la data science et de l’intelligence artificielle, je m’intéresse aux problèmes complexes et à la transformation de la recherche en solutions utiles.\nDiplôme visé – 2027",
+      "claim_type": "statement",
+      "source_id": "portfolio:top",
+      "source_url": "https://mipeyv.github.io/#top",
+      "source_locator": "profile.fr.eyebrow, introduction, profile (graduation)",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "profile:languages:en",
+      "concept_id": "profile:languages",
+      "language": "en",
+      "category": "professional_profile",
+      "title": "Languages declared in the public CV",
+      "content": "French (native), English (B2 – TOEIC 930/990), Spanish (B1), Vietnamese (A2).",
+      "claim_type": "cv_statement",
+      "source_id": "cv:en",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_EN.pdf#page=1",
+      "source_locator": "Page 1, Skills – Languages",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "profile:languages:fr",
+      "concept_id": "profile:languages",
+      "language": "fr",
+      "category": "professional_profile",
+      "title": "Langues déclarées dans le CV public",
+      "content": "Français (natif), anglais (B2 – TOEIC 930/990), espagnol (B1), vietnamien (A2).",
+      "claim_type": "cv_statement",
+      "source_id": "cv:fr",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_FR.pdf#page=1",
+      "source_locator": "Page 1, Compétences – Langues",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "profile:professional-links:en",
+      "concept_id": "profile:professional-links",
+      "language": "en",
+      "category": "professional_profile",
+      "title": "Public professional links",
+      "content": "My GitHub – https://github.com/MipeyV\nLinkedIn – https://www.linkedin.com/in/micka%C3%ABl-vo/",
+      "claim_type": "reference",
+      "source_id": "portfolio:contact",
+      "source_url": "https://mipeyv.github.io/#contact",
+      "source_locator": "links.github, links.linkedIn; profile.en.github, linkedInLabel",
+      "evidence_ids": [],
+      "related_source_ids": [
+        "link:github",
+        "link:linkedin"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "profile:professional-links:fr",
+      "concept_id": "profile:professional-links",
+      "language": "fr",
+      "category": "professional_profile",
+      "title": "Liens professionnels publics",
+      "content": "Mon GitHub – https://github.com/MipeyV\nLinkedIn – https://www.linkedin.com/in/micka%C3%ABl-vo/",
+      "claim_type": "reference",
+      "source_id": "portfolio:contact",
+      "source_url": "https://mipeyv.github.io/#contact",
+      "source_locator": "links.github, links.linkedIn; profile.fr.github, linkedInLabel",
+      "evidence_ids": [],
+      "related_source_ids": [
+        "link:github",
+        "link:linkedin"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "profile:public-cv:en",
+      "concept_id": "profile:public-cv",
+      "language": "en",
+      "category": "professional_profile",
+      "title": "Download CV (EN)",
+      "content": "Approved public professional CV in English (PDF, 1 page).",
+      "claim_type": "reference",
+      "source_id": "cv:en",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_EN.pdf#page=1",
+      "source_locator": "Page 1",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "profile:public-cv:fr",
+      "concept_id": "profile:public-cv",
+      "language": "fr",
+      "category": "professional_profile",
+      "title": "Télécharger le CV (FR)",
+      "content": "CV professionnel public approuvé en français (PDF, 1 page).",
+      "claim_type": "reference",
+      "source_id": "cv:fr",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_FR.pdf#page=1",
+      "source_locator": "Page 1",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "project:fgi-deepfake:en",
+      "concept_id": "project:fgi-deepfake",
+      "language": "en",
+      "category": "public_projects",
+      "title": "FGI Deepfake Detection",
+      "content": "Academic project · Deep Learning\nReimplementation of a BMVC 2024 paper on deepfake detection through audiovisual inconsistencies, with baseline models and a modular multimodal architecture.\nTools and topics – PyTorch · Vision · Audio",
+      "claim_type": "statement",
+      "source_id": "portfolio:project:fgi-deepfake",
+      "source_url": "https://mipeyv.github.io/#fgi-deepfake",
+      "source_locator": "profile.en.projects[id=fgi-deepfake]",
+      "evidence_ids": [
+        "fgi-deepfake"
+      ],
+      "related_source_ids": [
+        "repo:fgi-deepfake"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "project:fgi-deepfake:fr",
+      "concept_id": "project:fgi-deepfake",
+      "language": "fr",
+      "category": "public_projects",
+      "title": "FGI Deepfake Detection",
+      "content": "Projet académique · Deep Learning\nRéimplémentation d’un article BMVC 2024 sur la détection de deepfakes par incohérences audio-visuelles, avec des modèles de référence et une architecture multimodale modulaire.\nOutils et domaines – PyTorch · Vision · Audio",
+      "claim_type": "statement",
+      "source_id": "portfolio:project:fgi-deepfake",
+      "source_url": "https://mipeyv.github.io/#fgi-deepfake",
+      "source_locator": "profile.fr.projects[id=fgi-deepfake]",
+      "evidence_ids": [
+        "fgi-deepfake"
+      ],
+      "related_source_ids": [
+        "repo:fgi-deepfake"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "project:financial-mdl:en",
+      "concept_id": "project:financial-mdl",
+      "language": "en",
+      "category": "public_projects",
+      "title": "Financial-MDL",
+      "content": "Applied research · Finance\nMinimum Description Length feature selection for financial volatility forecasting. A Ridge held-out experiment uses 40% fewer features for a 0.77% increase in RMSE.\nTools and topics – Python · MDL · Time series",
+      "claim_type": "statement",
+      "source_id": "portfolio:project:financial-mdl",
+      "source_url": "https://mipeyv.github.io/#financial-mdl",
+      "source_locator": "profile.en.projects[id=financial-mdl]",
+      "evidence_ids": [
+        "financial-mdl"
+      ],
+      "related_source_ids": [
+        "repo:financial-mdl"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "project:financial-mdl:fr",
+      "concept_id": "project:financial-mdl",
+      "language": "fr",
+      "category": "public_projects",
+      "title": "Financial-MDL",
+      "content": "Recherche appliquée · Finance\nSélection de variables par Minimum Description Length pour la prévision de volatilité financière. Une expérience Ridge sur jeu de test réduit le nombre de variables de 40 % avec une RMSE supérieure de 0,77 %.\nOutils et domaines – Python · MDL · Séries temporelles",
+      "claim_type": "statement",
+      "source_id": "portfolio:project:financial-mdl",
+      "source_url": "https://mipeyv.github.io/#financial-mdl",
+      "source_locator": "profile.fr.projects[id=financial-mdl]",
+      "evidence_ids": [
+        "financial-mdl"
+      ],
+      "related_source_ids": [
+        "repo:financial-mdl"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "project:notebook-to-kedro:en",
+      "concept_id": "project:notebook-to-kedro",
+      "language": "en",
+      "category": "public_projects",
+      "title": "Notebook-to-Kedro",
+      "content": "Personal project · Open source\nTool for converting a controlled subset of Jupyter notebooks into modular Kedro pipelines: analysis, planning and reviewable code generation.\nTools and topics – Python · Kedro · MLOps",
+      "claim_type": "statement",
+      "source_id": "portfolio:project:notebook-to-kedro",
+      "source_url": "https://mipeyv.github.io/#notebook-to-kedro",
+      "source_locator": "profile.en.projects[id=notebook-to-kedro]",
+      "evidence_ids": [
+        "notebook-to-kedro"
+      ],
+      "related_source_ids": [
+        "repo:notebook-to-kedro"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "project:notebook-to-kedro:fr",
+      "concept_id": "project:notebook-to-kedro",
+      "language": "fr",
+      "category": "public_projects",
+      "title": "Notebook-to-Kedro",
+      "content": "Projet personnel · Open source\nOutil pour transformer un sous-ensemble de notebooks Jupyter en pipelines Kedro modulaires : analyse, planification et génération de code révisable.\nOutils et domaines – Python · Kedro · MLOps",
+      "claim_type": "statement",
+      "source_id": "portfolio:project:notebook-to-kedro",
+      "source_url": "https://mipeyv.github.io/#notebook-to-kedro",
+      "source_locator": "profile.fr.projects[id=notebook-to-kedro]",
+      "evidence_ids": [
+        "notebook-to-kedro"
+      ],
+      "related_source_ids": [
+        "repo:notebook-to-kedro"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "project:prim:en",
+      "concept_id": "project:prim",
+      "language": "en",
+      "category": "public_projects",
+      "title": "Télécom Paris — Master’s Research and Innovation Project (PRIM)",
+      "content": "The public CV describes a 2026–2027 academic project combining mathematical modelling, optimisation and machine learning in applied artificial intelligence research.",
+      "claim_type": "cv_statement",
+      "source_id": "cv:en",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_EN.pdf#page=1",
+      "source_locator": "Page 1, Projects – Télécom Paris / PRIM",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "project:prim:fr",
+      "concept_id": "project:prim",
+      "language": "fr",
+      "category": "public_projects",
+      "title": "Télécom Paris — Projet de recherche et d’innovation de Master (PRIM)",
+      "content": "Le CV public présente un projet académique 2026–2027 associant modélisation mathématique, optimisation et apprentissage automatique, en recherche appliquée en intelligence artificielle.",
+      "claim_type": "cv_statement",
+      "source_id": "cv:fr",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_FR.pdf#page=1",
+      "source_locator": "Page 1, Projets – Télécom Paris / PRIM",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:applied-maths:en",
+      "concept_id": "skill:applied-maths",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Applied mathematics",
+      "content": "Skill declared in the public profile, under Research & methods: Applied mathematics.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.en.skills[Research & methods], Applied mathematics",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:applied-maths:fr",
+      "concept_id": "skill:applied-maths",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Mathématiques appliquées",
+      "content": "Compétence déclarée dans le profil public, rubrique Recherche & méthodes : Mathématiques appliquées.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.fr.skills[Recherche & méthodes], Mathématiques appliquées",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:azure-devops:en",
+      "concept_id": "skill:azure-devops",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Azure DevOps",
+      "content": "Skill declared in the public profile, under Engineering & MLOps: Azure DevOps.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.en.skills[Engineering & MLOps], Azure DevOps",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:azure-devops:fr",
+      "concept_id": "skill:azure-devops",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Azure DevOps",
+      "content": "Compétence déclarée dans le profil public, rubrique Ingénierie & MLOps : Azure DevOps.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.fr.skills[Ingénierie & MLOps], Azure DevOps",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:c:en",
+      "concept_id": "skill:c",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "C",
+      "content": "C is declared in the public CV, under Programming Languages.",
+      "claim_type": "declared_skill",
+      "source_id": "cv:en",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_EN.pdf#page=1",
+      "source_locator": "Page 1, Skills – Programming Languages",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:c:fr",
+      "concept_id": "skill:c",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "C",
+      "content": "C est déclaré dans le CV public, rubrique Langages de programmation.",
+      "claim_type": "declared_skill",
+      "source_id": "cv:fr",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_FR.pdf#page=1",
+      "source_locator": "Page 1, Compétences – Langages de programmation",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:catboost:en",
+      "concept_id": "skill:catboost",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "CatBoost",
+      "content": "Skill declared in the public profile, under Data & learning: CatBoost.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.en.skills[Data & learning], CatBoost",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:catboost:fr",
+      "concept_id": "skill:catboost",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "CatBoost",
+      "content": "Compétence déclarée dans le profil public, rubrique Data & apprentissage : CatBoost.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.fr.skills[Data & apprentissage], CatBoost",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:ci-cd:en",
+      "concept_id": "skill:ci-cd",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "CI/CD",
+      "content": "Skill declared in the public profile, under Engineering & MLOps: CI/CD.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.en.skills[Engineering & MLOps], CI/CD",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:ci-cd:fr",
+      "concept_id": "skill:ci-cd",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "CI/CD",
+      "content": "Compétence déclarée dans le profil public, rubrique Ingénierie & MLOps : CI/CD.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.fr.skills[Ingénierie & MLOps], CI/CD",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:cpp:en",
+      "concept_id": "skill:cpp",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "C++",
+      "content": "C++ is declared in the public CV, under Programming Languages.",
+      "claim_type": "declared_skill",
+      "source_id": "cv:en",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_EN.pdf#page=1",
+      "source_locator": "Page 1, Skills – Programming Languages",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:cpp:fr",
+      "concept_id": "skill:cpp",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "C++",
+      "content": "C++ est déclaré dans le CV public, rubrique Langages de programmation.",
+      "claim_type": "declared_skill",
+      "source_id": "cv:fr",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_FR.pdf#page=1",
+      "source_locator": "Page 1, Compétences – Langages de programmation",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:databricks:en",
+      "concept_id": "skill:databricks",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Databricks",
+      "content": "Skill declared in the public profile, under Engineering & MLOps: Databricks.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.en.skills[Engineering & MLOps], Databricks",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:databricks:fr",
+      "concept_id": "skill:databricks",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Databricks",
+      "content": "Compétence déclarée dans le profil public, rubrique Ingénierie & MLOps : Databricks.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.fr.skills[Ingénierie & MLOps], Databricks",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:experimentation:en",
+      "concept_id": "skill:experimentation",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Experimentation",
+      "content": "Skill declared in the public profile, under Research & methods: Experimentation.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.en.skills[Research & methods], Experimentation",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:experimentation:fr",
+      "concept_id": "skill:experimentation",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Expérimentation",
+      "content": "Compétence déclarée dans le profil public, rubrique Recherche & méthodes : Expérimentation.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.fr.skills[Recherche & méthodes], Expérimentation",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:git:en",
+      "concept_id": "skill:git",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Git",
+      "content": "Skill declared in the public profile, under Engineering & MLOps: Git.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.en.skills[Engineering & MLOps], Git",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:git:fr",
+      "concept_id": "skill:git",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Git",
+      "content": "Compétence déclarée dans le profil public, rubrique Ingénierie & MLOps : Git.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.fr.skills[Ingénierie & MLOps], Git",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:java:en",
+      "concept_id": "skill:java",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Java",
+      "content": "Java is declared in the public CV, under Programming Languages.",
+      "claim_type": "declared_skill",
+      "source_id": "cv:en",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_EN.pdf#page=1",
+      "source_locator": "Page 1, Skills – Programming Languages",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:java:fr",
+      "concept_id": "skill:java",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Java",
+      "content": "Java est déclaré dans le CV public, rubrique Langages de programmation.",
+      "claim_type": "declared_skill",
+      "source_id": "cv:fr",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_FR.pdf#page=1",
+      "source_locator": "Page 1, Compétences – Langages de programmation",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:kedro:en",
+      "concept_id": "skill:kedro",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Kedro",
+      "content": "Skill declared in the public profile, under Engineering & MLOps: Kedro. Related public evidence: Notebook-to-Kedro.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.en.skills[Engineering & MLOps], Kedro",
+      "evidence_ids": [
+        "notebook-to-kedro",
+        "skills"
+      ],
+      "related_source_ids": [
+        "portfolio:project:notebook-to-kedro"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:kedro:fr",
+      "concept_id": "skill:kedro",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Kedro",
+      "content": "Compétence déclarée dans le profil public, rubrique Ingénierie & MLOps : Kedro. Éléments publics associés : Notebook-to-Kedro.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.fr.skills[Ingénierie & MLOps], Kedro",
+      "evidence_ids": [
+        "notebook-to-kedro",
+        "skills"
+      ],
+      "related_source_ids": [
+        "portfolio:project:notebook-to-kedro"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:langchain:en",
+      "concept_id": "skill:langchain",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "LangChain",
+      "content": "LangChain is declared in the public CV, under AI & Data.",
+      "claim_type": "declared_skill",
+      "source_id": "cv:en",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_EN.pdf#page=1",
+      "source_locator": "Page 1, Skills – AI & Data",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:langchain:fr",
+      "concept_id": "skill:langchain",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "LangChain",
+      "content": "LangChain est déclaré dans le CV public, rubrique IA & Data.",
+      "claim_type": "declared_skill",
+      "source_id": "cv:fr",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_FR.pdf#page=1",
+      "source_locator": "Page 1, Compétences – IA & Data",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:mlflow:en",
+      "concept_id": "skill:mlflow",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "MLflow",
+      "content": "Skill declared in the public profile, under Engineering & MLOps: MLflow.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.en.skills[Engineering & MLOps], MLflow",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:mlflow:fr",
+      "concept_id": "skill:mlflow",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "MLflow",
+      "content": "Compétence déclarée dans le profil public, rubrique Ingénierie & MLOps : MLflow.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.fr.skills[Ingénierie & MLOps], MLflow",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:mlops:en",
+      "concept_id": "skill:mlops",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "ML pipeline engineering (MLOps)",
+      "content": "Documented capability in the public profile index: ML pipeline engineering (MLOps). Public evidence: Data Scientist / ML Engineer (apprenticeship) · Notebook-to-Kedro.",
+      "claim_type": "documented_capability",
+      "source_id": "portfolio:opportunities",
+      "source_url": "https://mipeyv.github.io/#opportunities",
+      "source_locator": "candidateProfile('en').capabilities[id=mlops]",
+      "evidence_ids": [
+        "applied-ml",
+        "notebook-to-kedro"
+      ],
+      "related_source_ids": [
+        "portfolio:experience:applied-ml",
+        "portfolio:project:notebook-to-kedro"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:mlops:fr",
+      "concept_id": "skill:mlops",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Industrialisation de pipelines ML (MLOps)",
+      "content": "Capacité documentée dans l’index du profil public : Industrialisation de pipelines ML (MLOps). Éléments publics : Data Scientist / ML Engineer (alternance) · Notebook-to-Kedro.",
+      "claim_type": "documented_capability",
+      "source_id": "portfolio:opportunities",
+      "source_url": "https://mipeyv.github.io/#opportunities",
+      "source_locator": "candidateProfile('fr').capabilities[id=mlops]",
+      "evidence_ids": [
+        "applied-ml",
+        "notebook-to-kedro"
+      ],
+      "related_source_ids": [
+        "portfolio:experience:applied-ml",
+        "portfolio:project:notebook-to-kedro"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:model-evaluation:en",
+      "concept_id": "skill:model-evaluation",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Model evaluation",
+      "content": "Documented capability in the public profile index: Model evaluation. Public evidence: Data Scientist / ML Engineer (apprenticeship) · Financial-MDL · FGI Deepfake Detection.",
+      "claim_type": "documented_capability",
+      "source_id": "portfolio:opportunities",
+      "source_url": "https://mipeyv.github.io/#opportunities",
+      "source_locator": "candidateProfile('en').capabilities[id=model-evaluation]",
+      "evidence_ids": [
+        "applied-ml",
+        "fgi-deepfake",
+        "financial-mdl",
+        "skills"
+      ],
+      "related_source_ids": [
+        "portfolio:experience:applied-ml",
+        "portfolio:project:fgi-deepfake",
+        "portfolio:project:financial-mdl",
+        "portfolio:skills"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:model-evaluation:fr",
+      "concept_id": "skill:model-evaluation",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Évaluation de modèles",
+      "content": "Capacité documentée dans l’index du profil public : Évaluation de modèles. Éléments publics : Data Scientist / ML Engineer (alternance) · Financial-MDL · FGI Deepfake Detection.",
+      "claim_type": "documented_capability",
+      "source_id": "portfolio:opportunities",
+      "source_url": "https://mipeyv.github.io/#opportunities",
+      "source_locator": "candidateProfile('fr').capabilities[id=model-evaluation]",
+      "evidence_ids": [
+        "applied-ml",
+        "fgi-deepfake",
+        "financial-mdl",
+        "skills"
+      ],
+      "related_source_ids": [
+        "portfolio:experience:applied-ml",
+        "portfolio:project:fgi-deepfake",
+        "portfolio:project:financial-mdl",
+        "portfolio:skills"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:multimodal:en",
+      "concept_id": "skill:multimodal",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Multimodal deep learning",
+      "content": "Documented capability in the public profile index: Multimodal deep learning. Public evidence: FGI Deepfake Detection.",
+      "claim_type": "documented_capability",
+      "source_id": "portfolio:opportunities",
+      "source_url": "https://mipeyv.github.io/#opportunities",
+      "source_locator": "candidateProfile('en').capabilities[id=deep-learning]",
+      "evidence_ids": [
+        "fgi-deepfake"
+      ],
+      "related_source_ids": [
+        "portfolio:project:fgi-deepfake"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:multimodal:fr",
+      "concept_id": "skill:multimodal",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Deep learning multimodal",
+      "content": "Capacité documentée dans l’index du profil public : Deep learning multimodal. Éléments publics : FGI Deepfake Detection.",
+      "claim_type": "documented_capability",
+      "source_id": "portfolio:opportunities",
+      "source_url": "https://mipeyv.github.io/#opportunities",
+      "source_locator": "candidateProfile('fr').capabilities[id=deep-learning]",
+      "evidence_ids": [
+        "fgi-deepfake"
+      ],
+      "related_source_ids": [
+        "portfolio:project:fgi-deepfake"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:numpy:en",
+      "concept_id": "skill:numpy",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "NumPy",
+      "content": "NumPy is declared in the public CV, under Data Engineering & MLOps.",
+      "claim_type": "declared_skill",
+      "source_id": "cv:en",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_EN.pdf#page=1",
+      "source_locator": "Page 1, Skills – Data Engineering & MLOps",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:numpy:fr",
+      "concept_id": "skill:numpy",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "NumPy",
+      "content": "NumPy est déclaré dans le CV public, rubrique Data Engineering & MLOps.",
+      "claim_type": "declared_skill",
+      "source_id": "cv:fr",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_FR.pdf#page=1",
+      "source_locator": "Page 1, Compétences – Data Engineering & MLOps",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:ollama:en",
+      "concept_id": "skill:ollama",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Ollama",
+      "content": "Ollama is declared in the public CV, under AI & Data.",
+      "claim_type": "declared_skill",
+      "source_id": "cv:en",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_EN.pdf#page=1",
+      "source_locator": "Page 1, Skills – AI & Data",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:ollama:fr",
+      "concept_id": "skill:ollama",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Ollama",
+      "content": "Ollama est déclaré dans le CV public, rubrique IA & Data.",
+      "claim_type": "declared_skill",
+      "source_id": "cv:fr",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_FR.pdf#page=1",
+      "source_locator": "Page 1, Compétences – IA & Data",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:opencv:en",
+      "concept_id": "skill:opencv",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "OpenCV",
+      "content": "OpenCV is declared in the public CV, under AI & Data.",
+      "claim_type": "declared_skill",
+      "source_id": "cv:en",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_EN.pdf#page=1",
+      "source_locator": "Page 1, Skills – AI & Data",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:opencv:fr",
+      "concept_id": "skill:opencv",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "OpenCV",
+      "content": "OpenCV est déclaré dans le CV public, rubrique IA & Data.",
+      "claim_type": "declared_skill",
+      "source_id": "cv:fr",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_FR.pdf#page=1",
+      "source_locator": "Page 1, Compétences – IA & Data",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:optimization:en",
+      "concept_id": "skill:optimization",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Optimisation",
+      "content": "Skill declared in the public profile, under Data & learning: Optimisation.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.en.skills[Data & learning], Optimisation",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:optimization:fr",
+      "concept_id": "skill:optimization",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Optimisation",
+      "content": "Compétence déclarée dans le profil public, rubrique Data & apprentissage : Optimisation.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.fr.skills[Data & apprentissage], Optimisation",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:optuna:en",
+      "concept_id": "skill:optuna",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Optuna",
+      "content": "Optuna is declared in the public CV, under AI & Data.",
+      "claim_type": "declared_skill",
+      "source_id": "cv:en",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_EN.pdf#page=1",
+      "source_locator": "Page 1, Skills – AI & Data",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:optuna:fr",
+      "concept_id": "skill:optuna",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Optuna",
+      "content": "Optuna est déclaré dans le CV public, rubrique IA & Data.",
+      "claim_type": "declared_skill",
+      "source_id": "cv:fr",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_FR.pdf#page=1",
+      "source_locator": "Page 1, Compétences – IA & Data",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:pandas:en",
+      "concept_id": "skill:pandas",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "pandas",
+      "content": "pandas is declared in the public CV, under Data Engineering & MLOps.",
+      "claim_type": "declared_skill",
+      "source_id": "cv:en",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_EN.pdf#page=1",
+      "source_locator": "Page 1, Skills – Data Engineering & MLOps",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:pandas:fr",
+      "concept_id": "skill:pandas",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "pandas",
+      "content": "pandas est déclaré dans le CV public, rubrique Data Engineering & MLOps.",
+      "claim_type": "declared_skill",
+      "source_id": "cv:fr",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_FR.pdf#page=1",
+      "source_locator": "Page 1, Compétences – Data Engineering & MLOps",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:predictive-modelling:en",
+      "concept_id": "skill:predictive-modelling",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Predictive modelling",
+      "content": "Documented capability in the public profile index: Predictive modelling. Public evidence: Data Scientist / ML Engineer (apprenticeship) · Financial-MDL.",
+      "claim_type": "documented_capability",
+      "source_id": "portfolio:opportunities",
+      "source_url": "https://mipeyv.github.io/#opportunities",
+      "source_locator": "candidateProfile('en').capabilities[id=predictive-modelling]",
+      "evidence_ids": [
+        "applied-ml",
+        "financial-mdl"
+      ],
+      "related_source_ids": [
+        "portfolio:experience:applied-ml",
+        "portfolio:project:financial-mdl"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:predictive-modelling:fr",
+      "concept_id": "skill:predictive-modelling",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Modélisation prédictive",
+      "content": "Capacité documentée dans l’index du profil public : Modélisation prédictive. Éléments publics : Data Scientist / ML Engineer (alternance) · Financial-MDL.",
+      "claim_type": "documented_capability",
+      "source_id": "portfolio:opportunities",
+      "source_url": "https://mipeyv.github.io/#opportunities",
+      "source_locator": "candidateProfile('fr').capabilities[id=predictive-modelling]",
+      "evidence_ids": [
+        "applied-ml",
+        "financial-mdl"
+      ],
+      "related_source_ids": [
+        "portfolio:experience:applied-ml",
+        "portfolio:project:financial-mdl"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:problem-solving:en",
+      "concept_id": "skill:problem-solving",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Problem-solving",
+      "content": "Skill declared in the public profile, under Research & methods: Problem-solving.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.en.skills[Research & methods], Problem-solving",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:problem-solving:fr",
+      "concept_id": "skill:problem-solving",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Résolution de problèmes",
+      "content": "Compétence déclarée dans le profil public, rubrique Recherche & méthodes : Résolution de problèmes.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.fr.skills[Recherche & méthodes], Résolution de problèmes",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:pyspark:en",
+      "concept_id": "skill:pyspark",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "PySpark",
+      "content": "Skill declared in the public profile, under Engineering & MLOps: PySpark.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.en.skills[Engineering & MLOps], PySpark",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:pyspark:fr",
+      "concept_id": "skill:pyspark",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "PySpark",
+      "content": "Compétence déclarée dans le profil public, rubrique Ingénierie & MLOps : PySpark.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.fr.skills[Ingénierie & MLOps], PySpark",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:pytest:en",
+      "concept_id": "skill:pytest",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "pytest",
+      "content": "Skill declared in the public profile, under Engineering & MLOps: pytest.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.en.skills[Engineering & MLOps], pytest",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:pytest:fr",
+      "concept_id": "skill:pytest",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "pytest",
+      "content": "Compétence déclarée dans le profil public, rubrique Ingénierie & MLOps : pytest.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.fr.skills[Ingénierie & MLOps], pytest",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:python:en",
+      "concept_id": "skill:python",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Python",
+      "content": "Skill declared in the public profile, under Data & learning: Python. Related public evidence: Financial-MDL · Notebook-to-Kedro.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.en.skills[Data & learning], Python",
+      "evidence_ids": [
+        "financial-mdl",
+        "notebook-to-kedro",
+        "skills"
+      ],
+      "related_source_ids": [
+        "portfolio:project:financial-mdl",
+        "portfolio:project:notebook-to-kedro"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:python:fr",
+      "concept_id": "skill:python",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Python",
+      "content": "Compétence déclarée dans le profil public, rubrique Data & apprentissage : Python. Éléments publics associés : Financial-MDL · Notebook-to-Kedro.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.fr.skills[Data & apprentissage], Python",
+      "evidence_ids": [
+        "financial-mdl",
+        "notebook-to-kedro",
+        "skills"
+      ],
+      "related_source_ids": [
+        "portfolio:project:financial-mdl",
+        "portfolio:project:notebook-to-kedro"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:pytorch:en",
+      "concept_id": "skill:pytorch",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "PyTorch",
+      "content": "Skill declared in the public profile, under Data & learning: PyTorch. Related public evidence: FGI Deepfake Detection.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.en.skills[Data & learning], PyTorch",
+      "evidence_ids": [
+        "fgi-deepfake",
+        "skills"
+      ],
+      "related_source_ids": [
+        "portfolio:project:fgi-deepfake"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:pytorch:fr",
+      "concept_id": "skill:pytorch",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "PyTorch",
+      "content": "Compétence déclarée dans le profil public, rubrique Data & apprentissage : PyTorch. Éléments publics associés : FGI Deepfake Detection.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.fr.skills[Data & apprentissage], PyTorch",
+      "evidence_ids": [
+        "fgi-deepfake",
+        "skills"
+      ],
+      "related_source_ids": [
+        "portfolio:project:fgi-deepfake"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:scikit-learn:en",
+      "concept_id": "skill:scikit-learn",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "scikit-learn",
+      "content": "Skill declared in the public profile, under Data & learning: scikit-learn.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.en.skills[Data & learning], scikit-learn",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:scikit-learn:fr",
+      "concept_id": "skill:scikit-learn",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "scikit-learn",
+      "content": "Compétence déclarée dans le profil public, rubrique Data & apprentissage : scikit-learn.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.fr.skills[Data & apprentissage], scikit-learn",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:sql:en",
+      "concept_id": "skill:sql",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "SQL",
+      "content": "Skill declared in the public profile, under Data & learning: SQL.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.en.skills[Data & learning], SQL",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:sql:fr",
+      "concept_id": "skill:sql",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "SQL",
+      "content": "Compétence déclarée dans le profil public, rubrique Data & apprentissage : SQL.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.fr.skills[Data & apprentissage], SQL",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:statistics:en",
+      "concept_id": "skill:statistics",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "Statistics",
+      "content": "Skill declared in the public profile, under Data & learning: Statistics.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.en.skills[Data & learning], Statistics",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:statistics:fr",
+      "concept_id": "skill:statistics",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "Statistiques",
+      "content": "Compétence déclarée dans le profil public, rubrique Data & apprentissage : Statistiques.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.fr.skills[Data & apprentissage], Statistiques",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:tensorflow:en",
+      "concept_id": "skill:tensorflow",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "TensorFlow",
+      "content": "Skill declared in the public profile, under Data & learning: TensorFlow.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.en.skills[Data & learning], TensorFlow",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:tensorflow:fr",
+      "concept_id": "skill:tensorflow",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "TensorFlow",
+      "content": "Compétence déclarée dans le profil public, rubrique Data & apprentissage : TensorFlow.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.fr.skills[Data & apprentissage], TensorFlow",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:typescript:en",
+      "concept_id": "skill:typescript",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "TypeScript",
+      "content": "TypeScript is declared in the public CV, under Programming Languages.",
+      "claim_type": "declared_skill",
+      "source_id": "cv:en",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_EN.pdf#page=1",
+      "source_locator": "Page 1, Skills – Programming Languages",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:typescript:fr",
+      "concept_id": "skill:typescript",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "TypeScript",
+      "content": "TypeScript est déclaré dans le CV public, rubrique Langages de programmation.",
+      "claim_type": "declared_skill",
+      "source_id": "cv:fr",
+      "source_url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_FR.pdf#page=1",
+      "source_locator": "Page 1, Compétences – Langages de programmation",
+      "evidence_ids": [],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:xgboost:en",
+      "concept_id": "skill:xgboost",
+      "language": "en",
+      "category": "technical_skills",
+      "title": "XGBoost",
+      "content": "Skill declared in the public profile, under Data & learning: XGBoost.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.en.skills[Data & learning], XGBoost",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "skill:xgboost:fr",
+      "concept_id": "skill:xgboost",
+      "language": "fr",
+      "category": "technical_skills",
+      "title": "XGBoost",
+      "content": "Compétence déclarée dans le profil public, rubrique Data & apprentissage : XGBoost.",
+      "claim_type": "declared_skill",
+      "source_id": "portfolio:skills",
+      "source_url": "https://mipeyv.github.io/#skills",
+      "source_locator": "profile.fr.skills[Data & apprentissage], XGBoost",
+      "evidence_ids": [
+        "skills"
+      ],
+      "related_source_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "transferable:applied-maths:en",
+      "concept_id": "transferable:applied-maths",
+      "language": "en",
+      "category": "transferable_skills",
+      "title": "Applied mathematics and optimisation",
+      "content": "Transferable capability identified in the public index: Applied mathematics and optimisation. Related evidence: Engineering degree — Artificial Intelligence & Data Science · ATS preparatory programme · Financial-MDL.",
+      "claim_type": "transferable_capability",
+      "source_id": "portfolio:opportunities",
+      "source_url": "https://mipeyv.github.io/#opportunities",
+      "source_locator": "candidateProfile('en').capabilities[id=applied-maths]",
+      "evidence_ids": [
+        "ats",
+        "engineering-degree",
+        "financial-mdl"
+      ],
+      "related_source_ids": [
+        "portfolio:education:ats",
+        "portfolio:education:engineering-degree",
+        "portfolio:project:financial-mdl"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "transferable:applied-maths:fr",
+      "concept_id": "transferable:applied-maths",
+      "language": "fr",
+      "category": "transferable_skills",
+      "title": "Mathématiques appliquées et optimisation",
+      "content": "Capacité transférable identifiée dans l’index public : Mathématiques appliquées et optimisation. Éléments connexes : Cycle ingénieur — Intelligence artificielle & Data Science · Classe préparatoire ATS · Financial-MDL.",
+      "claim_type": "transferable_capability",
+      "source_id": "portfolio:opportunities",
+      "source_url": "https://mipeyv.github.io/#opportunities",
+      "source_locator": "candidateProfile('fr').capabilities[id=applied-maths]",
+      "evidence_ids": [
+        "ats",
+        "engineering-degree",
+        "financial-mdl"
+      ],
+      "related_source_ids": [
+        "portfolio:education:ats",
+        "portfolio:education:engineering-degree",
+        "portfolio:project:financial-mdl"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "transferable:experimentation:en",
+      "concept_id": "transferable:experimentation",
+      "language": "en",
+      "category": "transferable_skills",
+      "title": "Experimental methodology",
+      "content": "Transferable capability identified in the public index: Experimental methodology. Related evidence: Financial-MDL · FGI Deepfake Detection.",
+      "claim_type": "transferable_capability",
+      "source_id": "portfolio:opportunities",
+      "source_url": "https://mipeyv.github.io/#opportunities",
+      "source_locator": "candidateProfile('en').capabilities[id=experimentation]",
+      "evidence_ids": [
+        "fgi-deepfake",
+        "financial-mdl"
+      ],
+      "related_source_ids": [
+        "portfolio:project:fgi-deepfake",
+        "portfolio:project:financial-mdl"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "transferable:experimentation:fr",
+      "concept_id": "transferable:experimentation",
+      "language": "fr",
+      "category": "transferable_skills",
+      "title": "Démarche expérimentale",
+      "content": "Capacité transférable identifiée dans l’index public : Démarche expérimentale. Éléments connexes : Financial-MDL · FGI Deepfake Detection.",
+      "claim_type": "transferable_capability",
+      "source_id": "portfolio:opportunities",
+      "source_url": "https://mipeyv.github.io/#opportunities",
+      "source_locator": "candidateProfile('fr').capabilities[id=experimentation]",
+      "evidence_ids": [
+        "fgi-deepfake",
+        "financial-mdl"
+      ],
+      "related_source_ids": [
+        "portfolio:project:fgi-deepfake",
+        "portfolio:project:financial-mdl"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "transferable:practical-problem-solving:en",
+      "concept_id": "transferable:practical-problem-solving",
+      "language": "en",
+      "category": "transferable_skills",
+      "title": "Practical problem-solving",
+      "content": "Transferable capability identified in the public index: Practical problem-solving. Related evidence: University diploma in Civil Engineering (DUT) · Assistant site manager (internship) · Construction worker (internship).",
+      "claim_type": "transferable_capability",
+      "source_id": "portfolio:opportunities",
+      "source_url": "https://mipeyv.github.io/#opportunities",
+      "source_locator": "candidateProfile('en').capabilities[id=practical-problem-solving]",
+      "evidence_ids": [
+        "civil-engineering",
+        "site-management",
+        "site-work"
+      ],
+      "related_source_ids": [
+        "portfolio:education:civil-engineering",
+        "portfolio:experience:site-management",
+        "portfolio:experience:site-work"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "transferable:practical-problem-solving:fr",
+      "concept_id": "transferable:practical-problem-solving",
+      "language": "fr",
+      "category": "transferable_skills",
+      "title": "Résolution de problèmes concrets",
+      "content": "Capacité transférable identifiée dans l’index public : Résolution de problèmes concrets. Éléments connexes : DUT Génie civil · Assistant conducteur de travaux (stage) · Ouvrier du bâtiment (stage).",
+      "claim_type": "transferable_capability",
+      "source_id": "portfolio:opportunities",
+      "source_url": "https://mipeyv.github.io/#opportunities",
+      "source_locator": "candidateProfile('fr').capabilities[id=practical-problem-solving]",
+      "evidence_ids": [
+        "civil-engineering",
+        "site-management",
+        "site-work"
+      ],
+      "related_source_ids": [
+        "portfolio:education:civil-engineering",
+        "portfolio:experience:site-management",
+        "portfolio:experience:site-work"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    }
+  ]
+}

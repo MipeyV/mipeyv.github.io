@@ -1,0 +1,252 @@
+{
+  "version": "1.0.0",
+  "source_revision": "ac290970bfa1e78eb028800c41ff412d8dff22f2",
+  "sources": [
+    {
+      "id": "cv:en",
+      "url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_EN.pdf#page=1",
+      "kind": "public_cv",
+      "language": "en",
+      "provenance": "src/profile.ts — links.cv.en; public/cv/Mickael_Vo_CV_Public_EN.pdf; reviewed visible page 1",
+      "evidence_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0",
+      "sha256": "ef8c17d6ab1034c341f00611f34d1743e4eedf9943352f42475ec387b68d3c22"
+    },
+    {
+      "id": "cv:fr",
+      "url": "https://mipeyv.github.io/cv/Mickael_Vo_CV_Public_FR.pdf#page=1",
+      "kind": "public_cv",
+      "language": "fr",
+      "provenance": "src/profile.ts — links.cv.fr; public/cv/Mickael_Vo_CV_Public_FR.pdf; reviewed visible page 1",
+      "evidence_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0",
+      "sha256": "ef7a4312d49760a76c973ceb86801d19ceba242109b1ecebe58a5c02750b1a63"
+    },
+    {
+      "id": "link:github",
+      "url": "https://github.com/MipeyV",
+      "kind": "approved_link",
+      "language": "both",
+      "provenance": "src/profile.ts — links.github",
+      "evidence_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "link:linkedin",
+      "url": "https://www.linkedin.com/in/micka%C3%ABl-vo/",
+      "kind": "approved_link",
+      "language": "both",
+      "provenance": "src/profile.ts — links.linkedIn",
+      "evidence_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "portfolio:about",
+      "url": "https://mipeyv.github.io/#about",
+      "kind": "portfolio",
+      "language": "both",
+      "provenance": "src/profile.ts — profile[language].aboutTitle, about",
+      "evidence_ids": [
+        "aspirations"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "portfolio:contact",
+      "url": "https://mipeyv.github.io/#contact",
+      "kind": "portfolio",
+      "language": "both",
+      "provenance": "src/profile.ts — profile[language].contactTitle, contactText, links",
+      "evidence_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "portfolio:education:ats",
+      "url": "https://mipeyv.github.io/#ats",
+      "kind": "portfolio",
+      "language": "both",
+      "provenance": "src/profile.ts — profile[language].education, id=ats",
+      "evidence_ids": [
+        "ats"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "portfolio:education:civil-engineering",
+      "url": "https://mipeyv.github.io/#civil-engineering",
+      "kind": "portfolio",
+      "language": "both",
+      "provenance": "src/profile.ts — profile[language].education, id=civil-engineering",
+      "evidence_ids": [
+        "civil-engineering"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "portfolio:education:engineering-degree",
+      "url": "https://mipeyv.github.io/#engineering-degree",
+      "kind": "portfolio",
+      "language": "both",
+      "provenance": "src/profile.ts — profile[language].education, id=engineering-degree",
+      "evidence_ids": [
+        "engineering-degree"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "portfolio:experience:applied-ml",
+      "url": "https://mipeyv.github.io/#applied-ml",
+      "kind": "portfolio",
+      "language": "both",
+      "provenance": "src/profile.ts — profile[language].experience, id=applied-ml",
+      "evidence_ids": [
+        "applied-ml"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "portfolio:experience:site-management",
+      "url": "https://mipeyv.github.io/#site-management",
+      "kind": "portfolio",
+      "language": "both",
+      "provenance": "src/profile.ts — profile[language].experience, id=site-management",
+      "evidence_ids": [
+        "site-management"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "portfolio:experience:site-work",
+      "url": "https://mipeyv.github.io/#site-work",
+      "kind": "portfolio",
+      "language": "both",
+      "provenance": "src/profile.ts — profile[language].experience, id=site-work",
+      "evidence_ids": [
+        "site-work"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "portfolio:interests",
+      "url": "https://mipeyv.github.io/#top",
+      "kind": "portfolio",
+      "language": "both",
+      "provenance": "src/profile.ts — profile[language].profile, Intérêts / Interests",
+      "evidence_ids": [
+        "career-interests"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "portfolio:opportunities",
+      "url": "https://mipeyv.github.io/#opportunities",
+      "kind": "portfolio",
+      "language": "both",
+      "provenance": "src/candidateProfile.ts — approved public capability index and sourceIds",
+      "evidence_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "portfolio:project:fgi-deepfake",
+      "url": "https://mipeyv.github.io/#fgi-deepfake",
+      "kind": "portfolio",
+      "language": "both",
+      "provenance": "src/profile.ts — profile[language].projects, id=fgi-deepfake",
+      "evidence_ids": [
+        "fgi-deepfake"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "portfolio:project:financial-mdl",
+      "url": "https://mipeyv.github.io/#financial-mdl",
+      "kind": "portfolio",
+      "language": "both",
+      "provenance": "src/profile.ts — profile[language].projects, id=financial-mdl",
+      "evidence_ids": [
+        "financial-mdl"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "portfolio:project:notebook-to-kedro",
+      "url": "https://mipeyv.github.io/#notebook-to-kedro",
+      "kind": "portfolio",
+      "language": "both",
+      "provenance": "src/profile.ts — profile[language].projects, id=notebook-to-kedro",
+      "evidence_ids": [
+        "notebook-to-kedro"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "portfolio:skills",
+      "url": "https://mipeyv.github.io/#skills",
+      "kind": "portfolio",
+      "language": "both",
+      "provenance": "src/profile.ts — profile[language].skills",
+      "evidence_ids": [
+        "skills"
+      ],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "portfolio:top",
+      "url": "https://mipeyv.github.io/#top",
+      "kind": "portfolio",
+      "language": "both",
+      "provenance": "src/profile.ts — profile[language].eyebrow, headline, introduction, profile",
+      "evidence_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "repo:fgi-deepfake",
+      "url": "https://github.com/MipeyV/fgi-deepfake-detection-pytorch",
+      "kind": "approved_link",
+      "language": "both",
+      "provenance": "src/profile.ts — profile[language].projects, id=fgi-deepfake, url",
+      "evidence_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "repo:financial-mdl",
+      "url": "https://github.com/MipeyV/financial-mdl",
+      "kind": "approved_link",
+      "language": "both",
+      "provenance": "src/profile.ts — profile[language].projects, id=financial-mdl, url",
+      "evidence_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    },
+    {
+      "id": "repo:notebook-to-kedro",
+      "url": "https://github.com/MipeyV/notebook-to-kedro",
+      "kind": "approved_link",
+      "language": "both",
+      "provenance": "src/profile.ts — profile[language].projects, id=notebook-to-kedro, url",
+      "evidence_ids": [],
+      "publication_status": "approved_public",
+      "version": "1.0.0"
+    }
+  ]
+}

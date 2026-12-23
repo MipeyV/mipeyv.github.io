@@ -1,3 +1,4 @@
+import { track } from './analytics'
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import type { Language } from './profile'
@@ -87,6 +88,11 @@ export default function OpportunityIntake({ language }: { language: Language }) 
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<ImportErrorCode | null>(null)
   const controller = useRef<AbortController | null>(null)
+  const started = useRef(false)
+  function startMatching() {
+    if (!started.current) track('matching_open')
+    started.current = true
+  }
   const fileInput = useRef<HTMLInputElement | null>(null)
   useEffect(() => () => controller.current?.abort(), [])
 
@@ -94,6 +100,7 @@ export default function OpportunityIntake({ language }: { language: Language }) 
     const file = event.target.files?.[0]
     event.target.value = ''
     if (!file) return
+    startMatching()
     controller.current?.abort()
     const active = new AbortController()
     controller.current = active
@@ -134,7 +141,7 @@ export default function OpportunityIntake({ language }: { language: Language }) 
             <div className="offer-upload">
               <strong>{copy.import}</strong>
               <span>{copy.formats}</span>
-              <button type="button" className="btn primary offer-picker" onClick={() => fileInput.current?.click()} aria-describedby="offer-privacy">{copy.choose}</button>
+              <button type="button" className="btn primary offer-picker" onClick={() => { startMatching(); fileInput.current?.click() }} aria-describedby="offer-privacy">{copy.choose}</button>
               <input ref={fileInput} id="offer-file" type="file" accept=".pdf,.txt,application/pdf,text/plain" onChange={importFile} aria-label={copy.choose} hidden />
             </div>
             <p id="offer-privacy" className="offer-privacy">{copy.privacy}</p>
@@ -143,6 +150,7 @@ export default function OpportunityIntake({ language }: { language: Language }) 
               <span aria-live="polite">{text.length.toLocaleString(language === 'fr' ? 'fr-FR' : 'en-US')} {copy.chars}</span>
             </div>
             <textarea id="offer-text" value={text} onChange={event => {
+              startMatching()
               if (event.target.value.length > MAX_TEXT_LENGTH) { setError('length'); return }
               setText(event.target.value)
               setError(null)

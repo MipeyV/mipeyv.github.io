@@ -12,7 +12,7 @@ Target: [mipeyv.github.io](https://mipeyv.github.io).
 | P2 — Reverse recruitment | Local PDF/text intake (PDF.js), explainable multi-dimensional matching, acquired/transferable/developing skills, aspirations and learning potential. |
 | P3 — Applied AI | Structured knowledge base, semantic retrieval, sourced RAG; compare browser inference, self-hosted Qwen and remote APIs on quality, latency and cost. |
 
-P1 uses React, TypeScript, Vite and Vitest. P2 adds browser-local PDF.js text extraction. No server, analytics or model calls; evaluate FastAPI only if needed in P3.
+P1 uses React, TypeScript, Vite and Vitest. P2 adds browser-local PDF.js text extraction. No application backend or remote model calls. P3.6 adds separately gated third-party contact and optional counters. See the [activation checklist](#p36--contact-and-optional-statistics).
 
 ## Run locally
 
@@ -42,7 +42,7 @@ Small focused PRs, essential tests, content/privacy review before publishing. Us
 
 ### P2.1 / P2.2 — public profile and local offer intake
 
-The public comparison profile (`src/candidateProfile.ts`) indexes the approved portfolio evidence, declared skills, transferable capabilities and broad aspirations. No health data, private documents, personal contact details or automated hiring decision is included. Capability labels are not numerical proficiency ratings; development targets remain unassigned.
+The public comparison profile (`src/candidateProfile.ts`) indexes the approved portfolio evidence, declared skills, transferable capabilities and broad aspirations. No health data, private documents, personal contact details or automated hiring decision is included in the comparison profile. Capability labels are not numerical proficiency ratings; development targets remain unassigned.
 
 The Opportunities section accepts pasted text, UTF-8 TXT files and PDFs with extractable text. PDF.js and its worker are served by the site; document bytes and extracted text are processed in the browser, held in memory only, and can be cleared. Limits: 10 MiB/file, 30 PDF pages, 100,000 text characters. Scanned/partly scanned, encrypted and unreadable PDFs receive an explicit error. No OCR, backend or LLM. Review the extracted text because PDF reading order can differ from layout.
 
@@ -124,3 +124,30 @@ The isolated [P3.3 experiment](experiments/p33/README.md) runs one pinned Qwen2.
 ### P3.5.A/B — Human Knowledge Base and Recruiter Experience
 
 The deterministic assistant now offers a bilingual welcome and optional professional LinkedIn contact, sourced owner-approved third-person answers, exact original testimony passages and contextual follow-up questions. The separately versioned extension includes 11 approved editorial testimonies, 47 bilingual concepts and 94 new records. The historical catalogue and matching remain intact. Couple and visual-impairment testimonies are delivered only on explicitly relevant conversational questions; editorial scoping is not technical access control, and the sources and bundle remain public. Conversations are local and transient. See the [P3.5 report and benchmark](experiments/p35/README.md) and [backlog](BACKLOG.md).
+
+### P3.6 — Contact and optional statistics
+
+The [study](experiments/p36-study/README.md) compares alternatives. Two public identifiers in [serviceConfig.ts](src/serviceConfig.ts) control the integrations independently. Empty values disable each service. Only LinkedIn is available for contact until the form qualifies. The assistant and matching still process all content locally. Hosting and external services see network metadata including IP addresses. Never place a destination email, API key, personal message or credential in source, screenshots, build variables or tickets.
+
+**Form.taxi.** Use the [Free plan](https://form.taxi/en/plans) with one private verified notification recipient, email forwarding only, no attachments or autoresponse. Set retention to 30 days **before** testing (365 by default), remove test records and purge mailbox copies separately. Under Setup → [Spam Shield](https://docs.form.taxi/en/spam-protection), enable filtering and allow only mipeyv.github.io. This check can be skipped if no host is sent. Test origin-only referrers. Check archive and export access signed out. Confirm the [processor agreement and metadata](https://form.taxi/en/privacy), including IP, browser, origin, time and approximate location, German hosting and EU email via Mailjet. Confirm the owner's legitimate-interest assessment and deletion schedule.
+
+Only the public segment after /s/ in the [submission URL](https://docs.form.taxi/en/javascript) belongs in formCode. Test in an unpublished local build with the approved destination and one synthetic submission. Verify HTTP 200 and JSON success strictly true, email arrival, archive and spam folder. Record a redacted acknowledgment separately. Acceptance does not prove delivery. No silent retries. Check usage monthly and before any real test. At 30/40, check frequently and suspend before exhaustion. Excess submissions can still be accepted and stored but inaccessible without payment. A browser cannot infer remaining quota from a successful response. Keep LinkedIn and never upgrade automatically.
+
+**GoatCounter.** Use only the public subdomain label in counterSite. [Donation-supported hosting](https://www.goatcounter.com/) is free for reasonable public use without a stated fixed allowance. Require owner-only dashboard, no public sharing, signed-out access checks, no API tokens in the app. In Settings → Data collection turn off [sessions](https://www.goatcounter.com/help/sessions), individual pageviews, locations, languages, screen widths, browsers and operating systems. Verify these switches and remaining mandatory processing in the account. The service still sees HTTP headers, IP and request time. [Provider policy](https://www.goatcounter.com/help/privacy) describes operation from Ireland, Hetzner storage in Germany and Finland, account deletion and up to 30 days of residual backups. Confirm contractual terms, current processors and ability to delete aggregates on the agreed schedule (target 90 days). Document the verified period in the visitor notice before enabling. Keep disabled if any requirement cannot be established.
+
+No exemption is assumed under [CNIL audience guidelines](https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience). Choice is optional per page load, with equal accept and decline actions and withdrawal at the top. No pre-consent queue or persistent identifier. The [standard script](https://github.com/arp242/goatcounter/blob/master/public/count.js) can send URL query and screen width. We load no third-party script. The isolated counter uses only fixed path/event names, the FR/EN CV variant and the no-session flag. Check actual provider compatibility and dashboard counts with synthetic traffic before enabling. No referrer, cross-service identifier, submitted value, topic, URL parameter, file content or matching result is included. Accepted requests count provider acknowledgments only. Statistics do not establish identities, recruiter status, document reading or delivery. Rights requests go to the portfolio owner via Contact.
+
+**Release and shutdown.** Qualify each provider separately with the other code empty. Use a private local build, check no requests before opt-in or after withdrawal, and validate redacted evidence before a focused PR. After CI and squash, check Pages with each qualified service alone and then together. Do not send repeated test messages. To stop one integration, clear its code alone in serviceConfig.ts, rebuild and redeploy via PR. Verify on a fresh page with the Network panel. For urgent revocation also suspend the form or counter at the provider since old tabs and cached builds can remain active. No account or provider switch is operated by this repository.
+
+**Local verification** (Node 24, from root)
+
+```sh
+npm ci
+npm test
+npm run build
+npm ci --prefix experiments/p24 --ignore-scripts
+experiments/p24/node_modules/.bin/playwright install chromium
+node experiments/p36/check.mjs
+```
+
+[Browser checks](experiments/p36/check.mjs) use in-memory builds, intercepted requests and synthetic markers. Eight combinations cover both languages, desktop/mobile, both switches on/off independently, consent, refusal, withdrawal, contact without consent, duplicate submission, offline, 429, 503, rejected and accepted JSON, matching with TXT and PDF, assistant, links and browser storage. The checks expect 0, 8 or 9 allowed events per scenario and no form markers in counters. They cannot verify a provider account, real reception, quotas or signed-out dashboard access.

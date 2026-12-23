@@ -1,3 +1,4 @@
+import { track } from './analytics'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
 import type { Evidence } from './candidateProfile'
@@ -230,7 +231,12 @@ export default function OpportunityMatching({ text, language, busy, simulation, 
   const results=useMemo(()=>analyzed&&rows?analyzeOffer(text,rows,language,dashboardMatchingCatalog):null,[analyzed,rows,text,language])
   const matrix=useMemo(()=>buildSkillsMatrix(language),[language])
   const comparisons=useMemo(()=>results?.matches.map(match=>compareSkill(match,matrix,language,simulation))??[],[results,matrix,language,simulation])
-  useEffect(()=>{if(analyzed)resultsHeading.current?.focus()},[analyzed])
+  useEffect(()=>{
+    if (analyzed && resultsHeading.current) {
+      resultsHeading.current.focus()
+      track('matching_completed')
+    }
+  },[analyzed])
   const sortedSkills=useMemo(()=>[...dashboardSkillRules].sort((a,b)=>a.label[language].localeCompare(b.label[language],language)),[language])
   const visible=comparisons.filter(item=>(priorityFilter==='all'||item.match.requirement.priority===priorityFilter)&&(domainFilter==='all'||item.skill.domain===domainFilter)&&(statusFilter==='all'||item.match.status===statusFilter)).sort((a,b)=>{
     const rank=(item:typeof a)=>priorities.indexOf(item.match.requirement.priority)

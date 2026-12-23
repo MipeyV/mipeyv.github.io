@@ -31,6 +31,9 @@ def verify(folder, entries):
 
 
 def weights(size):
+    if size == "medium":
+        medium = json.loads((ROOT / "review/medium.json").read_text())
+        return verify(CACHE / "portfolio-p442/models", medium["files"])
     key, folder = {
         "small": ("referenceModel", "portfolio-p33"),
         "large": ("largerModel", "portfolio-p34"),

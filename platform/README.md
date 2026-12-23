@@ -2,6 +2,8 @@
 
 Branche de revue issue de P4.0 (`5df0de0`). Ouvrir [le portfolio local](http://127.0.0.1:8765/). Le build public reste séparé. La PR #19 reste en attente d’évaluation humaine indépendante.
 
+Pour P4.4.1 et P4.4.2, consulter [la revue locale, la comparaison et les réserves](review/README.md) et [les mesures](review/METRICS.md). Les documents P4.1 à P4.4 sont conservés comme référence historique.
+
 ## Démarrer dans WSL2
 
 Depuis la racine du dépôt, avec Node 24, Python 3.12 et venv, OpenSSL, curl, Docker Compose et Tesseract avec les langues fra et eng disponibles.
@@ -12,12 +14,12 @@ Depuis la racine du dépôt, avec Node 24, Python 3.12 et venv, OpenSSL, curl, D
 ./platform/run.sh stop
 ```
 
-Le script installe les dépendances manquantes, compile le front et le moteur, démarre PostgreSQL 16, puis llama.cpp et FastAPI. Les installations initiales peuvent nécessiter le réseau. Le fonctionnement courant utilise la boucle locale. Le script détecte également les outils des expériences précédentes dans le cache WSL. Pour changer de configuration, arrêter l’application, copier `platform/.env.example` dans `platform/.env`, modifier les valeurs puis redémarrer.
+Le script installe les dépendances manquantes, compile le front et le moteur, démarre PostgreSQL 16, puis llama.cpp et FastAPI. Les installations initiales peuvent nécessiter le réseau. Le fonctionnement courant utilise la boucle locale. Si Docker Desktop est arrêté, le réglage `P4_DB=native` dans `platform/.env` permet de démarrer avec les exécutables PostgreSQL 16 locaux. Arrêter la pile avant de changer de base. Le script détecte également les outils des expériences précédentes dans le cache WSL. Pour changer de configuration, arrêter l’application, copier `platform/.env.example` dans `platform/.env`, modifier les valeurs puis redémarrer.
 
 | Variable | Choix |
 | --- | --- |
 | P4_DB | `compose` par défaut, ou `native` avec initdb et pg_ctl 16 disponibles |
-| P4_MODEL | `small` pour 1,5B, `large` pour 7B, `off` pour les règles seules |
+| P4_MODEL | `small` pour 1,5B, `medium` pour Qwen3 4B, `large` pour 7B, `off` pour les règles seules |
 | P4_DEVICE | `cpu` par défaut, ou `gpu` avec CUDA |
 | P4_THREADS | 4 par défaut |
 
@@ -28,6 +30,8 @@ Les [références, révisions et SHA-256](../experiments/p34r1/config.json) sont
 - Placer le GGUF 1,5B dans `~/.cache/portfolio-p33/models/`, les deux fragments 7B dans `~/.cache/portfolio-p34/models/`.
 - Garder les deux archives dans `~/.cache/portfolio-p34/runtime/` et les extraire sur place, avec les répertoires `llama-b13642` et `cudart-llama-b13642-bin-ubuntu-cuda-12.8-x64`.
 - Vérifier les deux jeux avec `.venv/bin/python platform/model.py verify`. Au démarrage, seuls le jeu choisi et les archives sont vérifiés. Si le modèle manque, le site garde les réponses déterministes.
+
+Le modèle intermédiaire utilise [le GGUF Unsloth Q4_K_M](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/blob/a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf). Le placer dans `~/.cache/portfolio-p442/models/` si nécessaire. Au démarrage, `P4_MODEL=medium` vérifie sa [taille et son empreinte](review/medium.json). Le modèle n’est jamais téléchargé par le site.
 
 ## Fonctionnement
 

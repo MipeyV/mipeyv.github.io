@@ -115,11 +115,16 @@ export function Matching({ language }: Props) {
         }
       }
       if (initial.filtered || initial.protectedExcerpts)
-        notify(
-          t(
-            'Des passages sensibles ou assimilés à des instructions ont été écartés.',
-            'Sensitive passages or suspected instructions were excluded.',
-          ),
+        notify((previous) =>
+          [
+            previous,
+            t(
+              'Des passages sensibles ou assimilés à des instructions ont été écartés.',
+              'Sensitive passages or suspected instructions were excluded.',
+            ),
+          ]
+            .filter(Boolean)
+            .join(' '),
         )
       go(1)
     })

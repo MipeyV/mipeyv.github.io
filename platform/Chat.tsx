@@ -173,7 +173,15 @@ export function Chat({ language }: { language: Language }) {
         <div className="spread">
           <small>{fr ? 'Session temporaire sur cet appareil' : 'Temporary session on this device'}</small>
           {pending ? (
-            <button key="stop" type="button" className="btn outline" onClick={stop}>
+            <button
+              key="stop"
+              type="button"
+              className="btn outline"
+              onClick={() => {
+                write(pending)
+                stop()
+              }}
+            >
               {fr ? 'Interrompre' : 'Stop'}
             </button>
           ) : (

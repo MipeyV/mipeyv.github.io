@@ -1,4 +1,5 @@
-import { answer, registry } from '../experiments/p35/entry'
+import { registry } from '../experiments/p35/entry'
+import { localAnswer as answer } from './retrieval'
 import { followupQuestions } from '../knowledge/human/assistant'
 import { profile, links, type Language } from '../src/profile'
 import { dashboardSkillRules } from '../src/dashboardCatalog'

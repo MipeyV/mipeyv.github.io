@@ -1,0 +1,60 @@
+{
+  "experiment": "P3.4.A-B",
+  "runtime": "llama.cpp b13642 (b580dc116), Ubuntu x64 CUDA 12.8",
+  "archives": [
+    {
+      "file": "llama-b13642-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "bytes": 255008112,
+      "sha256": "2ade6d789400b144faccb10ebfdaf339ca1cc4c6a0e1366244377680ee0c3ec2",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13642/llama-b13642-bin-ubuntu-cuda-12.8-x64.tar.gz"
+    },
+    {
+      "file": "cudart-llama-b13642-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "bytes": 594379551,
+      "sha256": "54fdc5128cff21c46949e8ce32947241d6024af218bf612b7c17e48149657f8c",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13642/cudart-llama-b13642-bin-ubuntu-cuda-12.8-x64.tar.gz"
+    }
+  ],
+  "referenceModel": {
+    "repository": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "license": "Apache-2.0",
+    "quantization": "Q4_K_M",
+    "files": [
+      {
+        "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "bytes": 1117320736,
+        "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+      }
+    ]
+  },
+  "largerModel": {
+    "repository": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+    "revision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+    "license": "Apache-2.0",
+    "quantization": "Q4_K_M",
+    "files": [
+      {
+        "file": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+        "bytes": 3993201344,
+        "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db"
+      },
+      {
+        "file": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+        "bytes": 689872288,
+        "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+      }
+    ]
+  },
+  "generation": {
+    "contextTokens": 4096,
+    "maxOutputTokens": 384,
+    "threads": 8,
+    "temperature": 0,
+    "seed": 42,
+    "top_p": 1,
+    "gpuLayers": 99,
+    "port": 11436
+  },
+  "promptSuffix": " Answer the specific requested attribute using the factual passage, not just the record title. Combine related facts from one record into one short complete sentence; include the project or skill name and retain all source restrictions. For a self_assessment, copy its exact supplied assessment passage verbatim in a single claim, preserving the approved operational value, declarative nature, possible AI assistance and uncalibrated dimensions. Do not list unrelated passages. Keep the entire JSON response compact."
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>Portfolio · Simulation propriétaire</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1000px;padding:4vw;background:#f4f4ed;color:#173b39;font:1rem/1.5 system-ui}
+header,nav,section{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem}b{background:#e2eeaa;padding:.4rem .8rem;border-radius:20px}
+h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.05em;margin:.4em 0}h2{font-size:1.1rem;margin:0 0 .7rem}
+button{color:inherit;background:white;font:inherit;border:1px solid #426260;padding:.55rem .8rem;border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:#164942;color:white}button:focus-visible{outline:3px solid #005ead;outline-offset:3px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:1rem;margin-top:1.3rem}
+article{background:white;border-radius:16px;padding:1.25rem}strong{font-size:2rem}section{margin:.5rem 0}#chart{display:flex;align-items:end;gap:3px;height:7rem;border-bottom:1px solid}
+i{background:#067461;flex:1;max-width:3rem;border-radius:4px 4px 0 0}details{margin-top:1em}summary{cursor:pointer}small{font-size:.9rem}
+</style>
+<body><header><span>MV / PORTFOLIO</span><b>Données fictives · hors ligne</b></header>
+<h1>Activité du portfolio</h1>
+<nav aria-label="Période"><span id="dates"></span><div><button data-days="1">Jour</button> <button data-days="7">7 jours</button> <button data-days="30">30 jours</button></div></nav>
+<main aria-live="polite"></main>
+<p>Les chargements incluent les rechargements. Un clic sur un CV ne prouve pas sa lecture. Aucun visiteur n’est identifié comme recruteur.</p>
+<small>Simulation de deux vues privées distinctes. Les demandes sont issues de la boîte de réception fictive, sans rapprochement individuel avec les clics.</small>
+<script>
+const days=Array.from({length:30},(_,i)=>24+(i*19)%53)
+function render(n){
+ const data=days.slice(-n),sum=f=>data.reduce((a,v,i)=>a+f(v,31-n+i),0)
+ const total=sum(v=>v),metric=k=>sum(v=>Math.floor(v/k))
+ const rows=items=>items.map(([name,value])=>'<section><span>'+name+'</span><span>'+value+'</span></section>').join('')
+ const card=(title,body)=>'<article><h2>'+title+'</h2>'+body+'</article>'
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.days===n)))
+ document.querySelector('#dates').textContent=n===1?'30 juin fictif':'Du '+(31-n)+' au 30 juin fictif'
+ document.querySelector('main').innerHTML=
+ card('Pages vues','<strong>'+total+'</strong><div id="chart" aria-hidden="true">'+data.map(v=>'<i style="height:'+v+'%"></i>').join('')+'</div><details><summary>Détail par jour</summary>'+rows(data.map((v,i)=>[31-n+i+' juin',v]))+'</details>')+
+ card('CV et projets',rows([['CV français',metric(6)],['CV anglais',metric(11)],['Liens projets',metric(5)]]))+
+ card('Assistant',rows([['Ouvertures',metric(4)],['Interactions',metric(2)]]))+
+ card('Comparaison d’offres',rows([['Ouvertures',metric(8)],['Analyses terminées',metric(12)]]))+
+ card('Contact',rows([['Clics de contact',metric(15)],['Demandes reçues',sum((v,d)=>Number(d%5===0))]]))+
+ card('Origines des pages vues',rows([['LinkedIn',metric(3)],['GitHub',metric(7)],['Autre ou inconnue',total-metric(3)-metric(7)]]))
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>render(+b.dataset.days))
+render(7)
+</script></body></html>

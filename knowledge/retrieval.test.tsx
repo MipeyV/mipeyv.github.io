@@ -69,7 +69,9 @@ describe('local bilingual lexical retrieval',()=>{
 it('searches and cites from the public bilingual UI, filters results, abstains and keeps the question in memory',async()=>{
   localStorage.setItem('portfolio-language','fr')
   const user=userEvent.setup();render(<App/>)
-  const section=screen.getByRole('region',{name:'Explorer mon profil'})
+  const explorer=screen.getByRole('region',{name:'Explorer mon profil'})
+  await user.click(within(explorer).getByText('Recherche documentaire détaillée'))
+  const section=explorer.querySelector<HTMLDetailsElement>('.detailed-search')!
   const question=within(section).getByRole('searchbox',{name:'Votre question'})
   await user.type(question,'Quel est son niveau déclaré en SQL ?')
   await user.keyboard('{Enter}')

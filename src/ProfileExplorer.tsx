@@ -1,6 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { createRetrieval } from '../knowledge/retrieval'
+import { createProfileAssistant } from '../knowledge/assistant'
+import type { AssistantAnswer } from '../knowledge/assistant'
 import { categories, validateKnowledge } from '../knowledge/schema'
 import type { Category, Language, RecordCatalog, SourceCatalog, RecordEntry, Source } from '../knowledge/schema'
 import recordsJson from '../knowledge/records.json'
@@ -8,6 +10,7 @@ import sourcesJson from '../knowledge/sources.json'
 
 validateKnowledge(sourcesJson, recordsJson)
 const search=createRetrieval({records:recordsJson as RecordCatalog,sources:sourcesJson as SourceCatalog})
+const answerQuestion=createProfileAssistant(search)
 const availableCategories=categories.filter(category=>recordsJson.records.some(record=>record.category===category))
 const labels: Record<Category,Record<Language,string>>={
   professional_profile:{fr:'Profil professionnel',en:'Professional profile'},
@@ -27,25 +30,86 @@ const claimLabels:Record<RecordEntry['claim_type'],Record<Language,string>>={
   self_assessment:{fr:'Autoévaluation approuvée',en:'Approved self-assessment'},
 }
 const messages={
-  fr:{title:'Explorer mon profil',intro:'Recherchez dans les informations publiques du portfolio et des CV. Les résultats présentent les passages pertinents et leurs sources.',
+  fr:{title:'Explorer mon profil',intro:'Posez vos questions sur Mickaël VO et consultez les sources publiques qui étayent les réponses.',
     question:'Votre question',placeholder:'Quelle est son expérience en MLOps ?',submit:'Rechercher',clear:'Effacer la recherche',category:'Catégorie',language:'Langue des résultats',all:'Toutes',
     examples:['Quelle est son expérience en MLOps ?', 'Quels projets de Deep Learning a-t-il réalisés ?', 'Quelles sont ses compétences en mathématiques ?', 'Quel est son niveau déclaré en Python ?'],
     status:(count:number)=>`${count} résultat${count===1?'':'s'} documentaire${count===1?'':'s'}`,empty:'Saisissez une question pour rechercher des informations.',abstention:'Les sources publiques disponibles ne permettent pas de répondre suffisamment à cette question. Essayez une reformulation ou une autre catégorie.',
     source:'Consulter la source', locator:'Passage', portfolio:'Portfolio public', cv:'CV public', external:'Lien public',
     privacy:'Recherche lexicale locale dans la base publique. Vos questions restent dans ce navigateur.',
+    details:'Recherche documentaire détaillée', chat:'Assistant documentaire', chatIntro:'Réponses déterministes à partir des passages publics, avec contexte de la conversation. Historique en mémoire pendant la session.', ask:'Poser une question', send:'Envoyer', reset:'Réinitialiser la conversation', visitor:'Vous', assistant:'Assistant', thinking:'Recherche des éléments publics…', history:'Historique de conversation', expand:'Développer les sources', contextual:'Contexte de la question précédente utilisé', unknown:'Information inconnue', chatExamples:['Quels sont ses projets en IA ?', 'Quelle est son expérience en MLOps ?', 'Quel est son niveau déclaré en SQL ?'],
   },
-  en:{title:'Explore my profile',intro:'Search the public information from the portfolio and CVs. Results show relevant passages with their sources.',
+  en:{title:'Explore my profile',intro:'Ask questions about Mickaël VO and consult the public sources supporting the answers.',
     question:'Your question',placeholder:'What is his experience in MLOps?',submit:'Search',clear:'Clear search',category:'Category',language:'Result language',all:'All',
     examples:['What is his experience in MLOps?', 'What deep learning projects has he completed?', 'What are his skills in mathematics?', 'What is his declared Python proficiency?'],
     status:(count:number)=>`${count} documentary result${count===1?'':'s'}`,empty:'Enter a question to search for information.',abstention:'The available public sources do not contain enough information to answer this question. Try rephrasing it or selecting a different category.',
     source:'View source', locator:'Passage', portfolio:'Public portfolio', cv:'Public CV', external:'Public link',
     privacy:'Local lexical search of the public catalogue. Your questions stay in this browser.',
+    details:'Detailed document search', chat:'Documentary assistant', chatIntro:'Deterministic answers from public passages, using conversational context. History is kept in memory during the session.', ask:'Ask a question', send:'Send', reset:'Reset conversation', visitor:'You', assistant:'Assistant', thinking:'Finding relevant public information…', history:'Conversation history', expand:'Expand sources', contextual:'Context from the previous question used', unknown:'Unknown information', chatExamples:['What are his AI projects?', 'What is his experience in MLOps?', 'What is his declared level in SQL?'],
   },
 } as const
 
 function sourceLabel(source:Source,language:Language) {
   const copy=messages[language]
   return source.kind==='public_cv'?`${copy.cv} (${source.language.toUpperCase()})`:source.kind==='portfolio'?copy.portfolio:copy.external
+}
+
+type Turn={question:string;answer:AssistantAnswer}
+function ConversationalAssistant({language}:{language:Language}) {
+  const copy=messages[language]
+  const [turns,setTurns]=useState<Turn[]>([])
+  const [question,setQuestion]=useState('')
+  const [pending,setPending]=useState<string|null>(null)
+  const timer=useRef<number|null>(null)
+  const log=useRef<HTMLDivElement>(null)
+  const editor=useRef<HTMLInputElement>(null)
+  useEffect(()=>()=>{if(timer.current!==null)window.clearTimeout(timer.current)},[])
+  useEffect(()=>{
+    const container=log.current
+    const latest=container?.lastElementChild
+    if(container&&latest)container.scrollTop+=latest.getBoundingClientRect().top-container.getBoundingClientRect().top
+  },[turns,pending])
+  function ask(value:string) {
+    const trimmed=value.trim()
+    if(!trimmed||timer.current!==null)return
+    setPending(trimmed);setQuestion('')
+    const previous=turns.at(-1)?.answer.context
+    timer.current=window.setTimeout(()=>{
+      const answer=answerQuestion(trimmed,language,previous)
+      setTurns(items=>[...items,{question:trimmed,answer}])
+      setPending(null);timer.current=null
+      editor.current?.focus()
+    },60)
+  }
+  function reset() {
+    if(timer.current!==null)window.clearTimeout(timer.current)
+    timer.current=null;setTurns([]);setQuestion('');setPending(null);editor.current?.focus()
+  }
+  return <div className="explorer-panel conversation-panel" aria-labelledby="assistant-title">
+    <div className="conversation-heading"><div><h3 id="assistant-title">{copy.chat}</h3><p className="matching-muted">{copy.chatIntro}</p></div><button type="button" className="btn outline" onClick={reset} disabled={!turns.length&&!pending&&!question}>{copy.reset}</button></div>
+    {!turns.length&&!pending&&<div className="explorer-examples chat-examples">{copy.chatExamples.map(example=><button type="button" key={example} onClick={()=>ask(example)}>{example}</button>)}</div>}
+    <div className="conversation-log" role="log" aria-label={copy.history} ref={log} tabIndex={0} aria-live="polite">
+      {turns.map((turn,index)=><div className="conversation-turn" key={index}>
+        <div className="conversation-question"><span>{copy.visitor}</span><p>{turn.question}</p></div>
+        <article className="conversation-answer" lang={turn.answer.language}>
+          <span className="conversation-speaker">{messages[turn.answer.language].assistant}</span>
+          <p>{turn.answer.status==='abstained'&&<strong>{messages[turn.answer.language].unknown} — </strong>}{turn.answer.message}</p>
+          {turn.answer.contextual&&<p className="matching-muted">{messages[turn.answer.language].contextual}</p>}
+          {turn.answer.items.length>0&&<ul className="conversation-items">{turn.answer.items.map(({title,text,hit},itemIndex)=><li key={hit.record.id}>
+            <div className="explorer-card-tags"><span className={hit.record.claim_type==='self_assessment'?'explorer-assessment':''}>{claimLabels[hit.record.claim_type][turn.answer.language]}</span></div>
+            <strong>{title}</strong><p>{text}</p>
+            <a className="conversation-citation" href={hit.source.url}>[{itemIndex+1}] {messages[turn.answer.language].source} · {sourceLabel(hit.source,turn.answer.language)}</a>
+          </li>)}</ul>}
+          {turn.answer.items.length>0&&<details className="conversation-sources"><summary>{messages[turn.answer.language].expand} ({turn.answer.items.length})</summary><ol>{turn.answer.items.map(({hit})=><li key={hit.record.id}><strong>{hit.record.title}</strong><blockquote>{hit.excerpt}</blockquote><a href={hit.source.url}>{messages[turn.answer.language].source} · {sourceLabel(hit.source,turn.answer.language)}</a><p className="matching-muted">{messages[turn.answer.language].locator} — {hit.record.source_locator}</p></li>)}</ol></details>}
+        </article>
+      </div>)}
+      {pending&&<div className="conversation-turn"><div className="conversation-question"><span>{copy.visitor}</span><p>{pending}</p></div><p className="conversation-thinking" role="status">{copy.thinking}</p></div>}
+    </div>
+    <form onSubmit={event=>{event.preventDefault();ask(question)}}>
+      <label className="matching-field" htmlFor="assistant-question">{copy.ask}</label>
+      <div className="explorer-query"><input ref={editor} id="assistant-question" type="text" value={question} onChange={event=>setQuestion(event.target.value)} maxLength={400} placeholder={copy.placeholder}/><button type="submit" className="btn primary" disabled={!question.trim()||pending!==null}>{copy.send}</button></div>
+      <p className="matching-muted explorer-privacy">{copy.privacy}</p>
+    </form>
+  </div>
 }
 
 export default function ProfileExplorer({language}:{language:Language}) {
@@ -64,7 +128,8 @@ export default function ProfileExplorer({language}:{language:Language}) {
   return <section className="band profile-explorer" id="explore-profile" aria-labelledby="explorer-title">
     <div className="shell section">
       <div className="section-head"><h2 id="explorer-title">{copy.title}</h2><p>{copy.intro}</p></div>
-      <div className="explorer-panel">
+      <ConversationalAssistant language={language}/>
+      <details className="explorer-panel detailed-search"><summary>{copy.details}</summary>
         <form onSubmit={submit}>
           <label className="matching-field" htmlFor="profile-question">{copy.question}</label>
           <div className="explorer-query">
@@ -92,7 +157,7 @@ export default function ProfileExplorer({language}:{language:Language}) {
             <div className="explorer-citation"><a href={record.source_url}>{copy.source} · {sourceLabel(source,language)}</a><p className="matching-muted" lang={record.language}>{copy.locator} — {record.source_locator}</p></div>
           </li>)}</ol>}
         </div>}
-      </div>
+      </details>
     </div>
   </section>
 }

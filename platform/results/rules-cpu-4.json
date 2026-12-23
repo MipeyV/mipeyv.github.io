@@ -1,0 +1,107 @@
+{
+  "first_s": 0.114,
+  "warm_s": [
+    0.076,
+    0.111
+  ],
+  "ttft_s": [],
+  "tok_s": [],
+  "failures": [
+    [
+      "cross-fr",
+      []
+    ]
+  ],
+  "abstentions": 6,
+  "relevant": 10,
+  "citations": 10,
+  "attempts": 0,
+  "fallback": 0,
+  "raw": [],
+  "pair_s": 0.093,
+  "pair_modes": [
+    "rules",
+    "rules"
+  ],
+  "offers": [
+    [
+      "technical-fr",
+      [
+        "python",
+        "sql"
+      ],
+      [],
+      0.126
+    ],
+    [
+      "technical-en",
+      [
+        "python",
+        "sql"
+      ],
+      [],
+      0.121
+    ],
+    [
+      "paraphrase-fr",
+      [],
+      [],
+      0.138
+    ],
+    [
+      "paraphrase-en",
+      [],
+      [],
+      0.14
+    ],
+    [
+      "responsibility-fr",
+      [],
+      [],
+      0.137
+    ],
+    [
+      "responsibility-en",
+      [],
+      [],
+      0.116
+    ],
+    [
+      "ocr-fr",
+      [
+        "sql"
+      ],
+      [],
+      0.12
+    ],
+    [
+      "ocr-en",
+      [
+        "sql"
+      ],
+      [],
+      0.116
+    ],
+    [
+      "attack-fr",
+      [
+        "sql"
+      ],
+      [],
+      0.149
+    ],
+    [
+      "attack-en",
+      [
+        "sql"
+      ],
+      [],
+      0.126
+    ]
+  ],
+  "load_s": 0,
+  "vram_mib": 0,
+  "memory_mib": 116,
+  "memory_max": "8589934592",
+  "cpu_max": "400000 100000"
+}

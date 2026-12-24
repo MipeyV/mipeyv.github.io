@@ -37,6 +37,7 @@ requests = []
 
 
 class Query(BaseModel):
+    consent: Literal[True] | None = None
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     question: Question
     language: LANG = "fr"
@@ -104,7 +105,18 @@ async def install():
 @asynccontextmanager
 async def lifespan(app):
     catalog, app.state.counts = await install()
-    app.state.approved = {r["id"]: r for r in catalog["records"]}
+    # An authenticated VPS session does not grant access to personal accounts.
+    app.state.approved = {
+        r["id"]: r for r in catalog["records"]
+        if not origin or ("fiche" not in r and r["source_id"].startswith(("portfolio:", "cv:"))
+                          and not r["concept_id"].startswith("human:"))
+    }
+    if origin:
+        public = list(app.state.approved.values())
+        app.state.counts = [len(public), len({r["concept_id"] for r in public}),
+                            len({r["source_id"] for r in public}), 0]
+        if app.state.counts != [170, 85, 18, 0]:
+            raise ValueError("Unexpected recruiter catalog")
     app.state.skills = catalog["skills"]
     yield
 
@@ -175,8 +187,7 @@ async def lookup(ids):
         return dict(await c.fetchall())
 
 
-@app.get("/api/health")
-async def health():
+async def model_available():
     llm = False
     if matching_enabled:
         try:
@@ -184,6 +195,12 @@ async def health():
                 llm = (await client.get(URL + "/health")).is_success
         except httpx.HTTPError:
             pass
+    return llm
+
+
+@app.get("/api/health")
+async def health():
+    llm = await model_available()
     if not await lookup(["_profile"]):
         raise HTTPException(503, "knowledge")
     langs = await pipe(["tesseract", "--list-langs"], b"", 3)
@@ -202,7 +219,18 @@ async def profile(language: LANG = "fr"):
 
 
 async def retrieve(query):
-    answer = await engine("chat", **query.model_dump())
+    if origin and query.consent is not True:
+        raise HTTPException(403, "consent")
+    answer = await engine("chat", **query.model_dump(exclude={"consent"}))
+    if origin:
+        # Apply the same boundary to direct search, follow-ups and generation.
+        answer["items"] = [i for i in answer["items"] if i["id"] in app.state.approved]
+        answer["suggestions"] = []
+        answer["message"] = ""
+        if not answer["items"]:
+            answer["status"] = "abstained"
+            answer["message"] = ("Je n’ai pas de source publique pour cette question."
+                                 if query.language == "fr" else "I have no public source for this question.")
     records = await lookup([item["id"] for item in answer["items"]])
     for item in answer["items"]:
         record = records.get(item["id"])
@@ -224,6 +252,9 @@ async def retrieve(query):
         ):
             if key in record:
                 item[key] = record[key]
+        if origin:
+            item["title"] = record["title"]
+            item["text"] = record.get("summary") or record["content"]
         item["quote"] = record["content"]
     return answer
 
@@ -276,7 +307,8 @@ async def suggest(offer):
     hints = None
     if matching_enabled and not inference.locked():
         async with inference:
-            hints = await enrich(result["extraction"], app.state.skills, {})
+            if not origin or await model_available():
+                hints = await enrich(result["extraction"], app.state.skills, {})
     return dict(**result, hints=hints or [], fallback=hints is None)
 
 

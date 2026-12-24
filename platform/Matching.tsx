@@ -18,6 +18,20 @@ export function Matching({ language }: Props) {
   const [scan, prompt] = useState<File | null>(null)
   const [notice, notify] = useState('')
   const [busy, wait] = useState(false)
+  const [deep, markDeep] = useState(false)
+  const remote = import.meta.env.VITE_P4_VPS === 'true'
+  const [enhanced, available] = useState(!remote)
+  useEffect(() => {
+    if (!remote) return
+    const refresh = () => {
+      if (location.hash === '#matching')
+        fetch('/api/health', { cache: 'no-store' }).then(r => r.json())
+          .then(r => available(r.model === true)).catch(() => available(false))
+    }
+    refresh()
+    window.addEventListener('hashchange', refresh)
+    return () => window.removeEventListener('hashchange', refresh)
+  }, [remote])
   const operation = useRef<AbortController | null>(null)
   const file = useRef<HTMLInputElement>(null)
   useEffect(() => {
@@ -31,6 +45,7 @@ export function Matching({ language }: Props) {
     operation.current?.abort()
     operation.current = null
     wait(false)
+    markDeep(false)
   }
   function clear() {
     stop()
@@ -92,6 +107,7 @@ export function Matching({ language }: Props) {
       edit(initial.requirements)
       hints([])
       if (ai) {
+        markDeep(true)
         try {
           const r = await fetch('/api/match', {
             method: 'POST',
@@ -142,7 +158,7 @@ export function Matching({ language }: Props) {
       <div className="spread">
         <p className="kicker">
           <span className="status-dot" />
-          Matching
+          {t('Offre d’emploi', 'Job description')}
         </p>
         <button className="plain" onClick={clear}>
           {t('Tout effacer', 'Clear all')}
@@ -159,7 +175,10 @@ export function Matching({ language }: Props) {
       <div role="status" lang={language}>
         {busy ? (
           <div className="spread">
-            {t('Traitement en cours… Jusqu’à 25 s pour l’IA.', 'Processing… Allow up to 25 s for AI.')}
+            {deep ? t('Recherche de suggestions… 25 s maximum pour l’IA.', 'Looking for suggestions… Up to 25 seconds for AI.') : t('Traitement en cours…', 'Processing…')}
+            {deep && <button className="btn outline" onClick={() => review(false)}>
+              {t('Continuer sans IA', 'Continue without AI')}
+            </button>}
             <button className="plain" onClick={stop}>
               {t('Interrompre', 'Stop')}
             </button>
@@ -228,8 +247,9 @@ export function Matching({ language }: Props) {
               {t('Analyser dans le navigateur', 'Analyze in browser')}
             </button>
           </div>
-          <details>
-            <summary>{t('Enrichir avec l’IA', 'Enhance with AI')}</summary>
+          {enhanced && <details>
+            <summary>{t('Analyse approfondie facultative', 'Optional in-depth analysis')}</summary>
+            <p>{t('Comptez environ 20 s. Après 25 s d’inférence ou si le serveur est occupé, l’analyse standard prend le relais.', 'Allow about 20 seconds. Standard analysis takes over after 25 seconds of inference or if the server is busy.')}</p>
             <p>
               {t(
                 'Cette option envoie le texte ci-dessus au serveur du portfolio pour suggérer des compétences à confirmer. Aucun enregistrement.',
@@ -239,7 +259,7 @@ export function Matching({ language }: Props) {
             <button className="btn outline" disabled={busy || !text.trim()} onClick={() => review(true)}>
               {t('Autoriser et analyser', 'Allow and analyze')}
             </button>
-          </details>
+          </details>}
         </div>
       )}
       {step === 1 && (

@@ -77,7 +77,7 @@ async def run():
             previous = {}
             for row in data["chat"]:
                 ident, _, _, expected, facts, *parent = row
-                q = dict(language=lang, question=row[col], history=[previous[k] for k in parent])
+                q = dict(language=lang, consent=True, question=row[col], history=[previous[k] for k in parent])
                 previous[ident] = q["question"]
                 start = clock()
                 result = await post("chat", q, "chat_ms")

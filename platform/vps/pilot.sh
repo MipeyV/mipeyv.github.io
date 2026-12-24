@@ -32,6 +32,15 @@ case "${1:-}" in
     chown 10001:10001 "$dir"/{pgpass,inference_key,access}
     chmod 400 "$dir"/*
     ;;
+  standard)
+    dc stop inference
+    dc up -d --no-build --wait --wait-timeout 120 db api web
+    bash platform/vps/verify.sh "$P4_ORIGIN" "$dir/probe" standard
+    ;;
+  enhanced)
+    test "$P4_ORIGIN" = http://127.0.0.1:8785
+    bash platform/vps/pilot.sh switch 4b
+    ;;
   fetch|switch)
     test "$P4_ORIGIN" = http://127.0.0.1:8785
     case "${2:-}" in 1.5b|4b|7b) size=$2 ;; *) exit 2 ;; esac
@@ -78,5 +87,5 @@ case "${1:-}" in
     df -h /srv/portfolio
     ;;
   stop) dc stop ;;
-  *) echo 'init | deploy | rules | verify | status | backup | stop [https] | fetch SIZE | switch SIZE | qualify'; exit 2 ;;
+  *) echo 'init | standard | enhanced | deploy | rules | verify | status | backup | stop [https] | fetch SIZE | switch SIZE | qualify'; exit 2 ;;
 esac

@@ -43,7 +43,7 @@ services:
       db: {condition: service_healthy}
     environment:
       P4_ORIGIN: ${P4_ORIGIN:?}
-      P4_MODEL: large
+      P4_MODEL: optional
       P4_KEY_FILE: /run/secrets/inference_key
       PGHOST: db
       PGDATABASE: portfolio
@@ -86,6 +86,7 @@ services:
   inference:
     <<: *restricted
     profiles: [llm]
+    restart: "no"
     image: ghcr.io/ggml-org/llama.cpp:server@sha256:f023d5250214d4f28efa3edba6d095d8fe60cd8717d18f195135bf51827c4170
     networks: [ai]
     secrets: [inference_key]

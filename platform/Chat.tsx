@@ -9,6 +9,8 @@ type Message = {
 }
 export function Chat({ language }: { language: Language }) {
   const fr = language === 'fr'
+  const remote = import.meta.env.VITE_P4_VPS === 'true'
+  const [allowed, allow] = useState(!remote)
   const [messages, set] = useState<Message[]>([])
   const [draft, write] = useState('')
   const [pending, wait] = useState('')
@@ -17,14 +19,14 @@ export function Chat({ language }: { language: Language }) {
   const end = useRef<HTMLDivElement>(null)
   const welcome = fr
     ? [
-        'Pourquoi avoir choisi Télécom Paris ?',
+        'Qui est son employeur en alternance ?',
         'Quels sont ses projets ?',
-        'Quel environnement professionnel recherche-t-il ?',
+        'Quels projets publics mentionnent Python ?',
       ]
     : [
-        'Why did he choose Télécom Paris?',
+        'Who is his apprenticeship employer?',
         'What are his projects?',
-        'What professional environment is he looking for?',
+        'Which public projects list Python?',
       ]
   const latest = messages.at(-1)
   const options =
@@ -36,7 +38,7 @@ export function Chat({ language }: { language: Language }) {
   }
   async function send(question: string) {
     question = question.trim()
-    if (!question || request.current) return
+    if (!allowed || !question || request.current) return
     const controller = new AbortController()
     request.current = controller
     warn(false)
@@ -50,7 +52,7 @@ export function Chat({ language }: { language: Language }) {
       const r = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question, history, language }),
+        body: JSON.stringify({ question, history, language, consent: true }),
         signal: controller.signal,
       })
       if (!r.ok) throw Error()
@@ -80,6 +82,7 @@ export function Chat({ language }: { language: Language }) {
           onClick={() => {
             stop()
             set([])
+            allow(!remote)
             warn(false)
             write('')
           }}
@@ -90,9 +93,20 @@ export function Chat({ language }: { language: Language }) {
       <h1>{fr ? 'Explorer mon parcours' : 'Explore my background'}</h1>
       <p className="intro">
         {fr
-          ? 'Interrogez mon CV, mes projets et mes témoignages. Chaque réponse renvoie aux passages utilisés.'
-          : 'Ask about my CV, projects and personal accounts. Each answer links to the passages used.'}
+          ? 'Posez une question sur mon parcours, mes compétences ou mes projets. Vous pourrez consulter les sources de chaque réponse.'
+          : 'Ask about my background, skills or projects. Each answer links to its sources.'}
       </p>
+      {remote && (
+        <label className="chat-permission">
+          <input type="checkbox" checked={allowed} onChange={(e) => {
+            if (!e.target.checked) { stop(); set([]) }
+            allow(e.target.checked)
+          }} />
+          {fr
+            ? 'J’autorise l’envoi de ma question et des cinq précédentes au serveur Contabo (UE) pour cette conversation, sans conservation.'
+            : 'I agree to send my question and up to five previous questions to the Contabo server (EU) for this conversation, without storage.'}
+        </label>
+      )}
       <div role="log" aria-label={fr ? 'Conversation' : 'Conversation'}>
         {messages.map(({ question, answer, language: lang }, n) => (
           <article lang={lang} key={n}>
@@ -140,7 +154,7 @@ export function Chat({ language }: { language: Language }) {
       {!pending && (
         <div className="suggest">
           {options.map((q) => (
-            <button key={q} onClick={() => send(q)}>
+            <button key={q} disabled={!allowed} onClick={() => send(q)}>
               {q} <span aria-hidden="true">↗</span>
             </button>
           ))}
@@ -174,8 +188,8 @@ export function Chat({ language }: { language: Language }) {
           <small>
             {import.meta.env.VITE_P4_VPS === 'true'
               ? fr
-                ? 'En envoyant, vous transmettez la question et jusqu’à cinq questions précédentes au VPS Contabo (UE), sans enregistrement. Évitez les données sensibles.'
-                : 'Sending shares this question and up to five previous questions with the Contabo VPS (EU). Nothing is saved. Avoid sensitive data.'
+                ? 'Évitez les données sensibles. Effacer retire aussi votre accord.'
+                : 'Avoid sensitive data. Clearing the conversation also revokes consent.'
               : fr
                 ? 'Questions traitées sur le serveur local, sans enregistrement'
                 : 'Questions processed by the local server without storage'}
@@ -193,7 +207,7 @@ export function Chat({ language }: { language: Language }) {
               {fr ? 'Interrompre' : 'Stop'}
             </button>
           ) : (
-            <button key="send" className="btn primary" disabled={!draft.trim()}>
+            <button key="send" className="btn primary" disabled={!allowed || !draft.trim()}>
               {fr ? 'Envoyer ↑' : 'Send ↑'}
             </button>
           )}

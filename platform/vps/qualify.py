@@ -132,4 +132,4 @@ async def run():
     print(json.dumps(report, indent=2))
 
 
-asyncio.run(asyncio.wait_for(run(), 420))
+asyncio.run(asyncio.wait_for(run(), 600))

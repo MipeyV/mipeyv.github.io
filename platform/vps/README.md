@@ -13,7 +13,7 @@ La commande du propriétaire indique Contabo Cloud VPS 6 en UE, 6 vCPU, 12 Go de
 
 ## 2. Installer en boucle locale
 
-Utiliser une copie propre du SHA approuvé, détenue par root, dans `/srv/portfolio/app`. Relire les scripts avant exécution sous sudo. Les commandes suivantes partent de la racine du dépôt. Préserver les répertoires existants lors des mises à jour.
+Utiliser une copie propre du SHA approuvé, détenue par root, dans `/srv/portfolio/app`. Relire les scripts avant exécution sous sudo. Les commandes suivantes partent de la racine du dépôt. Pour une livraison minimale par SSH, transférer une archive du commit qui contient les fichiers de build à la racine, src, public/cv, knowledge, experiments/p34r1/config.json, experiments/p35/{entry,corpus}.ts, les sources de platform, platform/review/reserved.json et platform/vps. Vérifier son empreinte avant extraction. Préserver les répertoires existants lors des mises à jour.
 
 ```bash
 sudo install -d -m 750 /srv/portfolio /srv/portfolio/backups
@@ -32,7 +32,9 @@ L’initialisation est unique. Elle refuse un dossier de secrets existant. Le fi
 
 **Traitement des données.** La lecture native des PDF, les TXT et le matching standard restent dans le navigateur. Les questions et les cinq dernières questions de même langue sont transmises au serveur. L’OCR transmet uniquement les rendus PNG nécessaires après accord. Le matching assisté envoie le texte après un autre accord. Aucun enregistrement des échanges dans la base ou les journaux applicatifs. Les suggestions du modèle nécessitent confirmation. Les témoignages approuvés restent derrière Caddy, sans mise en ligne publique de la nouvelle application.
 
-**Qualification sans trafic utilisateur.** Après `fetch`, utiliser `sudo bash platform/vps/pilot.sh switch 7b` puis `sudo bash platform/vps/pilot.sh qualify`. La première commande arrête le modèle précédent avant de recréer le service. La seconde rejoue les scénarios synthétiques depuis le conteneur API. Surveiller `status` dans une autre session. Interrompre en cas de pression mémoire ou de perte de disponibilité. Revenir au 7B après toute comparaison. Lancer `P4_PROBE=/chemin/prive/probe node platform/browser.mjs` dans WSL avec tunnel actif et fichier d’accès protégé en mode 600. Les captures restent hors Git.
+**Qualification sans trafic utilisateur.** Après `fetch`, utiliser `sudo bash platform/vps/pilot.sh switch 7b` puis `sudo bash platform/vps/pilot.sh qualify`. La première commande arrête le modèle précédent avant de recréer le service. La seconde rejoue les scénarios synthétiques depuis le conteneur API. Surveiller `status` dans une autre session. Interrompre en cas de pression mémoire ou de perte de disponibilité. Revenir au 7B après toute comparaison. Pour rejouer les trois tailles avec échantillonnage des cgroups toutes les deux secondes, lancer `sudo bash platform/vps/trial.sh /srv/portfolio/mesures-$(date -u +%Y%m%dT%H%M%SZ)` avec les trois jeux vérifiés et sans trafic utilisateur. Après chaque chargement, le script attend au maximum une minute que la pression mémoire retombe. La série est bornée à dix minutes par modèle. Le garde-fou refuse toute nouvelle requête si la pression mémoire totale dépasse 1 % sur dix secondes ou s’il reste moins de 1 Gio disponible. Le script s’arrête en cas d’erreur. Contrôler le dernier modèle actif et revenir au 7B après diagnostic. Les valeurs sont agrégées sans texte ni identifiant utilisateur.
+
+Lancer `P4_PROBE=/chemin/prive/probe node platform/browser.mjs` dans WSL avec tunnel actif et fichier d’accès protégé en mode 600. Les captures restent hors Git.
 
 ## 3. HTTPS uniquement après autorisation distincte
 
@@ -53,10 +55,37 @@ sudo bash platform/vps/postgres.sh backup "$archive"
 sudo bash platform/vps/postgres.sh check "$archive"
 ```
 
+Pour automatiser sur le serveur, installer les unités depuis une copie détenue par root. Vérifier les chemins avant activation. Le minuteur effectue la sauvegarde et le contrôle quotidiennement entre 04 h 15 et 04 h 30, heure du serveur.
+
+```bash
+sudo install -m 644 platform/vps/portfolio45-backup.{service,timer} /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now portfolio45-backup.timer
+sudo systemctl start portfolio45-backup.service
+sudo systemctl show portfolio45-backup.service -p Result
+sudo systemctl list-timers portfolio45-backup.timer
+```
+
 La vérification restaure dans une base neuve aléatoire, compare l’empreinte des 267 lignes puis retire uniquement cette base de test. Transférer une copie chiffrée hors serveur et conserver séparément les secrets. Les snapshots fournisseur ne remplacent pas cette sauvegarde indépendante. Tester une recréation de conteneur DB avec le même volume et vérifier l’empreinte **avant** de redémarrer l’API.
 
 - Mise à jour avec un SHA relu et sauvegardé, puis `deploy` et `verify`. Conserver l’ancien SHA et ses images privées. En cas de régression, arrêter le pilote, reprendre la copie du SHA précédent et relancer avec la même configuration et les mêmes volumes. Le catalogue approuvé est reconstruit. En cas de corruption, restaurer d’abord dans une base isolée et valider avant toute bascule. Ne jamais utiliser `down -v` ou un nettoyage global.
 - Pour revenir au public actuel, `sudo bash platform/vps/pilot.sh stop https` si l’origine est HTTPS, fermer les ports du pilote et rétablir les seuls enregistrements modifiés. Vérifier [GitHub Pages](https://mipeyv.github.io/) et les deux CV. Le site existant reste disponible pendant le pilote.
+
+### Contrôle après redémarrage
+
+Conserver la console de secours, vérifier une seconde session par clé et terminer tout benchmark. Avant un redémarrage autorisé, lancer `sudo bash platform/vps/pilot.sh backup` puis `sudo bash platform/vps/pilot.sh verify`. Depuis le poste, rouvrir le tunnel une fois la clé hôte reconnue. Vérifier le nouvel identifiant de démarrage en privé et exécuter les contrôles suivants sur le VPS.
+
+```bash
+systemctl --failed
+sudo systemctl is-active docker ssh fail2ban portfolio45-backup.timer
+sudo sshd -T | grep -E '^(permitrootlogin|passwordauthentication|authenticationmethods|kbdinteractiveauthentication) '
+sudo ufw status verbose
+sudo fail2ban-client status sshd
+sudo bash platform/vps/pilot.sh status
+sudo bash platform/vps/pilot.sh verify
+```
+
+Attendre quatre états sains, la disponibilité du modèle et de l’OCR, le refus SSH de root et des mots de passe et aucun port applicatif hors boucle locale. Contrôler également le dernier résultat de sauvegarde. Examiner les anomalies `cloud-init` en console privée avant de toucher au réseau ou aux accès. Garder cette vérification manuelle pour éviter une dépendance circulaire entre `cloud-final.service` et `multi-user.target`.
 
 ## Checklist avant ouverture
 

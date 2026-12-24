@@ -5,7 +5,7 @@
 - P4.0 — Portfolio public simplifié sur GitHub Pages. Le CV, les quatre cartes et LinkedIn sont accessibles en FR/EN. Photos à ajouter sur autorisation ultérieure.
 - P4.1 à P4.4 — Développement full-stack en local.
 - P4.5.A — [Mesures CPU locales](platform/vps/RESULTS.md). La pile complète fonctionne sous Docker Desktop avec des volumes dédiés.
-- P4.5.B — [Pilote privé Contabo](platform/vps/PILOT.md). Qualification locale terminée, accès SSH et déploiement distant en attente. Aucun changement de production.
+- P4.5.B — [Pilote privé Contabo](platform/vps/PILOT.md). Pile déployée en privé, restauration PostgreSQL et accès par tunnel vérifiés. Voir les réserves du rapport avant décision. Aucun changement de production.
 - P4.6 — Réintroduction des fonctionnalités IA après validation, avec réexamen du périmètre des témoignages personnels.
 
 ## Travaux antérieurs en attente

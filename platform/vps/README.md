@@ -37,13 +37,24 @@ L’initialisation est unique. Elle refuse un dossier de secrets existant. Le fi
 
 Lancer `P4_PROBE=/chemin/prive/probe node platform/browser.mjs` dans WSL avec tunnel actif et fichier d’accès protégé en mode 600. Les captures restent hors Git.
 
-## 3. HTTPS uniquement après autorisation distincte
+## 3. P4.5.C.1 · HTTPS privé
 
-Utiliser un sous-domaine dédié sous contrôle du propriétaire. Ne pas modifier le nom GitHub Pages. Sauvegarder la zone DNS du futur domaine, ajouter A vers le VPS et AAAA uniquement si IPv6 fonctionne. Vérifier la résolution et les éventuels CAA. Définir `P4_ORIGIN=https://sous-domaine` dans le fichier privé, avec le nom réel sans slash final.
+Voir [la recette et les conditions d’ouverture](HTTPS.md). Le nouveau domaine est indépendant de GitHub Pages. Conserver `P4_ORIGIN=http://127.0.0.1:8785` dans le fichier privé. Le [complément Compose](https.yaml) garde cette écoute de secours et ajoute exclusivement les deux publications TCP IPv4 de Caddy. La [configuration du domaine](https.caddy) importe la même authentification pour le site, ses ressources, les CV et l’API. Elle rejette les origines étrangères avant de transmettre les demandes à l’API interne. Les hôtes de redirection ne servent aucun contenu du portfolio.
 
-Autoriser uniquement 80 et 443 TCP en plus du SSH restreint. [Les ports Docker peuvent contourner UFW](https://docs.docker.com/engine/network/packet-filtering-firewalls/). Filtrer aussi en amont et, avec le backend iptables, dans [DOCKER-USER](https://docs.docker.com/engine/network/firewall-iptables/) sur l’interface entrante, en conservant les connexions établies. Vérifier depuis un poste extérieur autorisé que seules les interfaces attendues répondent, en IPv4 et IPv6.
+1. Après confirmation d’achat et avant modification, conserver la zone complète et sa version dans un espace privé. Vérifier les serveurs de noms délégués. [Infomaniak documente la restauration de la zone](https://faq.infomaniak.com/2051). Ne pas réinitialiser les paramètres mail. Conserver les TTL et valeurs antérieures.
+2. En vue simple, modifier uniquement le A de la racine vers l’IPv4 validée du VPS et le CNAME www vers `mickaelvo.fr.`. Préférer un TTL de 300 secondes si proposé. Ne pas ajouter d’AAAA. Résoudre tout conflit existant avant d’agir. Ne pas remplacer un enregistrement indépendant. Vérifier les deux noms et CAA sur deux résolveurs publics. La durée dépend des caches, y compris les réponses négatives. Attendre la délégation et la bonne cible avant ACME.
+3. Vérifier les accès, la sauvegarde, l’absence d’autre projet sur 80/443 et le filtrage IPv4/IPv6. Les [ports publiés par Docker](https://docs.docker.com/engine/network/packet-filtering-firewalls/) peuvent contourner UFW. Vérifier les liaisons Docker et le filtrage amont. L’API, la base et le modèle ne publient aucun port. Garder la console et le tunnel disponibles.
+4. Mettre à jour la copie root des fichiers relus, dont les deux fichiers Caddy lisibles par le conteneur. Depuis cette copie, lancer `sudo env P4_EXPECTED_IPV4=ADRESSE_VALIDÉE bash platform/vps/private-https.sh enable`, avec l’adresse réelle hors Git. Le script suppose la présence du pilote STANDARD. Il sauvegarde PostgreSQL, recrée uniquement le proxy et contrôle les deux noms avec validation TLS. Le marqueur privé conserve le profil HTTPS pour les commandes ultérieures. Aucun changement de DNS ou de configuration SSH n’est exécuté par ce script.
+5. [Caddy gère les certificats et le renouvellement](https://caddyserver.com/docs/automatic-https) avec son stockage persistant. Laisser les validations ACME accessibles. Contrôler périodiquement la chaîne, l’échéance, le renouvellement effectif et le volume. Ne jamais copier le contenu du volume dans le dépôt. Le contrôle automatique de démarrage vérifie aussi le refus 401 sur le domaine lorsque le marqueur est présent.
 
-Après adaptation du contrôle de démarrage à l’origine HTTPS, exécuter `sudo bash platform/vps/pilot.sh rules https` pour la préproduction authentifiée. La surcharge remplace la publication locale. [Caddy](https://caddyserver.com/docs/automatic-https) utilise les ports 80 et 443 pour les certificats et la redirection. Vérifier chaîne, redirection et refus 401 sur le site et l’API sans identifiants. Conserver [l’authentification](https://caddyserver.com/docs/caddyfile/directives/basic_auth). Ajouter `https` aux sous-commandes du pilote tant que cette origine est active.
+Depuis un poste extérieur, après validation indépendante des certificats et des cibles, exécuter les contrôles ci-dessous. Le test de quota sature volontairement le budget du pilote privé pendant une minute. Ne pas le lancer pendant une démonstration.
+
+```bash
+python3 platform/vps/check_private.py "$P4_PROBE" --rate
+P4_PRIVATE_HTTPS=1 P4_PROBE="$P4_PROBE" node platform/browser.mjs
+```
+
+En cas d’erreur, `sudo bash platform/vps/private-https.sh rollback` rétablit le proxy en boucle locale et contrôle les ports et les CV. Vérifier depuis l’extérieur que les deux ports publics de l’application ne répondent plus. Restaurer uniquement les enregistrements modifiés, en respectant les éventuels changements intervenus depuis la sauvegarde. Conserver la zone, la base, les secrets et les volumes. Ne pas redémarrer le VPS pour cette opération.
 
 ## 4. Exploitation et retour arrière
 
@@ -70,7 +81,7 @@ sudo systemctl list-timers portfolio45-backup.timer
 La vérification restaure dans une base neuve aléatoire, compare l’empreinte des 267 lignes puis retire uniquement cette base de test. Transférer une copie chiffrée hors serveur et conserver séparément les secrets. Les snapshots fournisseur ne remplacent pas cette sauvegarde indépendante. Tester une recréation de conteneur DB avec le même volume et vérifier l’empreinte **avant** de redémarrer l’API.
 
 - Mise à jour avec un SHA relu et sauvegardé, puis `rules` et `verify`. Conserver l’ancien SHA et ses images privées. En cas de régression, arrêter le pilote, reprendre la copie du SHA précédent et relancer avec la même configuration et les mêmes volumes. Le catalogue approuvé est reconstruit. En cas de corruption, restaurer d’abord dans une base isolée et valider avant toute bascule. Ne jamais utiliser `down -v` ou un nettoyage global.
-- Pour revenir au public actuel, `sudo bash platform/vps/pilot.sh stop https` si l’origine est HTTPS, fermer les ports du pilote et rétablir les seuls enregistrements modifiés. Vérifier [GitHub Pages](https://mipeyv.github.io/) et les deux CV. Le site existant reste disponible pendant le pilote.
+- Pour retirer le domaine du pilote, utiliser la procédure de retour en boucle locale de la section 3. Vérifier [GitHub Pages](https://mipeyv.github.io/) et les deux CV. Le site existant reste disponible pendant le pilote.
 
 ### Contrôle après redémarrage
 

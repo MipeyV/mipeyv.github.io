@@ -1,0 +1,10 @@
+[Unit]
+Description=Private portfolio checks after startup
+After=cloud-final.service docker.service ufw.service ssh.service fail2ban.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/srv/portfolio/app
+UMask=0077
+TimeoutStartSec=300
+ExecStart=/bin/bash platform/vps/boot-check.sh

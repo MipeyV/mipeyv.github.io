@@ -1,0 +1,30 @@
+http://mickaelvo.fr, http://www.mickaelvo.fr {
+    header X-Robots-Tag "noindex, nofollow, noarchive"
+    redir https://mickaelvo.fr{uri} permanent
+}
+
+https://www.mickaelvo.fr {
+    header X-Robots-Tag "noindex, nofollow, noarchive"
+    redir https://mickaelvo.fr{uri} permanent
+}
+
+https://mickaelvo.fr {
+    import pilot
+    handle /api/* {
+        @foreign {
+            header Origin *
+            not header Origin https://mickaelvo.fr
+        }
+        respond @foreign 403
+        reverse_proxy api:8000 {
+            header_up -Authorization
+            header_up -Cookie
+            header_up Host 127.0.0.1:8785
+            header_up Origin http://127.0.0.1:8785
+        }
+    }
+    handle {
+        root * /srv
+        file_server
+    }
+}

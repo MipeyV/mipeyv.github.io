@@ -1,0 +1,10 @@
+[Unit]
+Description=Private portfolio PostgreSQL backup and isolated restore check
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/srv/portfolio/app
+UMask=0077
+ExecStart=/bin/bash platform/vps/pilot.sh backup

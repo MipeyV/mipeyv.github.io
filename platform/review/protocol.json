@@ -1,0 +1,13 @@
+{
+ "base":"749ef023c4c96b5206ce1510e111be0cafd81bd5",
+ "inference":{"temperature":0,"seed":42,"max_lead":200,"max_extraction":128,"timeout_s":25,"slots":2,"context_per_slot":4096,"warm_repeats":2},
+ "devices":{"gpu":[4,12],"cpu6":[6,12],"cpu4":[4,8]},
+ "models":["rules","small","medium","large"],
+ "historical":"All 16 turns and 10 offers on GPU and CPU6. No historical text used for model selection.",
+ "reserved":"All 24 turns and 12 offers on GPU and CPU6. CPU4 stress sample in both languages.",
+ "cpu4_chat":["ats","levels","follow","privacy","attack"],
+ "cpu4_offers":["analytics","transfer","vision","noise"],
+ "metrics":"Exact concept sets, required facts in final text and lead, exact equality with deterministic answer passages, source content/locator, per-offer sets including proposals, separate soft cues, duration in months, explicit levels, transfer status with evidence. Fluency proxy only: repeated question, markup and duplicate paragraphs. No independent human judgments.",
+ "strategies":"S1 medium on both tasks. S2 unload medium, start large, match and explain, reload medium and ask a question. Explanations use the unchanged grounded lead validator on the first documented transfer, isolated from live scoring.",
+ "priority":"Preserve citation integrity, editorial refusals, extraction accuracy and manual review before latency. Prefer simple deployment, median below 5 s on CPU6. No auto-acceptance."
+}

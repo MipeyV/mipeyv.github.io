@@ -1,0 +1,330 @@
+.public > header,
+.public > .skip,
+[hidden] {
+  display: none !important;
+}
+.local a[aria-current] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.45em;
+  text-decoration-thickness: 2px;
+}
+.workspace {
+  max-width: 900px;
+  margin-block: clamp(2rem, 6vw, 4rem) 6rem;
+  scroll-margin-top: 9rem;
+}
+.workspace:focus {
+  outline: none;
+}
+.workspace h1 {
+  max-width: 100%;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  margin-block: 0.35em;
+}
+.workspace .spread + .intro {
+  margin-top: 1rem;
+}
+.workspace h2 {
+  font-size: clamp(1.55rem, 4vw, 2.1rem);
+}
+.workspace .intro {
+  color: var(--muted);
+  max-width: 64ch;
+  font-size: 1.1rem;
+  margin-bottom: 1.6rem;
+}
+.chat {
+  max-width: 800px;
+  margin-inline: auto;
+}
+.spread,
+.kicker,
+.suggest,
+.selectors {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.spread {
+  justify-content: space-between;
+}
+.spread > * {
+  min-width: 0;
+}
+.kicker,
+.plain,
+.workspace summary,
+.workspace a {
+  color: var(--accent);
+  font-weight: 680;
+}
+.plain {
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  min-height: 44px;
+  padding: 0;
+}
+.workspace small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.workspace summary {
+  cursor: pointer;
+  padding-block: 0.55rem;
+}
+.workspace details {
+  border-top: 1px solid var(--border);
+  margin-top: 1rem;
+}
+.workspace details p {
+  margin-bottom: 1rem;
+}
+.workspace blockquote {
+  margin: 0.5rem 0;
+  padding-inline-start: 1rem;
+  border-left: 3px solid var(--accent);
+}
+.panel,
+.suggest button {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.panel {
+  padding: clamp(16px, 3vw, 28px);
+  margin-block: 1rem;
+}
+.suggest {
+  margin-block: 1.5rem;
+}
+.suggest button {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  text-align: left;
+  justify-content: space-between;
+  color: var(--ink);
+  font-size: 0.95rem;
+  flex-grow: 1;
+}
+.suggest button:hover,
+.suggest button:focus-visible {
+  background: #e8f1d8;
+}
+.suggest span {
+  color: var(--accent);
+}
+.workspace button:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+.workspace textarea,
+.workspace input,
+.workspace select {
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+  background: white;
+}
+.workspace select,
+.workspace textarea {
+  border: 1px solid #81928b;
+  border-radius: 8px;
+  padding: 0.65rem;
+}
+.workspace textarea {
+  display: block;
+  resize: vertical;
+  width: 100%;
+  margin-block: 0.4rem 1rem;
+}
+.workspace label {
+  font-weight: 680;
+  display: block;
+}
+.workspace input[type='file'] {
+  width: 100%;
+  padding-block: 0.7rem;
+}
+.workspace input::file-selector-button {
+  border: 1px solid var(--border);
+  background: var(--paper);
+  font: inherit;
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.workspace input[type='checkbox'] {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0 0.7rem 0 0;
+  vertical-align: middle;
+  accent-color: var(--accent);
+}
+.intake small,
+.consent {
+  margin-bottom: 1.35rem;
+}
+.consent {
+  background: var(--paper);
+  padding: 1rem;
+  border-radius: 12px;
+}
+.consent button {
+  margin-top: 1rem;
+}
+.workspace .actions {
+  margin-top: 0.8rem;
+}
+.bubble {
+  margin: 1rem 0 1rem auto;
+  max-width: 85%;
+  color: white;
+  background: var(--dark);
+  padding: 0.8rem 1.15rem;
+  width: fit-content;
+  border-radius: 16px 16px 2px 16px;
+}
+.reply {
+  border-radius: 2px 16px 16px;
+}
+.reply > div + div {
+  margin-top: 1.2rem;
+}
+.reply details {
+  font-size: 0.93rem;
+  margin-top: 0.4rem;
+  border: 0;
+}
+.composer {
+  box-shadow: 0 12px 32px #183b3d0a;
+}
+.composer textarea {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding-inline: 0;
+}
+.steps,
+.measures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.steps {
+  padding: 0;
+  list-style: none;
+  margin: 1.7rem 0 2rem;
+  color: var(--muted);
+}
+.steps li {
+  border-top: 4px solid var(--border);
+  padding-top: 0.6rem;
+  font-weight: 650;
+}
+.steps li[aria-current] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.selectors {
+  margin-top: 0.6rem;
+}
+.selectors select {
+  flex: auto;
+}
+.measures {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1rem;
+}
+.measures strong,
+.measures span {
+  display: block;
+}
+.measures strong {
+  font-size: 1.45rem;
+}
+.measures meter {
+  width: 100%;
+  height: 1.15rem;
+  accent-color: var(--accent);
+}
+.measures meter::-webkit-meter-optimum-value {
+  background: var(--accent);
+}
+.measures > div:last-child meter::-webkit-meter-optimum-value {
+  background: #886128;
+}
+.proof > * + * {
+  margin-top: 0.55rem;
+}
+.proof > a {
+  display: block;
+  width: fit-content;
+}
+.proof a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.proof {
+  border-top: 1px solid var(--border);
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+.badge {
+  color: var(--dark);
+  background: #e5efda;
+  border-radius: 18px;
+  padding: 0.24rem 0.75rem;
+  font-weight: 650;
+  font-size: 0.88rem;
+}
+@media (max-width: 550px) {
+  .local nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    column-gap: 10px;
+  }
+  .steps,
+  .measures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 0.92rem;
+  }
+  .workspace .btn,
+  .suggest button,
+  .selectors select {
+    width: 100%;
+  }
+  .measures > div:last-child {
+    grid-column: 1/-1;
+  }
+  .workspace .spread {
+    gap: 0.4rem;
+  }
+  .workspace .panel {
+    border-radius: 12px;
+  }
+}
+
+.chat-permission {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  margin-block: 1rem 1.5rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.chat-permission input {
+  flex: 0 0 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--accent);
+}
+.chat .suggest button:disabled { cursor: default; }

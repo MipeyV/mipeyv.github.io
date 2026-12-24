@@ -1,0 +1,53 @@
+{
+	admin off
+	persist_config off
+	log default {
+		output discard
+	}
+	servers {
+		protocols h1 h2
+		timeouts {
+			read_header 5s
+			read_body 10s
+			write 45s
+			idle 30s
+		}
+	}
+}
+
+http://127.0.0.1:2018 {
+	bind 127.0.0.1
+	respond /health 200
+}
+
+(pilot) {
+	basic_auth {
+		import /run/secrets/access
+	}
+	header {
+		X-Robots-Tag "noindex, nofollow, noarchive"
+		Cache-Control "no-store"
+		Referrer-Policy "no-referrer"
+		X-Content-Type-Options nosniff
+		Content-Security-Policy "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; img-src 'self' blob: data:; worker-src 'self' blob:"
+	}
+	request_body {
+		max_size 5MiB
+	}
+}
+
+{$P4_ORIGIN} {
+	import pilot
+	handle /api/* {
+		reverse_proxy api:8000 {
+			header_up -Authorization
+			header_up -Cookie
+		}
+	}
+	handle {
+		root * /srv
+		file_server
+	}
+}
+
+import /etc/caddy/sites/*.caddy

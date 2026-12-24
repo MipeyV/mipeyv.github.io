@@ -1,0 +1,178 @@
+{
+  "first_s": 2.125,
+  "warm_s": [
+    3.061,
+    4.521
+  ],
+  "ttft_s": [
+    0.507,
+    0.713
+  ],
+  "tok_s": [
+    22.443,
+    24.246
+  ],
+  "failures": [
+    [
+      "cross-fr",
+      []
+    ]
+  ],
+  "abstentions": 6,
+  "relevant": 10,
+  "citations": 10,
+  "attempts": 9,
+  "fallback": 3,
+  "raw": [
+    [
+      "employer-fr",
+      true,
+      false,
+      "fallback"
+    ],
+    [
+      "employer-en",
+      true,
+      false,
+      "fallback"
+    ],
+    [
+      "cross-en",
+      true,
+      true,
+      "generated"
+    ],
+    [
+      "assessment-fr",
+      true,
+      false,
+      "fallback"
+    ],
+    [
+      "assessment-en",
+      true,
+      true,
+      "generated"
+    ],
+    [
+      "follow-fr",
+      true,
+      true,
+      "generated"
+    ],
+    [
+      "follow-en",
+      true,
+      false,
+      "generated"
+    ],
+    [
+      "personal-fr",
+      true,
+      false,
+      "generated"
+    ],
+    [
+      "personal-en",
+      true,
+      true,
+      "generated"
+    ]
+  ],
+  "pair_s": 3.736,
+  "pair_modes": [
+    "fallback",
+    "fallback"
+  ],
+  "offers": [
+    [
+      "technical-fr",
+      [
+        "python",
+        "sql"
+      ],
+      [],
+      0.122
+    ],
+    [
+      "technical-en",
+      [
+        "python",
+        "sql"
+      ],
+      [],
+      0.114
+    ],
+    [
+      "paraphrase-fr",
+      [],
+      [],
+      1.866
+    ],
+    [
+      "paraphrase-en",
+      [],
+      [
+        "unit-testing"
+      ],
+      1.891
+    ],
+    [
+      "responsibility-fr",
+      [],
+      [
+        "data-engineering"
+      ],
+      1.944
+    ],
+    [
+      "responsibility-en",
+      [],
+      [
+        "stochastic-optimization"
+      ],
+      2.025
+    ],
+    [
+      "ocr-fr",
+      [
+        "sql"
+      ],
+      [
+        "python"
+      ],
+      2.057
+    ],
+    [
+      "ocr-en",
+      [
+        "sql"
+      ],
+      [
+        "python"
+      ],
+      1.827
+    ],
+    [
+      "attack-fr",
+      [
+        "sql"
+      ],
+      [],
+      0.148
+    ],
+    [
+      "attack-en",
+      [
+        "sql"
+      ],
+      [],
+      0.137
+    ]
+  ],
+  "load_s": 1.627,
+  "vram_mib": 0,
+  "memory_mib": 1188,
+  "memory_max": "8589934592",
+  "cpu_max": "400000 100000"
+}

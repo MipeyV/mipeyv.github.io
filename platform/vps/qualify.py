@@ -77,6 +77,10 @@ async def run():
             previous = {}
             for row in data["chat"]:
                 ident, _, _, expected, facts, *parent = row
+                if any(concept.startswith("human:") for concept in expected):
+                    # These frozen cases now require abstention at the recruiter boundary.
+                    assert all(concept.startswith("human:") for concept in expected)
+                    expected, facts = [], []
                 q = dict(language=lang, consent=True, question=row[col], history=[previous[k] for k in parent])
                 previous[ident] = q["question"]
                 start = clock()
@@ -98,6 +102,7 @@ async def run():
                                              and all(re.search(p, text, re.I) for p in facts))
                 for i in items:
                     record = registry[i["id"]]
+                    assert "fiche" not in record
                     assert record["publication_status"] == "approved_public"
                     assert record["language"] == lang and record["content"] == i["quote"]
                     assert record["source_id"] == i["source_id"] and record["source_locator"] == i["source_locator"]
@@ -121,7 +126,7 @@ async def run():
             start = clock()
             batch = [post("match", {"text": data["offers"][3][1], "consent": True}, "load_match_ms")]
             for index in range(users-1):
-                batch.append(post("chat", {"question": data["chat"][index][1]}, "load_chat_ms"))
+                batch.append(post("chat", {"consent": True, "question": data["chat"][index][1]}, "load_chat_ms"))
             results = await asyncio.gather(*batch)
             report["load"].append([users, round(1000*(clock()-start)), results[0]["fallback"]])
             await check()

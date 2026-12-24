@@ -1,6 +1,6 @@
-# P4.5.B · Pilote privé Contabo
+# P4.5.C · Exploitation du pilote privé
 
-[Qualification du pilote](PILOT.md) · [Référence locale P4.5.A](RESULTS.md). Le public reste sur GitHub Pages. Aucun domaine ou service tiers requis.
+[Décision de publication](RELEASE.md) · [Qualification initiale](PILOT.md) · [Référence locale P4.5.A](RESULTS.md). Le public reste sur GitHub Pages. Aucun domaine ou service tiers requis.
 
 ## 1. Contrôler et protéger le serveur
 
@@ -26,13 +26,14 @@ sudo bash platform/vps/pilot.sh rules
 L’initialisation est unique. Elle refuse un dossier de secrets existant. Le fichier privé `/srv/portfolio/secrets/probe` contient l’accès pilote pour curl. Le consulter localement avec précaution, sans le copier dans les logs, la PR ou une ligne de commande. Pour récupérer ce fichier en local, utiliser un flux SSH protégé et un fichier privé hors Git. Pour le navigateur, ouvrir un tunnel `ssh -L 8785:127.0.0.1:8785 utilisateur@hote` puis visiter `http://127.0.0.1:8785`. Ne pas partager le compte.
 
 - Depuis le VPS, `sudo bash platform/vps/pilot.sh fetch 7b` récupère les deux fragments [Qwen officiels](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/tree/bb5d59e06d9551d752d08b292a50eb208b07ab1f). [Le vérificateur](weights.py) contrôle la taille et le SHA-256 avant de rendre un fichier disponible au service. Répéter avec `1.5b` ou `4b` uniquement pour un comparatif. Le [4B officiel](https://huggingface.co/Qwen/Qwen3-4B-GGUF/tree/bc640142c66e1fdd12af0bd68f40445458f3869b) diffère de la conversion communautaire P4.4.2.
-- Lancer `sudo bash platform/vps/pilot.sh deploy`, puis `sudo bash platform/vps/pilot.sh status`. Les images restent privées. `deploy` vérifie les poids, construit les images et teste les services. En cas d’échec de l’IA, relancer `rules`. La pile sert aussi les réponses documentaires si llama.cpp s’arrête.
+- Le mode permanent est **STANDARD**. La commande `rules` construit les images et arrête l’inférence. Pour revenir à ce mode avec les images déjà construites, utiliser `sudo bash platform/vps/pilot.sh standard`. Vérifier `sudo bash platform/vps/pilot.sh status`. Le serveur sert le chat documentaire et l’OCR. L’interface compare les compétences dans le navigateur.
+- Pour **AI_ENHANCED**, récupérer les poids avec `fetch 4b` puis lancer `sudo bash platform/vps/pilot.sh enhanced` à la demande de l’opérateur. Rouvrir la section de comparaison. Une inférence simultanée, aucune requête en attente, repli immédiat en cas de saturation. À la fin de la session exécuter `standard`. Le conteneur IA ne redémarre pas au reboot. La commande historique `deploy` active le 7B et reste réservée aux essais privés.
 - Au premier démarrage, PostgreSQL initialise un rôle applicatif distinct. FastAPI contrôle les entrées approuvées et synchronise la seule table dédiée `p4_kb` dans une transaction si elle diffère. Contrôler 264 entrées, 132 concepts, 34 sources, 11 fiches et trois lignes annexes. Ne migrer ni environnement local complet ni historique de conversations.
 - Vérifier le pilote avec `sudo bash platform/vps/pilot.sh verify`. Tester en plus les PDF natifs, scannés, mixtes, le TXT et la saisie manuelle dans les deux langues. Rejouer les pannes et la charge du [rapport](RESULTS.md) sur le véritable serveur isolé avant toute ouverture.
 
-**Traitement des données.** La lecture native des PDF, les TXT et le matching standard restent dans le navigateur. Les questions et les cinq dernières questions de même langue sont transmises au serveur. L’OCR transmet uniquement les rendus PNG nécessaires après accord. Le matching assisté envoie le texte après un autre accord. Aucun enregistrement des échanges dans la base ou les journaux applicatifs. Les suggestions du modèle nécessitent confirmation. Les témoignages approuvés restent derrière Caddy, sans mise en ligne publique de la nouvelle application.
+**Traitement des données.** La lecture native des PDF, les TXT et le matching standard restent dans le navigateur. Un accord distinct autorise la transmission de la question et de cinq questions précédentes au maximum dans la même langue. Effacer retire cet accord. L’OCR transmet uniquement les rendus PNG nécessaires après accord. Le matching assisté envoie le texte après un autre accord. Aucun enregistrement des échanges dans la base ou les journaux applicatifs. Les suggestions du modèle nécessitent confirmation. Sur le VPS, le serveur exclut les 11 fiches du chat et de la recherche même avec un accès au pilote. La base complète reste interne. Vérifier les 170 entrées, 85 concepts et 18 sources accessibles au moteur recruteur.
 
-**Qualification sans trafic utilisateur.** Après `fetch`, utiliser `sudo bash platform/vps/pilot.sh switch 7b` puis `sudo bash platform/vps/pilot.sh qualify`. La première commande arrête le modèle précédent avant de recréer le service. La seconde rejoue les scénarios synthétiques depuis le conteneur API. Surveiller `status` dans une autre session. Interrompre en cas de pression mémoire ou de perte de disponibilité. Revenir au 7B après toute comparaison. Pour rejouer les trois tailles avec échantillonnage des cgroups toutes les deux secondes, lancer `sudo bash platform/vps/trial.sh /srv/portfolio/mesures-$(date -u +%Y%m%dT%H%M%SZ)` avec les trois jeux vérifiés et sans trafic utilisateur. Après chaque chargement, le script attend au maximum une minute que la pression mémoire retombe. La série est bornée à dix minutes par modèle. Le garde-fou refuse toute nouvelle requête si la pression mémoire totale dépasse 1 % sur dix secondes ou s’il reste moins de 1 Gio disponible. Le script s’arrête en cas d’erreur. Contrôler le dernier modèle actif et revenir au 7B après diagnostic. Les valeurs sont agrégées sans texte ni identifiant utilisateur.
+**Qualification sans trafic utilisateur.** Après `fetch`, utiliser `sudo bash platform/vps/pilot.sh switch 7b` puis `sudo bash platform/vps/pilot.sh qualify`. La première commande arrête le modèle précédent avant de recréer le service. La seconde rejoue les scénarios synthétiques depuis le conteneur API. Surveiller `status` dans une autre session. Interrompre en cas de pression mémoire ou de perte de disponibilité. Revenir à STANDARD après toute comparaison. Pour rejouer les trois tailles avec échantillonnage des cgroups toutes les deux secondes, lancer `sudo bash platform/vps/trial.sh /srv/portfolio/mesures-$(date -u +%Y%m%dT%H%M%SZ)` avec les trois jeux vérifiés et sans trafic utilisateur. Après chaque chargement, le script attend au maximum une minute que la pression mémoire retombe. La série est bornée à dix minutes par modèle. Le garde-fou refuse toute nouvelle requête si la pression mémoire totale dépasse 1 % sur dix secondes ou s’il reste moins de 1 Gio disponible. Le script s’arrête en cas d’erreur. Contrôler le dernier modèle actif et exécuter `standard` après diagnostic. Les valeurs sont agrégées sans texte ni identifiant utilisateur.
 
 Lancer `P4_PROBE=/chemin/prive/probe node platform/browser.mjs` dans WSL avec tunnel actif et fichier d’accès protégé en mode 600. Les captures restent hors Git.
 
@@ -42,7 +43,7 @@ Utiliser un sous-domaine dédié sous contrôle du propriétaire. Ne pas modifie
 
 Autoriser uniquement 80 et 443 TCP en plus du SSH restreint. [Les ports Docker peuvent contourner UFW](https://docs.docker.com/engine/network/packet-filtering-firewalls/). Filtrer aussi en amont et, avec le backend iptables, dans [DOCKER-USER](https://docs.docker.com/engine/network/firewall-iptables/) sur l’interface entrante, en conservant les connexions établies. Vérifier depuis un poste extérieur autorisé que seules les interfaces attendues répondent, en IPv4 et IPv6.
 
-Exécuter `sudo bash platform/vps/pilot.sh deploy https`. La surcharge remplace la publication locale. [Caddy](https://caddyserver.com/docs/automatic-https) utilise les ports 80 et 443 pour les certificats et la redirection. Vérifier chaîne, redirection et refus 401 sur le site et l’API sans identifiants. Conserver [l’authentification](https://caddyserver.com/docs/caddyfile/directives/basic_auth). Ajouter `https` aux sous-commandes du pilote tant que cette origine est active.
+Après adaptation du contrôle de démarrage à l’origine HTTPS, exécuter `sudo bash platform/vps/pilot.sh rules https` pour la préproduction authentifiée. La surcharge remplace la publication locale. [Caddy](https://caddyserver.com/docs/automatic-https) utilise les ports 80 et 443 pour les certificats et la redirection. Vérifier chaîne, redirection et refus 401 sur le site et l’API sans identifiants. Conserver [l’authentification](https://caddyserver.com/docs/caddyfile/directives/basic_auth). Ajouter `https` aux sous-commandes du pilote tant que cette origine est active.
 
 ## 4. Exploitation et retour arrière
 
@@ -68,7 +69,7 @@ sudo systemctl list-timers portfolio45-backup.timer
 
 La vérification restaure dans une base neuve aléatoire, compare l’empreinte des 267 lignes puis retire uniquement cette base de test. Transférer une copie chiffrée hors serveur et conserver séparément les secrets. Les snapshots fournisseur ne remplacent pas cette sauvegarde indépendante. Tester une recréation de conteneur DB avec le même volume et vérifier l’empreinte **avant** de redémarrer l’API.
 
-- Mise à jour avec un SHA relu et sauvegardé, puis `deploy` et `verify`. Conserver l’ancien SHA et ses images privées. En cas de régression, arrêter le pilote, reprendre la copie du SHA précédent et relancer avec la même configuration et les mêmes volumes. Le catalogue approuvé est reconstruit. En cas de corruption, restaurer d’abord dans une base isolée et valider avant toute bascule. Ne jamais utiliser `down -v` ou un nettoyage global.
+- Mise à jour avec un SHA relu et sauvegardé, puis `rules` et `verify`. Conserver l’ancien SHA et ses images privées. En cas de régression, arrêter le pilote, reprendre la copie du SHA précédent et relancer avec la même configuration et les mêmes volumes. Le catalogue approuvé est reconstruit. En cas de corruption, restaurer d’abord dans une base isolée et valider avant toute bascule. Ne jamais utiliser `down -v` ou un nettoyage global.
 - Pour revenir au public actuel, `sudo bash platform/vps/pilot.sh stop https` si l’origine est HTTPS, fermer les ports du pilote et rétablir les seuls enregistrements modifiés. Vérifier [GitHub Pages](https://mipeyv.github.io/) et les deux CV. Le site existant reste disponible pendant le pilote.
 
 ### Contrôle après redémarrage
@@ -85,7 +86,33 @@ sudo bash platform/vps/pilot.sh status
 sudo bash platform/vps/pilot.sh verify
 ```
 
-Attendre quatre états sains, la disponibilité du modèle et de l’OCR, le refus SSH de root et des mots de passe et aucun port applicatif hors boucle locale. Contrôler également le dernier résultat de sauvegarde. Examiner les anomalies `cloud-init` en console privée avant de toucher au réseau ou aux accès. Garder cette vérification manuelle pour éviter une dépendance circulaire entre `cloud-final.service` et `multi-user.target`.
+En STANDARD, attendre trois états sains, l’absence du modèle et la disponibilité de l’OCR, le refus SSH de root et des mots de passe et aucun port applicatif hors boucle locale. Contrôler également le dernier résultat de sauvegarde. Examiner les anomalies `cloud-init` en console privée avant de toucher au réseau ou aux accès. Le contrôle automatique vérifie le profil privé sur boucle locale. Il est lancé par un [minuteur](portfolio45-boot-check.timer) 90 s après démarrage. Installer depuis une copie détenue par root. Ne jamais rattacher le service lui-même à `multi-user.target`.
+
+```bash
+sudo install -m644 platform/vps/portfolio45-boot-check.{service,timer} /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemd-analyze verify /etc/systemd/system/portfolio45-boot-check.{timer,service}
+sudo systemctl enable --now portfolio45-boot-check.timer
+sudo systemctl show portfolio45-boot-check.timer -p LastTriggerUSec
+sudo journalctl -b -u portfolio45-boot-check.service --no-pager -o cat
+```
+
+Vérifier sur le démarrage courant la séquence datée de `START` à `STANDARD_OK`. L’absence de fin ou un journal vide invalide le contrôle. Si le minuteur a déjà fonctionné, `sudo systemctl start portfolio45-boot-check.service` permet un essai manuel.
+
+### Copie indépendante
+
+Depuis le poste de confiance, vérifier l’empreinte du dump contrôlé après transfert par SSH, le chiffrer avec GnuPG et protéger séparément la clé hors Git. La copie indépendante exige une action distincte après chaque nouveau dump à conserver. Le minuteur journalier ne réalise que la sauvegarde et la restauration de test sur le VPS.
+
+Pour une récupération, utiliser une instance PostgreSQL isolée, un compte local autorisé et une base neuve. GnuPG demande la clé en privé. Ne jamais écrire le mot de passe dans la commande.
+
+```bash
+set -o pipefail
+createdb portfolio_restore_check
+gpg --decrypt "$ARCHIVE" | pg_restore --no-owner --no-acl --exit-on-error --single-transaction -d portfolio_restore_check
+psql -XAt -d portfolio_restore_check -c 'SELECT count(*) FROM p4_kb'
+```
+
+Comparer chaque entrée avec le catalogue du SHA sauvegardé ou son empreinte de référence avant de basculer. La base d’origine reste disponible pour retour arrière. Ne jamais restaurer directement sur une base en service.
 
 ## Checklist avant ouverture
 

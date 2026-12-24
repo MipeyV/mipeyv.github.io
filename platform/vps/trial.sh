@@ -33,12 +33,12 @@ for size in 1.5b 4b 7b; do
   python3 platform/vps/resources.py "$run/running" "${pids[@]}" > "$run/$size-resources.json" &
   watcher=$!
   pilot qualify >"$run/$size.json"
-  python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["chat_exact"] == 24 and d["references"] == 22' "$run/$size.json"
+  python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["chat_exact"] == 24 and d["references"] == 14' "$run/$size.json"
   finish
   unset watcher
   python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert all(s["oom_kills"] == 0 for s in d["services"].values())' "$run/$size-resources.json"
   echo "COMPLETE $size"
   sleep 5
 done
-pilot verify
+pilot standard
 echo QUALIFIED

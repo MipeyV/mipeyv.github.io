@@ -1,5 +1,7 @@
 # P4.5.B · Contabo, qualification du pilote privé
 
+> Historique conservé. Voir la [qualification P4.5.B.1 et P4.5.C](RELEASE.md) pour le profil actif, les réserves et les décisions de publication.
+
 **VPS_READY_WITH_RESERVES** · Le pilote privé est opérationnel par tunnel après redémarrage. Maintenir le matching standard par défaut. Réexaminer la latence du 7B et l’alerte système avant toute ouverture. GitHub Pages reste en P4.0. Aucun changement de DNS ni ouverture du site. [Exploitation et retour arrière](README.md).
 
 ## Pilote distant

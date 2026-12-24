@@ -6,6 +6,7 @@
 - P4.1 à P4.4 — Développement full-stack en local.
 - P4.5.A — [Mesures CPU locales](platform/vps/RESULTS.md). La pile complète fonctionne sous Docker Desktop avec des volumes dédiés.
 - P4.5.B — [Pilote privé Contabo](platform/vps/PILOT.md). Pile déployée en privé, restauration PostgreSQL et accès par tunnel vérifiés. Voir les réserves du rapport avant décision. Aucun changement de production.
+- P4.5.B.1 / P4.5.C — [Qualification et préparation de la publication](platform/vps/RELEASE.md). STANDARD par défaut, accès privé, diffusion soumise à validation.
 - P4.6 — Réintroduction des fonctionnalités IA après validation, avec réexamen du périmètre des témoignages personnels.
 
 ## Travaux antérieurs en attente

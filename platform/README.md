@@ -1,6 +1,6 @@
 # P4.1 à P4.5.A · Portfolio local
 
-[Pilote CPU privé OVHcloud](vps/README.md) · [Mesures et réserves](vps/RESULTS.md). La configuration VPS reste distincte du démarrage GPU local.
+[Pilote CPU privé Contabo](vps/README.md) · [Mesures et réserves](vps/RESULTS.md). La configuration VPS reste distincte du démarrage GPU local.
 
 Branche de revue issue de P4.0 (`5df0de0`). Ouvrir [le portfolio local](http://127.0.0.1:8765/). Le build public reste séparé. La PR #19 reste en attente d’évaluation humaine indépendante.
 

@@ -1,15 +1,15 @@
-# P4.5.A · Pilote privé OVHcloud
+# P4.5.B · Pilote privé Contabo
 
-Préparation uniquement. [Résultats et réserves](RESULTS.md). Attendre l’autorisation P4.5.B avant location, installation distante ou DNS. Aucun changement sur GitHub Pages.
+[Qualification du pilote](PILOT.md) · [Référence locale P4.5.A](RESULTS.md). Le public reste sur GitHub Pages. Aucun domaine ou service tiers requis.
 
-## 1. Choisir et protéger le serveur
+## 1. Contrôler et protéger le serveur
 
-La [fiche VPS-3](https://www.ovhcloud.com/fr/vps/) affiche 6 vCores, 12 Go de RAM, 100 Go SSD NVMe et un prix de départ de 12,48 € TTC par mois. La [France](https://www.ovhcloud.com/fr/vps/vps-france/) est proposée. Dans le [configurateur](https://www.ovhcloud.com/fr/vps/configurator/?planCode=vps-2027-model3), contrôler stock du centre français, durée minimale, reconduction, tarif hors promotion, options et total de 10 à 15 € TTC avant commande. Ces conditions précises restent **NON_VERIFIEE**. Choisir Ubuntu Server 24.04 LTS amd64. Vérifier `lscpu`, `free -b`, `df -h /` et `swapon --show`. Si 12 Go sont décimaux, ils représentent environ 11,18 Gio. Les plafonds cumulés font 10 432 Mio. Sans marge pour l’OS et Docker, commencer en mode règles.
+La commande du propriétaire indique Contabo Cloud VPS 6 en UE, 6 vCPU, 12 Go de RAM, 200 Go SSD, 9,96 € TTC par mois. Vérifier la machine livrée avec `bash platform/vps/host.sh inspect`. Les plafonds cumulés font 10 432 Mio. Sans marge pour l’OS et Docker, commencer en mode règles.
 
-1. Injecter uniquement la clé publique Ed25519 du poste. Contrôler l’empreinte hôte via la console OVHcloud. Tester un compte nominatif avec sudo dans une deuxième session et conserver un accès de secours.
-2. Selon [Ubuntu OpenSSH](https://ubuntu.com/server/docs/how-to/security/openssh-server/), placer dans `/etc/ssh/sshd_config.d/00-pilot.conf` les directives `PermitRootLogin no`, `PubkeyAuthentication yes`, `PasswordAuthentication no` et `KbdInteractiveAuthentication no`, une par ligne. Contrôler `sudo sshd -t` et `sudo sshd -T`, puis `sudo systemctl reload ssh.service`. Retester avant de fermer la première session.
-3. Sur le VPS neuf, appliquer les mises à jour. Autoriser SSH depuis le réseau admin vérifié avant d’activer le pare-feu, par exemple `sudo ufw allow from "$ADMIN_CIDR" to any port 22 proto tcp`, `sudo ufw default deny incoming`, `sudo ufw enable`. Vérifier IPv4 et IPv6, console ouverte. Laisser 80 et 443 fermés à ce stade.
-4. Installer curl, ca-certificates, git, openssl, python3, puis suivre les [commandes APT officielles](https://docs.docker.com/engine/install/ubuntu/#install-using-the-apt-repository) pour le trousseau et le dépôt Docker signé. Installer `docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin`. Vérifier `sudo docker info` et `sudo docker compose version` (2.24.4 minimum pour la surcharge de ports). Garder Docker sous sudo. Aucun CUDA.
+1. Vérifier la clé hôte via la [console Contabo](https://help.contabo.com/en/support/solutions/articles/103000407800-how-to-connect-to-your-server-using-vnc). Depuis WSL, utiliser une clé dédiée hors dépôt et installer uniquement la partie publique avec `ssh-copy-id`. Le propriétaire saisit tout mot de passe dans son propre terminal.
+2. Préparer un administrateur non-root avec sudo. Conserver la session initiale et une voie de secours. Dans une seconde session par clé, tester `id -un` et `sudo id -u` avant tout durcissement. Prévoir un retour console si l’accès SSH échoue.
+3. Sur Ubuntu 24.04 amd64 neuf, après relecture, exécuter `sudo bash platform/vps/host.sh install`. Le script applique les mises à jour et installe Docker Engine et Compose depuis le [dépôt officiel signé](https://docs.docker.com/engine/install/ubuntu/#install-using-the-apt-repository). Garder Docker derrière sudo.
+4. Uniquement après validation de la seconde session et du port 22, lancer `sudo bash platform/vps/host.sh harden verified-admin-session`. Contrôler [UFW](https://ubuntu.com/server/docs/how-to/security/firewalls/) IPv4/IPv6, `sudo fail2ban-client status sshd`, `sudo sshd -T` et une nouvelle connexion. [OpenSSH](https://ubuntu.com/server/docs/how-to/security/openssh-server/) impose la clé et refuse root. [Journald](https://www.freedesktop.org/software/systemd/man/latest/journald.conf.html) est borné à 200 Mio sur disque, 64 Mio en mémoire et 14 jours. Ne jamais fermer l’accès initial avant le contrôle.
 
 ## 2. Installer en boucle locale
 
@@ -17,22 +17,26 @@ Utiliser une copie propre du SHA approuvé, détenue par root, dans `/srv/portfo
 
 ```bash
 sudo install -d -m 750 /srv/portfolio /srv/portfolio/backups
-sudo install -d -m 755 /srv/portfolio/models
+sudo install -d -m 750 /srv/portfolio/models/7b
 sudo install -m 600 platform/vps/.env.example /srv/portfolio/pilot.env
 sudo bash platform/vps/pilot.sh init
 sudo bash platform/vps/pilot.sh rules
 ```
 
-L’initialisation est unique. Elle refuse un dossier de secrets existant. Le fichier privé `/srv/portfolio/secrets/probe` contient l’accès pilote pour curl. Le consulter localement avec précaution, sans le copier dans les logs, la PR ou une ligne de commande. Pour le navigateur, ouvrir un tunnel `ssh -L 8785:127.0.0.1:8785 utilisateur@hote` puis visiter `http://127.0.0.1:8785`. Ne pas partager le compte.
+L’initialisation est unique. Elle refuse un dossier de secrets existant. Le fichier privé `/srv/portfolio/secrets/probe` contient l’accès pilote pour curl. Le consulter localement avec précaution, sans le copier dans les logs, la PR ou une ligne de commande. Pour récupérer ce fichier en local, utiliser un flux SSH protégé et un fichier privé hors Git. Pour le navigateur, ouvrir un tunnel `ssh -L 8785:127.0.0.1:8785 utilisateur@hote` puis visiter `http://127.0.0.1:8785`. Ne pas partager le compte.
 
-- Transférer par SFTP les deux fragments Q4_K_M existants dans le seul dossier de poids. À défaut, après autorisation, récupérer uniquement les deux fichiers de la [révision Qwen](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/tree/bb5d59e06d9551d752d08b292a50eb208b07ab1f). Les rendre lisibles pour l’UID 10001, par exemple propriétaire root, groupe 10001 et mode 0640. `sudo python3 platform/vps/weights.py /srv/portfolio/models` contrôle taille et SHA-256 du [manifeste](../../experiments/p34r1/config.json). Aucun autre fichier dans ce montage.
+- Depuis le VPS, `sudo bash platform/vps/pilot.sh fetch 7b` récupère les deux fragments [Qwen officiels](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/tree/bb5d59e06d9551d752d08b292a50eb208b07ab1f). [Le vérificateur](weights.py) contrôle la taille et le SHA-256 avant de rendre un fichier disponible au service. Répéter avec `1.5b` ou `4b` uniquement pour un comparatif. Le [4B officiel](https://huggingface.co/Qwen/Qwen3-4B-GGUF/tree/bc640142c66e1fdd12af0bd68f40445458f3869b) diffère de la conversion communautaire P4.4.2.
 - Lancer `sudo bash platform/vps/pilot.sh deploy`, puis `sudo bash platform/vps/pilot.sh status`. Les images restent privées. `deploy` vérifie les poids, construit les images et teste les services. En cas d’échec de l’IA, relancer `rules`. La pile sert aussi les réponses documentaires si llama.cpp s’arrête.
 - Au premier démarrage, PostgreSQL initialise un rôle applicatif distinct. FastAPI contrôle les entrées approuvées et synchronise la seule table dédiée `p4_kb` dans une transaction si elle diffère. Contrôler 264 entrées, 132 concepts, 34 sources, 11 fiches et trois lignes annexes. Ne migrer ni environnement local complet ni historique de conversations.
 - Vérifier le pilote avec `sudo bash platform/vps/pilot.sh verify`. Tester en plus les PDF natifs, scannés, mixtes, le TXT et la saisie manuelle dans les deux langues. Rejouer les pannes et la charge du [rapport](RESULTS.md) sur le véritable serveur isolé avant toute ouverture.
 
+**Traitement des données.** La lecture native des PDF, les TXT et le matching standard restent dans le navigateur. Les questions et les cinq dernières questions de même langue sont transmises au serveur. L’OCR transmet uniquement les rendus PNG nécessaires après accord. Le matching assisté envoie le texte après un autre accord. Aucun enregistrement des échanges dans la base ou les journaux applicatifs. Les suggestions du modèle nécessitent confirmation. Les témoignages approuvés restent derrière Caddy, sans mise en ligne publique de la nouvelle application.
+
+**Qualification sans trafic utilisateur.** Après `fetch`, utiliser `sudo bash platform/vps/pilot.sh switch 7b` puis `sudo bash platform/vps/pilot.sh qualify`. La première commande arrête le modèle précédent avant de recréer le service. La seconde rejoue les scénarios synthétiques depuis le conteneur API. Surveiller `status` dans une autre session. Interrompre en cas de pression mémoire ou de perte de disponibilité. Revenir au 7B après toute comparaison. Lancer `P4_PROBE=/chemin/prive/probe node platform/browser.mjs` dans WSL avec tunnel actif et fichier d’accès protégé en mode 600. Les captures restent hors Git.
+
 ## 3. HTTPS uniquement après autorisation distincte
 
-Utiliser un sous-domaine dédié sous contrôle du propriétaire. Ne pas modifier le nom GitHub Pages. Sauvegarder la [zone DNS OVHcloud](https://github.com/ovh/docs/blob/develop/pages/web_cloud/domains/dns_zone_edit/guide.fr-fr.md), ajouter A vers le VPS et AAAA uniquement si IPv6 fonctionne. Vérifier la résolution et les éventuels CAA. Définir `P4_ORIGIN=https://sous-domaine` dans le fichier privé, avec le nom réel sans slash final.
+Utiliser un sous-domaine dédié sous contrôle du propriétaire. Ne pas modifier le nom GitHub Pages. Sauvegarder la zone DNS du futur domaine, ajouter A vers le VPS et AAAA uniquement si IPv6 fonctionne. Vérifier la résolution et les éventuels CAA. Définir `P4_ORIGIN=https://sous-domaine` dans le fichier privé, avec le nom réel sans slash final.
 
 Autoriser uniquement 80 et 443 TCP en plus du SSH restreint. [Les ports Docker peuvent contourner UFW](https://docs.docker.com/engine/network/packet-filtering-firewalls/). Filtrer aussi en amont et, avec le backend iptables, dans [DOCKER-USER](https://docs.docker.com/engine/network/firewall-iptables/) sur l’interface entrante, en conservant les connexions établies. Vérifier depuis un poste extérieur autorisé que seules les interfaces attendues répondent, en IPv4 et IPv6.
 
@@ -49,7 +53,7 @@ sudo bash platform/vps/postgres.sh backup "$archive"
 sudo bash platform/vps/postgres.sh check "$archive"
 ```
 
-La vérification restaure dans une base neuve aléatoire, compare l’empreinte des 267 lignes puis retire uniquement cette base de test. Chiffrer les copies hors serveur et conserver séparément les secrets. Tester une recréation de conteneur DB avec le même volume et vérifier l’empreinte **avant** de redémarrer l’API.
+La vérification restaure dans une base neuve aléatoire, compare l’empreinte des 267 lignes puis retire uniquement cette base de test. Transférer une copie chiffrée hors serveur et conserver séparément les secrets. Les snapshots fournisseur ne remplacent pas cette sauvegarde indépendante. Tester une recréation de conteneur DB avec le même volume et vérifier l’empreinte **avant** de redémarrer l’API.
 
 - Mise à jour avec un SHA relu et sauvegardé, puis `deploy` et `verify`. Conserver l’ancien SHA et ses images privées. En cas de régression, arrêter le pilote, reprendre la copie du SHA précédent et relancer avec la même configuration et les mêmes volumes. Le catalogue approuvé est reconstruit. En cas de corruption, restaurer d’abord dans une base isolée et valider avant toute bascule. Ne jamais utiliser `down -v` ou un nettoyage global.
 - Pour revenir au public actuel, `sudo bash platform/vps/pilot.sh stop https` si l’origine est HTTPS, fermer les ports du pilote et rétablir les seuls enregistrements modifiés. Vérifier [GitHub Pages](https://mipeyv.github.io/) et les deux CV. Le site existant reste disponible pendant le pilote.

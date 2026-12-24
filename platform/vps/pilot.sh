@@ -9,6 +9,8 @@ test "$(id -u)" = 0 && test "$(stat -c '%u:%a' "$config")" = 0:600 || exit 1
 . "$config"
 dir=${P4_SECRETS:?}
 test "$dir" = /srv/portfolio/secrets
+unset P4_GGUF
+export P4_MODELS P4_ORIGIN P4_SECRETS
 flags=(--env-file "$config" --profile llm -f platform/vps/compose.yaml)
 if [[ "$P4_ORIGIN" != http://127.0.0.1:8785 ]]; then
   [[ "$P4_ORIGIN" =~ ^https://[a-z0-9.-]+$ && "${2:-}" = https ]] || exit 2
@@ -30,6 +32,31 @@ case "${1:-}" in
     chown 10001:10001 "$dir"/{pgpass,inference_key,access}
     chmod 400 "$dir"/*
     ;;
+  fetch|switch)
+    test "$P4_ORIGIN" = http://127.0.0.1:8785
+    case "${2:-}" in 1.5b|4b|7b) size=$2 ;; *) exit 2 ;; esac
+    P4_MODELS=/srv/portfolio/models/$size
+    if [ "$1" = fetch ]; then
+      python3 platform/vps/weights.py "$P4_MODELS" --size "$size" --fetch
+      exit
+    fi
+    P4_GGUF=$(python3 platform/vps/weights.py "$P4_MODELS" --size "$size")
+    export P4_GGUF
+    dc stop inference
+    start=$(date +%s%3N)
+    dc up -d --force-recreate --wait --wait-timeout 180 inference
+    echo "$size healthcheck ready after $(( $(date +%s%3N) - start )) ms"
+    ;;
+  qualify)
+    test "$P4_ORIGIN" = http://127.0.0.1:8785
+    dc exec -T -e PYTHONPATH=/app/platform api python -c "$(cat platform/vps/qualify.py)" < platform/review/reserved.json
+    ;;
+  backup)
+    archive=/srv/portfolio/backups/kb-$(date -u +%Y%m%dT%H%M%SZ).dump
+    bash platform/vps/postgres.sh backup "$archive"
+    bash platform/vps/postgres.sh check "$archive"
+    echo "$archive"
+    ;;
   deploy|rules)
     if [ "$1" = deploy ]; then
       python3 platform/vps/weights.py "$P4_MODELS"
@@ -44,7 +71,12 @@ case "${1:-}" in
     bash platform/vps/verify.sh "$P4_ORIGIN" "$dir/probe" "$1"
     ;;
   verify) bash platform/vps/verify.sh "$P4_ORIGIN" "$dir/probe" either ;;
-  status) dc ps ;;
+  status)
+    dc ps
+    dc stats --no-stream
+    free -m
+    df -h /srv/portfolio
+    ;;
   stop) dc stop ;;
-  *) echo 'init | deploy | rules | verify | status | stop [https]'; exit 2 ;;
+  *) echo 'init | deploy | rules | verify | status | backup | stop [https] | fetch SIZE | switch SIZE | qualify'; exit 2 ;;
 esac

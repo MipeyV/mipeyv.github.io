@@ -9,8 +9,11 @@ const axe = await readFile(require.resolve('axe-core/axe.min.js'), 'utf8')
 const fixture = JSON.parse(await readFile('platform/cases.json', 'utf8')).pdf
 const reserved = JSON.parse(await readFile('platform/review/reserved.json', 'utf8'))
 const browser = await chromium.launch()
-const base = 'http://127.0.0.1:8765'
-const out = resolve('platform/.runtime/captures')
+const pilot = process.env.P4_PROBE
+const base = pilot ? 'http://127.0.0.1:8785' : 'http://127.0.0.1:8765'
+const credentials = pilot && /^user = "pilot:([a-f0-9]{48})"$/.exec((await readFile(pilot, 'utf8')).trim())
+if (pilot) assert(credentials, 'Invalid local pilot credential file')
+const out = resolve('platform/.runtime', pilot ? 'pilot-captures' : 'captures')
 await mkdir(out, { recursive: true })
 
 async function pdf(mode, text) {
@@ -50,6 +53,7 @@ try {
   for (const lang of ['fr', 'en']) {
     const page = await browser.newPage({
       locale: lang,
+      httpCredentials: credentials ? { username: 'pilot', password: credentials[1], origin: base } : undefined,
       viewport: { width: 1440, height: 950 },
       reducedMotion: 'reduce',
     })
@@ -124,6 +128,7 @@ try {
     await page.keyboard.press('Enter')
     await page.locator('.chat:visible').waitFor()
     assert(!/handicap|disability|couple|partner/i.test(await page.locator('.suggest').innerText()))
+    if (pilot) assert.match(await page.locator('.chat').innerText(), /Contabo/)
     await capture('chat')
     const delayed = async (route) => {
       await new Promise((resolve) => setTimeout(resolve, 500))

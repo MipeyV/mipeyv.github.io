@@ -171,7 +171,15 @@ export function Chat({ language }: { language: Language }) {
           onChange={(e) => write(e.target.value)}
         />
         <div className="spread">
-          <small>{fr ? 'Questions envoyées au serveur, sans enregistrement' : 'Questions sent to the server without storage'}</small>
+          <small>
+            {import.meta.env.VITE_P4_VPS === 'true'
+              ? fr
+                ? 'En envoyant, vous transmettez la question et jusqu’à cinq questions précédentes au VPS Contabo (UE), sans enregistrement. Évitez les données sensibles.'
+                : 'Sending shares this question and up to five previous questions with the Contabo VPS (EU). Nothing is saved. Avoid sensitive data.'
+              : fr
+                ? 'Questions traitées sur le serveur local, sans enregistrement'
+                : 'Questions processed by the local server without storage'}
+          </small>
           {pending ? (
             <button
               key="stop"

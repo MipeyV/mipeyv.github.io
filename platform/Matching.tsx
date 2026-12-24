@@ -188,6 +188,14 @@ export function Matching({ language }: Props) {
               '10 MB · 30 pages · 30,000 characters. Initial parsing in this browser.',
             )}
           </small>
+          {import.meta.env.VITE_P4_VPS === 'true' && (
+            <p>
+              {t(
+                'Le fichier et l’analyse standard restent dans le navigateur. Avec votre accord, le VPS Contabo (UE) traite les images pour l’OCR ou le texte pour l’IA, sans les conserver. Retirez les données sensibles.',
+                'The file and standard analysis stay in your browser. With your permission, the Contabo VPS (EU) processes page images for OCR or text for AI without storing them. Remove sensitive data.',
+              )}
+            </p>
+          )}
           {scan && (
             <div className="consent">
               <p>

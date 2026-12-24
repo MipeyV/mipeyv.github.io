@@ -33,7 +33,7 @@ No personal photos ship in P4.0. Before filling the optional topic photos, confi
 | P4.0 | Simplified public experience on GitHub Pages. |
 | P4.1–P4.4 | Local full-stack development. |
 | P4.5.A | [Private CPU pilot preparation](platform/vps/README.md) and [local evaluation](platform/vps/RESULTS.md). No remote migration. |
-| P4.5 | Migration and qualification on a VPS or personal server. |
+| P4.5.B | [Private Contabo pilot](platform/vps/PILOT.md), with SSH access and no change to Pages. |
 | P4.6 | Reintroduction of AI features after validation. |
 
 ## Run locally

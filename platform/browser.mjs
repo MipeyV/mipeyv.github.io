@@ -10,10 +10,12 @@ const fixture = JSON.parse(await readFile('platform/cases.json', 'utf8')).pdf
 const reserved = JSON.parse(await readFile('platform/review/reserved.json', 'utf8'))
 const browser = await chromium.launch()
 const pilot = process.env.P4_PROBE
-const base = pilot ? 'http://127.0.0.1:8785' : 'http://127.0.0.1:8765'
+const https = process.env.P4_PRIVATE_HTTPS === '1'
+if (https) assert(pilot, 'A private credential file is required')
+const base = https ? 'https://mickaelvo.fr' : pilot ? 'http://127.0.0.1:8785' : 'http://127.0.0.1:8765'
 const credentials = pilot && /^user = "pilot:([a-f0-9]{48})"$/.exec((await readFile(pilot, 'utf8')).trim())
 if (pilot) assert(credentials, 'Invalid local pilot credential file')
-const out = resolve('platform/.runtime', pilot ? 'pilot-captures' : 'captures')
+const out = resolve('platform/.runtime', https ? 'https-captures' : pilot ? 'pilot-captures' : 'captures')
 await mkdir(out, { recursive: true })
 
 async function pdf(mode, text) {
@@ -190,6 +192,11 @@ try {
     const area = page.locator('#offer')
     const fill = async (text) =>
       page.waitForFunction((t) => document.getElementById('offer').value.includes(t), text)
+    const beforeLargeFile = posts.length
+    await file.setInputFiles({ name: 'large.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(10 * 1024 * 1024 + 1) })
+    await page.locator('#matching [role=status]').filter({ hasText: /Lecture impossible|Could not read/ }).waitFor()
+    assert.equal(posts.length, beforeLargeFile)
+    assert.equal(await area.inputValue(), '')
     const txtStart = performance.now()
     await file.setInputFiles({ name: 'test.txt', mimeType: 'text/plain', buffer: Buffer.from('SQL') })
     await fill('SQL')

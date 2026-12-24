@@ -34,3 +34,10 @@ test -z "$(dc ps -q inference)"
 test "$(dc port web 8785)" = 127.0.0.1:8785
 bash platform/vps/verify.sh http://127.0.0.1:8785 /srv/portfolio/secrets/probe standard
 stamp STANDARD_OK
+if [[ -f /srv/portfolio/private-https.enabled ]]; then
+  test "$(dc port web 80)" = 0.0.0.0:80
+  test "$(dc port web 443)" = 0.0.0.0:443
+  code=$(curl -qsS --noproxy '*' --resolve mickaelvo.fr:443:127.0.0.1 --max-time 10 -o /dev/null -w '%{http_code}' https://mickaelvo.fr/)
+  test "$code" = 401
+  stamp TLS_OK
+fi

@@ -1,6 +1,10 @@
-# Future authorized pilot only. Compose 2.24.4+.
+# Only web gains IPv4 HTTP/S. Keep the existing authenticated SSH tunnel.
 services:
   web:
     ports: !override
-      - "80:80"
-      - "443:443"
+      - "127.0.0.1:8785:8785"
+      - "0.0.0.0:80:80"
+      - "0.0.0.0:443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./https.caddy:/etc/caddy/sites/https.caddy:ro

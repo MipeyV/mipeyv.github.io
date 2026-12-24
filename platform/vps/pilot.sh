@@ -12,9 +12,12 @@ test "$dir" = /srv/portfolio/secrets
 unset P4_GGUF
 export P4_MODELS P4_ORIGIN P4_SECRETS
 flags=(--env-file "$config" --profile llm -f platform/vps/compose.yaml)
-if [[ "$P4_ORIGIN" != http://127.0.0.1:8785 ]]; then
-  [[ "$P4_ORIGIN" =~ ^https://[a-z0-9.-]+$ && "${2:-}" = https ]] || exit 2
+test "$P4_ORIGIN" = http://127.0.0.1:8785
+if [[ -f /srv/portfolio/private-https.enabled ]]; then
   flags+=(-f platform/vps/https.yaml)
+  case "${1:-}" in
+    enhanced|switch|qualify|deploy) echo "STANDARD only during private HTTPS review"; exit 2 ;;
+  esac
 fi
 dc() { docker compose "${flags[@]}" "$@"; }
 dc config --quiet
@@ -87,5 +90,5 @@ case "${1:-}" in
     df -h /srv/portfolio
     ;;
   stop) dc stop ;;
-  *) echo 'init | standard | enhanced | deploy | rules | verify | status | backup | stop [https] | fetch SIZE | switch SIZE | qualify'; exit 2 ;;
+  *) echo 'init | standard | enhanced | deploy | rules | verify | status | backup | stop | fetch SIZE | switch SIZE | qualify'; exit 2 ;;
 esac
